@@ -90,3 +90,5 @@ platform users, operators, contributors — and leads with the fact that a provi
 standalone. The *Capabilities* tables deliberately reuse the same wording everywhere so
 providers stay comparable; rows that make no sense for a technology are deleted rather than
 marked unsupported.
+
+<!-- rehearsal 2: a change to provider-sdk, so that rc.2 tags the sdk set -->
