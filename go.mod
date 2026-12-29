@@ -28,10 +28,10 @@ require (
 	github.com/oapi-codegen/runtime v1.10.1
 	github.com/opencontainers/go-digest v1.0.0
 	github.com/opencontainers/image-spec v1.1.1
-	github.com/recharte/openeverest-release-rehearsal/api/v2 v2.0.0-rc.0
+	github.com/recharte/openeverest-release-rehearsal/api/v2 v2.0.0-rc.1
 	github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2 v2.0.0-rc.0
-	github.com/recharte/openeverest-release-rehearsal/client/v2 v2.0.0-rc.0
-	github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2 v2.0.0-rc.0
+	github.com/recharte/openeverest-release-rehearsal/client/v2 v2.0.0-rc.1
+	github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2 v2.0.0-rc.1
 	github.com/operator-framework/api v0.47.1
 	github.com/percona/everest-operator v0.6.0-dev1.0.20260429065444-70caa52c384a
 	github.com/prometheus/client_golang v1.25.0
