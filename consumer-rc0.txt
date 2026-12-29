@@ -1,0 +1,66 @@
+== go list -m -versions (proxy list) and @latest
+github.com/recharte/openeverest-release-rehearsal/v2
+  versions: [v2.0.0-rc.0]
+  @latest: v2.0.0-rc.0
+github.com/recharte/openeverest-release-rehearsal/api/v2
+  versions: [v2.0.0-rc.0]
+  @latest: v2.0.0-rc.0
+github.com/recharte/openeverest-release-rehearsal/client/v2
+  versions: [v2.0.0-rc.0]
+  @latest: v2.0.0-rc.0
+github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2
+  versions: [v2.0.0-rc.0]
+  @latest: v2.0.0-rc.0
+github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2
+  versions: [v2.0.0-rc.0]
+  @latest: v2.0.0-rc.0
+github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2
+  versions: [v2.0.0-rc.0]
+  @latest: v2.0.0-rc.0
+== replace/require lines in each go.mod as the proxy serves it at v2.0.0-rc.0
+-- github.com/recharte/openeverest-release-rehearsal/v2@v2.0.0-rc.0
+1:module github.com/recharte/openeverest-release-rehearsal/v2
+31:	github.com/recharte/openeverest-release-rehearsal/api/v2 v2.0.0-rc.0
+32:	github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2 v2.0.0-rc.0
+33:	github.com/recharte/openeverest-release-rehearsal/client/v2 v2.0.0-rc.0
+34:	github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2 v2.0.0-rc.0
+270:replace (
+271:	github.com/recharte/openeverest-release-rehearsal/api/v2 => ./api
+272:	github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2 => ./backupstorageclasses
+273:	github.com/recharte/openeverest-release-rehearsal/client/v2 => ./client
+274:	github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2 => ./provider-runtime
+-- github.com/recharte/openeverest-release-rehearsal/api/v2@v2.0.0-rc.0
+1:module github.com/recharte/openeverest-release-rehearsal/api/v2
+-- github.com/recharte/openeverest-release-rehearsal/client/v2@v2.0.0-rc.0
+1:module github.com/recharte/openeverest-release-rehearsal/client/v2
+8:	github.com/recharte/openeverest-release-rehearsal/api/v2 v2.0.0-rc.0
+41:replace github.com/recharte/openeverest-release-rehearsal/api/v2 => ../api
+-- github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2@v2.0.0-rc.0
+1:module github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2
+9:	github.com/recharte/openeverest-release-rehearsal/api/v2 v2.0.0-rc.0
+100:replace github.com/recharte/openeverest-release-rehearsal/api/v2 => ../api
+-- github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2@v2.0.0-rc.0
+1:module github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2
+14:	github.com/recharte/openeverest-release-rehearsal/api/v2 v2.0.0-rc.0
+15:	github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2 v2.0.0-rc.0
+16:	github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2 v2.0.0-rc.0
+136:replace (
+137:	github.com/recharte/openeverest-release-rehearsal/api/v2 => ../api
+138:	github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2 => ../backupstorageclasses
+139:	github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2 => ../provider-runtime
+-- github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2@v2.0.0-rc.0
+1:module github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2
+== go get each module at v2.0.0-rc.0 in an empty module
+PASS go get github.com/recharte/openeverest-release-rehearsal/v2@v2.0.0-rc.0
+    require github.com/recharte/openeverest-release-rehearsal/v2 v2.0.0-rc.0 // indirect
+PASS go get github.com/recharte/openeverest-release-rehearsal/api/v2@v2.0.0-rc.0
+    require github.com/recharte/openeverest-release-rehearsal/api/v2 v2.0.0-rc.0 // indirect
+PASS go get github.com/recharte/openeverest-release-rehearsal/client/v2@v2.0.0-rc.0
+    	github.com/recharte/openeverest-release-rehearsal/api/v2 v2.0.0-rc.0 // indirect
+    	github.com/recharte/openeverest-release-rehearsal/client/v2 v2.0.0-rc.0 // indirect
+PASS go get github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2@v2.0.0-rc.0
+    require github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2 v2.0.0-rc.0 // indirect
+PASS go get github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2@v2.0.0-rc.0
+    require github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2 v2.0.0-rc.0 // indirect
+PASS go get github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2@v2.0.0-rc.0
+    require github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2 v2.0.0-rc.0 // indirect
