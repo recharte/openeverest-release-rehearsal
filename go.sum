@@ -413,6 +413,14 @@ github.com/prometheus/otlptranslator v1.0.0 h1:s0LJW/iN9dkIH+EnhiD3BlkkP5QVIUVEo
 github.com/prometheus/otlptranslator v1.0.0/go.mod h1:vRYWnXvI6aWGpsdY/mOT/cbeVRBlPWtBNDb7kGR3uKM=
 github.com/prometheus/procfs v0.22.0 h1:6q9+/JL9IKAPbCmBrv9n5O5Ty3NKnciV5X7YGw0oics=
 github.com/prometheus/procfs v0.22.0/go.mod h1:CvmFr/GVhIjIvWJZW3tgkODBQMRIf0EyWMQLHCHab58=
+github.com/recharte/openeverest-release-rehearsal/api/v2 v2.0.0-rc.2 h1:dXZA8r17kq3ZVrudBs1qzNvvWrl8BOOasgChX3ZyaEo=
+github.com/recharte/openeverest-release-rehearsal/api/v2 v2.0.0-rc.2/go.mod h1:LmDWxFZQ8x8323sXrdUk0fYqvid2SXaaIwOYdrM2B4M=
+github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2 v2.0.0-rc.2 h1:1jngMR4/r2msrYIUQbHGtF6gv7kWfy187Nhi9psxwXw=
+github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2 v2.0.0-rc.2/go.mod h1:8hmeGuuU5bXx+FUZPaBvXtarNiIIlGBrZC1HDuDLYJw=
+github.com/recharte/openeverest-release-rehearsal/client/v2 v2.0.0-rc.2 h1:PLHeBg7vcBUeQ5shJzxzfM8tfz9TdRko5yCoXTnd7pg=
+github.com/recharte/openeverest-release-rehearsal/client/v2 v2.0.0-rc.2/go.mod h1:oo9PjUiGFX6nX+oTpvfY26D0x6X6YZpVTQHOvzVSVas=
+github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2 v2.0.0-rc.2 h1:pZzP6SaiWTpQYt6YNBERIlW0mZNTn3z0FYZUZSg8v8Q=
+github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2 v2.0.0-rc.2/go.mod h1:Ry6QKOQmOE1AUu1r3S+6+yYIGoYxe0V6tHaj9smLmNg=
 github.com/redis/go-redis/extra/rediscmd/v9 v9.0.5 h1:EaDatTxkdHG+U3Bk4EUr+DZ7fOGwTfezUiUJMaIcaho=
 github.com/redis/go-redis/extra/rediscmd/v9 v9.0.5/go.mod h1:fyalQWdtzDBECAQFBJuQe5bzQ02jGd5Qcbgb97Flm7U=
 github.com/redis/go-redis/extra/redisotel/v9 v9.0.5 h1:EfpWLLCyXw8PSM2/XNJLjI3Pb27yVE+gIAfeqp8LUCc=
