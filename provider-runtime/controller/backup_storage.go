@@ -339,3 +339,5 @@ func reasonOf(err error) string {
 	}
 	return ""
 }
+
+// Rehearsal change between two cuts: the sdk set changed since its tag.
