@@ -19,7 +19,7 @@ import (
 
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	common "github.com/openeverest/openeverest/api/v2/common/v1"
+	common "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
 )
 
 // PluginNamePattern is the canonical plugin name of spec 003 §7.1: a

@@ -21,7 +21,7 @@
 // not run the tool against one cluster at once, hence the cluster.
 package state
 
-import "github.com/openeverest/openeverest/v2/internal/v1tov2/convert/instance"
+import "github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/convert/instance"
 
 // Labels and annotations the tool puts on what it creates. Shared knowledge
 // of the phases lives here, since phase packages never import each other.

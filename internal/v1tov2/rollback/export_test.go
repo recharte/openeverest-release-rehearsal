@@ -26,9 +26,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/export"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/report"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/state"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/export"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/report"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/state"
 )
 
 // exportFiles returns an export with the DB namespace release's record,

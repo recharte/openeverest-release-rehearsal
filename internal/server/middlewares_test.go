@@ -40,9 +40,9 @@ import (
 	"k8s.io/apimachinery/pkg/util/validation/field"
 	"k8s.io/client-go/rest"
 
-	"github.com/openeverest/openeverest/v2/internal/kubernetes"
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
-	"github.com/openeverest/openeverest/v2/internal/server/handlers"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/kubernetes"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers"
 )
 
 func TestKubernetesWarnings(t *testing.T) {

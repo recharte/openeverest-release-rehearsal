@@ -22,8 +22,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/openeverest/openeverest/api/v2/contract/summary"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract/summary"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 // The fixtures' summary conditions keep the rules provider-runtime writes

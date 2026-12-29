@@ -25,10 +25,10 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
 
-	common "github.com/openeverest/openeverest/api/v2/common/v1"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
-	"github.com/openeverest/openeverest/v2/internal/controller/ssa"
+	common "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/ssa"
 )
 
 func reconcileClass(t *testing.T, c client.Client, name string) *monitoringv1.MonitoringClass {

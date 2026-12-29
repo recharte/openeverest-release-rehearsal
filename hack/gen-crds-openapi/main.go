@@ -526,7 +526,7 @@ func extractSchemas(crdFile string, schemas map[string]*openapi3.SchemaRef) erro
 
 // apiModule is the module of the CRD Go types: the types of group
 // <name>.openeverest.io, version V, are in package <apiModule>/<name>/V.
-const apiModule = "github.com/openeverest/openeverest/api/v2"
+const apiModule = "github.com/recharte/openeverest-release-rehearsal/api/v2"
 
 // writeGoTypesOverlay writes an OpenAPI Overlay that sets x-go-type on the
 // schema of every kind of the CRDs in crdDir, and of its list, to the Go type

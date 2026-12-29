@@ -29,10 +29,10 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	"github.com/openeverest/openeverest/client/v2"
-	"github.com/openeverest/openeverest/v2/internal/cli/confirm"
-	"github.com/openeverest/openeverest/v2/internal/cli/wait"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	"github.com/recharte/openeverest-release-rehearsal/client/v2"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/confirm"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/wait"
 )
 
 // captureStdout returns what fn writes to os.Stdout. Not parallel-safe

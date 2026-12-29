@@ -22,9 +22,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/openeverest/openeverest/api/v2/contract"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/chartrender"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/chartrender"
 )
 
 // CompatCheckFile is the chart template, under templates/, that fails the

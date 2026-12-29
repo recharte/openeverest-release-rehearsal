@@ -17,7 +17,7 @@ package cli
 import (
 	"github.com/spf13/pflag"
 
-	"github.com/openeverest/openeverest/api/v2/contract"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
 )
 
 // AddOpenEverestNamespaceFlag adds --openeverest-namespace to flags, for a

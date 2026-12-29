@@ -26,13 +26,13 @@ import (
 
 	"golang.org/x/mod/modfile"
 
-	"github.com/openeverest/openeverest/api/v2/contract"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
 )
 
 // coreModule is the module path of the OpenEverest API types and contract,
 // whose contract.Version classgen stamps. It is released with every
 // OpenEverest core, at the same version.
-const coreModule = "github.com/openeverest/openeverest/api/v2"
+const coreModule = "github.com/recharte/openeverest-release-rehearsal/api/v2"
 
 // module is a module version, with the module that replaces it, if any. It
 // decodes go list -json, whose field names are capitalised.
@@ -105,7 +105,7 @@ func requiredCore(ctx context.Context, dir string) (module, error) {
 	out, err := cmd.Output()
 	if err != nil {
 		return module{}, fmt.Errorf("finding the %s this module requires (go list -m): %w: %s; "+
-			"run classgen as `go tool classgen` from a module that requires it as a tool (go get -tool github.com/openeverest/openeverest/provider-sdk/v2/cmd/classgen@<version>)",
+			"run classgen as `go tool classgen` from a module that requires it as a tool (go get -tool github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/cmd/classgen@<version>)",
 			coreModule, err, strings.TrimSpace(stderr.String()),
 		)
 	}

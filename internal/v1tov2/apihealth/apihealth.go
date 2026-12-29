@@ -35,7 +35,7 @@ import (
 	"k8s.io/client-go/discovery"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/kube"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/kube"
 )
 
 // APIServiceGVK is the kind of the aggregated APIs' registrations.

@@ -25,9 +25,9 @@ import (
 	"github.com/google/go-cmp/cmp"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	"github.com/openeverest/openeverest/v2/internal/rbac"
-	"github.com/openeverest/openeverest/v2/internal/server/handlers"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/rbac"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers"
 )
 
 // PresetMismatchError refuses an instance created with

@@ -21,10 +21,10 @@ import (
 	"reflect"
 	"slices"
 
-	apicommon "github.com/openeverest/openeverest/api/v2/common/v1"
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
-	"github.com/openeverest/openeverest/v2/internal/rbac"
-	"github.com/openeverest/openeverest/v2/internal/server/handlers"
+	apicommon "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/rbac"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers"
 )
 
 // UpdateMonitoringDestination updates a monitoring destination, gated by RBAC.

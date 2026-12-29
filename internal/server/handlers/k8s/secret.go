@@ -26,9 +26,9 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	ctrlclient "sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/common"
-	"github.com/openeverest/openeverest/v2/internal/secretdefinition"
-	"github.com/openeverest/openeverest/v2/internal/server/handlers"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/secretdefinition"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers"
 )
 
 // CreateSecret creates a Secret and labels it openeverest.io/managed, which

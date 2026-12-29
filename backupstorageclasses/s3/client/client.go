@@ -26,7 +26,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/credentials"
 	awss3 "github.com/aws/aws-sdk-go-v2/service/s3"
 
-	"github.com/openeverest/openeverest/backupstorageclasses/v2/s3"
+	"github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2/s3"
 )
 
 // New returns an S3 client for the decoded parameters and credentials of a

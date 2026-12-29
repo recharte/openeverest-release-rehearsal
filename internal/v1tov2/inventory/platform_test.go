@@ -22,7 +22,7 @@ import (
 	"helm.sh/helm/v3/pkg/release"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/v1test"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/v1test"
 )
 
 func TestDiscoverPlatform(t *testing.T) {

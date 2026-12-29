@@ -26,7 +26,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/log/zap"
 
-	"github.com/openeverest/openeverest/v2/internal/inuse/uninstall"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/inuse/uninstall"
 )
 
 // uninstallCheckCommand is the subcommand that refuses uninstalling core

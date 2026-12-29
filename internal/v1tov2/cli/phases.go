@@ -22,7 +22,7 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/report"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/report"
 )
 
 const (

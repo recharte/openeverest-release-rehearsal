@@ -33,10 +33,10 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"sigs.k8s.io/yaml"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/export"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/helmx"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/report"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/state"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/export"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/helmx"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/report"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/state"
 )
 
 // Files is the export of v1 as files, by their slash-separated path under

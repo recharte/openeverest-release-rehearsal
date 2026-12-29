@@ -24,7 +24,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/openeverest/openeverest/v2/internal/cli"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli"
 )
 
 // bareEverest matches "Everest" without "Open" in front.

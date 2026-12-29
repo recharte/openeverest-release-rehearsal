@@ -19,8 +19,8 @@ import (
 
 	"github.com/labstack/echo/v4"
 
-	"github.com/openeverest/openeverest/v2/internal/rbac"
-	"github.com/openeverest/openeverest/v2/internal/server/inflight"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/rbac"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/server/inflight"
 )
 
 // eventsOperation is the operation of GET /clusters/{cluster}/events. With

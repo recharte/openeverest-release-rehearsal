@@ -20,8 +20,8 @@ import (
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/stretchr/testify/assert"
 
-	"github.com/openeverest/openeverest/backupstorageclasses/v2/s3"
-	"github.com/openeverest/openeverest/backupstorageclasses/v2/s3/client"
+	"github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2/s3"
+	"github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2/s3/client"
 )
 
 func TestNew(t *testing.T) {

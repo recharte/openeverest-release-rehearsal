@@ -21,7 +21,7 @@ import (
 
 	"go.uber.org/zap"
 
-	"github.com/openeverest/openeverest/v2/internal/inventory"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/inventory"
 )
 
 // Runner sends the report periodically, in the background. It never fails or

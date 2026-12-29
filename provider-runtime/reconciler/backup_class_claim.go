@@ -24,10 +24,10 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/predicate"
 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	"github.com/openeverest/openeverest/api/v2/contract"
-	"github.com/openeverest/openeverest/provider-runtime/v2/internal/backupclass"
-	"github.com/openeverest/openeverest/provider-runtime/v2/monitoring"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
+	"github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/internal/backupclass"
+	"github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/monitoring"
 )
 
 // backupClassClaimReconciler claims the BackupClasses that name the

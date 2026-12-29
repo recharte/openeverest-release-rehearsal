@@ -20,7 +20,7 @@ import (
 
 	ctrlclient "sigs.k8s.io/controller-runtime/pkg/client"
 
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
 )
 
 // ListMonitoringDestinations returns list of monitoring destinations that match the criteria.

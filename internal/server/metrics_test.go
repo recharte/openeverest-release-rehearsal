@@ -28,9 +28,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
-	"github.com/openeverest/openeverest/v2/internal/server/handlers"
-	rbachandler "github.com/openeverest/openeverest/v2/internal/server/handlers/rbac"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers"
+	rbachandler "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers/rbac"
 )
 
 func TestCountDenials(t *testing.T) {

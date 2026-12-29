@@ -21,7 +21,7 @@ import (
 	"github.com/stretchr/testify/require"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 func maintenanceContext(t *testing.T, m *oecorev1.MaintenanceSpec) *Context {

@@ -35,10 +35,10 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 
-	commonv1 "github.com/openeverest/openeverest/api/v2/common/v1"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/inventory"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/providers"
+	commonv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/inventory"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/providers"
 )
 
 // Annotations on the Instances the conversion builds.

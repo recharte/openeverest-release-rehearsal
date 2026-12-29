@@ -22,7 +22,7 @@ import (
 	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/types"
 
-	"github.com/openeverest/openeverest/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
 )
 
 // UpdateEverestSettings accepts the full list of Everest settings and updates the settings.

@@ -15,7 +15,7 @@
 // Package view holds a view type for the classgen tests.
 package view
 
-import "github.com/openeverest/openeverest/provider-sdk/v2/internal/classgen/testdata/params"
+import "github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/classgen/testdata/params"
 
 // StorageView is the spec of the objects that reference a class.
 //

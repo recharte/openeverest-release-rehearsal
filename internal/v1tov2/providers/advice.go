@@ -21,7 +21,7 @@ import (
 
 	"github.com/blang/semver/v4"
 
-	"github.com/openeverest/openeverest/api/v2/contract"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
 )
 
 // explain says in sel why no release in evals qualifies and what to do. It

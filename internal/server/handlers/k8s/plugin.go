@@ -19,10 +19,10 @@ import (
 	"path"
 	"strings"
 
-	extensionsv1 "github.com/openeverest/openeverest/api/v2/extensions/v1"
-	"github.com/openeverest/openeverest/v2/internal/rbac"
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
-	"github.com/openeverest/openeverest/v2/internal/server/handlers"
+	extensionsv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/extensions/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/rbac"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers"
 )
 
 // ListPlugins returns the enabled plugins advertised to the frontend loader.

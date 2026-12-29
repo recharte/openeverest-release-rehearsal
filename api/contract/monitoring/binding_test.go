@@ -22,9 +22,9 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/util/validation"
 
-	common "github.com/openeverest/openeverest/api/v2/common/v1"
-	"github.com/openeverest/openeverest/api/v2/contract/monitoring"
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
+	common "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract/monitoring"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
 )
 
 const testNamespace = "team-a"

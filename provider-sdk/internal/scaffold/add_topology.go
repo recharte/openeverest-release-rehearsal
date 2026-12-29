@@ -251,7 +251,7 @@ func createTopologyYAML(topoDir, topoName string, components []string) error {
 		"# config.parametersSchema: Reference a Go type for topology parameters.\n"+
 		"# ui: Rendering hints for the frontend form.\n"+
 		"#\n"+
-		"# See github.com/openeverest/openeverest/blob/main/provider-sdk/PROVIDER_DEVELOPMENT.md\n"+
+		"# See github.com/recharte/openeverest-release-rehearsal/blob/main/provider-sdk/PROVIDER_DEVELOPMENT.md\n"+
 		"# for detailed guidance.\n",
 		toPascalCase(topoName),
 	)

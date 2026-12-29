@@ -221,12 +221,12 @@ type: fresh-install
 upgradableFrom: []
 `
 
-const testGoMod = "module github.com/openeverest/openeverest/v2\n\ngo 1.27\n"
+const testGoMod = "module github.com/recharte/openeverest-release-rehearsal/v2\n\ngo 1.27\n"
 
 // apiGoMod declares the api module, which holds the contract packages.
 const (
 	apiGoMod     = "api/go.mod"
-	testAPIGoMod = "module github.com/openeverest/openeverest/api/v2\n\ngo 1.27\n"
+	testAPIGoMod = "module github.com/recharte/openeverest-release-rehearsal/api/v2\n\ngo 1.27\n"
 )
 
 const testVectors = `{

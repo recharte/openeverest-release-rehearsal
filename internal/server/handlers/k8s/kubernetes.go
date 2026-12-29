@@ -21,7 +21,7 @@ import (
 
 	k8serrors "k8s.io/apimachinery/pkg/api/errors"
 
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
 )
 
 func (h *k8sHandler) GetSettings(ctx context.Context) (*api.Settings, error) {

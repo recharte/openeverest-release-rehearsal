@@ -32,9 +32,9 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	"k8s.io/client-go/util/retry"
 
-	"github.com/openeverest/openeverest/v2/internal/accounts"
-	"github.com/openeverest/openeverest/v2/internal/accounts/password"
-	"github.com/openeverest/openeverest/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/accounts"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/accounts/password"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
 )
 
 // plainTextPasswordAnnotation marks, on the accounts Secret, a user whose

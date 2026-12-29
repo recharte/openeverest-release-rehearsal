@@ -18,7 +18,7 @@ package validation
 import (
 	"context"
 
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 // ListClusterInstancePresets proxies the request to the next handler.

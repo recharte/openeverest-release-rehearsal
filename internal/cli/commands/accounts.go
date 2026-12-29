@@ -20,9 +20,9 @@ package commands
 import (
 	"github.com/spf13/cobra"
 
-	"github.com/openeverest/openeverest/v2/internal/cli"
-	"github.com/openeverest/openeverest/v2/internal/cli/commands/accounts"
-	"github.com/openeverest/openeverest/v2/internal/cli/commands/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/commands/accounts"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/commands/common"
 )
 
 var accountsCmd = &cobra.Command{

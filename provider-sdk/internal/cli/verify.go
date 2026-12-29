@@ -22,11 +22,11 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/openeverest/openeverest/api/v2/contract"
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/compat"
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/generate"
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/imagebin"
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/verify"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/compat"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/generate"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/imagebin"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/verify"
 )
 
 var verifyOpts struct {

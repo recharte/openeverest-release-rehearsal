@@ -1,4 +1,4 @@
-module github.com/openeverest/openeverest/backupstorageclasses/v2
+module github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2
 
 go 1.27.1
 

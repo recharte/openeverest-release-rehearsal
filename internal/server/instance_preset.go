@@ -23,8 +23,8 @@ import (
 	"github.com/AlekSi/pointer"
 	"github.com/labstack/echo/v4"
 
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
 )
 
 // ListInstancePresets lists all namespace-scoped instance presets, optionally filtered by provider.

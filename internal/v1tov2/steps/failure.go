@@ -19,7 +19,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/report"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/report"
 )
 
 // Tool is the name of the tool's binary, in the commands a Failure names.

@@ -29,8 +29,8 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/handler"
 	"sigs.k8s.io/controller-runtime/pkg/predicate"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 // ProviderInterface defines the interface for a database provider.

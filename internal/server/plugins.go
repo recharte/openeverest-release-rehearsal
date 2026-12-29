@@ -27,13 +27,13 @@ import (
 	"github.com/labstack/echo/v4"
 	ctrlclient "sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/api/v2/contract"
-	pluginv1 "github.com/openeverest/openeverest/api/v2/extensions/v1"
-	"github.com/openeverest/openeverest/v2/internal/common"
-	"github.com/openeverest/openeverest/v2/internal/kubernetes"
-	"github.com/openeverest/openeverest/v2/internal/plugintoken"
-	"github.com/openeverest/openeverest/v2/internal/rbac"
-	k8shandler "github.com/openeverest/openeverest/v2/internal/server/handlers/k8s"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
+	pluginv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/extensions/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/kubernetes"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/plugintoken"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/rbac"
+	k8shandler "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers/k8s"
 )
 
 // pluginProxyPath is the route every request to a plugin's backend goes

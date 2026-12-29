@@ -1,8 +1,8 @@
 package provider
 
 import (
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	"github.com/openeverest/openeverest/provider-runtime/v2/controller"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	"github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/controller"
 	"sigs.k8s.io/controller-runtime/pkg/log"
 	// TODO: Import your operator's API types package, e.g.:
 	// operatorv1 "github.com/example/my-operator/api/v1"

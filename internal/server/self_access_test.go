@@ -35,15 +35,15 @@ import (
 	ctrlclient "sigs.k8s.io/controller-runtime/pkg/client"
 	fakeclient "sigs.k8s.io/controller-runtime/pkg/client/fake"
 
-	apicommon "github.com/openeverest/openeverest/api/v2/common/v1"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	"github.com/openeverest/openeverest/v2/internal/common"
-	"github.com/openeverest/openeverest/v2/internal/kubernetes"
-	"github.com/openeverest/openeverest/v2/internal/rbac"
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
-	k8shandler "github.com/openeverest/openeverest/v2/internal/server/handlers/k8s"
-	rbachandler "github.com/openeverest/openeverest/v2/internal/server/handlers/rbac"
-	valhandler "github.com/openeverest/openeverest/v2/internal/server/handlers/validation"
+	apicommon "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/kubernetes"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/rbac"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
+	k8shandler "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers/k8s"
+	rbachandler "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers/rbac"
+	valhandler "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers/validation"
 )
 
 // reviewBody returns a review request with n items, the first expanded of

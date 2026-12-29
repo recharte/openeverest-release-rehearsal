@@ -32,7 +32,7 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/google/uuid"
 
-	"github.com/openeverest/openeverest/v2/internal/session"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/session"
 )
 
 // A delegated user token lets a plugin backend call the OpenEverest API on

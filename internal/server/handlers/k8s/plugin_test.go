@@ -24,11 +24,11 @@ import (
 	"go.uber.org/zap"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
-	"github.com/openeverest/openeverest/v2/internal/common"
-	"github.com/openeverest/openeverest/v2/internal/kubernetes"
-	"github.com/openeverest/openeverest/v2/internal/plugintoken"
-	"github.com/openeverest/openeverest/v2/internal/rbac"
-	"github.com/openeverest/openeverest/v2/internal/session"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/kubernetes"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/plugintoken"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/rbac"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/session"
 )
 
 // A plugin backend calling with a delegated user token must not learn the

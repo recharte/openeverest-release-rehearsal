@@ -250,7 +250,7 @@ func TestFingerprintNormalisation(t *testing.T) {
 		}},
 		{name: "Go package moved into a module of its own", input: "go-api", mutate: func(t *testing.T, f map[string]string) {
 			t.Helper()
-			f["api/contract/go.mod"] = "module github.com/openeverest/openeverest/contract/v2\n\ngo 1.27\n"
+			f["api/contract/go.mod"] = "module github.com/recharte/openeverest-release-rehearsal/contract/v2\n\ngo 1.27\n"
 		}},
 		{name: "Go subpackage", input: "go-api", mutate: func(t *testing.T, f map[string]string) {
 			t.Helper()
@@ -363,7 +363,7 @@ func TestEntryKeys(t *testing.T) {
 	want := map[string][]string{
 		"crds":     {"widgets.test.openeverest.io"},
 		"http-api": {"crd-schemas", "http-api"},
-		"go-api":   {"github.com/openeverest/openeverest/api/v2/contract"},
+		"go-api":   {"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"},
 		"changes":  {changesKey},
 	}
 	for _, in := range inputs {
@@ -411,7 +411,7 @@ func TestGoAPIKeysFollowTheEnclosingModule(t *testing.T) {
 	t.Parallel()
 
 	files := testRepo()
-	files["api/contract/sub/go.mod"] = "module github.com/openeverest/openeverest/sub/v2\n\ngo 1.27\n"
+	files["api/contract/sub/go.mod"] = "module github.com/recharte/openeverest-release-rehearsal/sub/v2\n\ngo 1.27\n"
 	files["api/contract/sub/gate/gate.go"] = "package gate\n\nfunc Allow() bool { return true }\n"
 	files["api/contract/sub/root.go"] = "package sub\n\nconst Name = \"sub\"\n"
 	files["api/contract/plain/plain.go"] = "package plain\n\nconst Name = \"plain\"\n"
@@ -422,10 +422,10 @@ func TestGoAPIKeysFollowTheEnclosingModule(t *testing.T) {
 		keys = append(keys, e.key)
 	}
 	assert.Equal(t, []string{
-		"github.com/openeverest/openeverest/api/v2/contract",
-		"github.com/openeverest/openeverest/api/v2/contract/plain",
-		"github.com/openeverest/openeverest/sub/v2",
-		"github.com/openeverest/openeverest/sub/v2/gate",
+		"github.com/recharte/openeverest-release-rehearsal/api/v2/contract",
+		"github.com/recharte/openeverest-release-rehearsal/api/v2/contract/plain",
+		"github.com/recharte/openeverest-release-rehearsal/sub/v2",
+		"github.com/recharte/openeverest-release-rehearsal/sub/v2/gate",
 	},
 		keys,
 	)

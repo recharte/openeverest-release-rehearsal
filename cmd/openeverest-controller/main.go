@@ -37,19 +37,19 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/webhook"
 
 	// +kubebuilder:scaffold:imports
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	extensionsv1 "github.com/openeverest/openeverest/api/v2/extensions/v1"
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
-	backupcontroller "github.com/openeverest/openeverest/v2/internal/controller/backup"
-	plugincontroller "github.com/openeverest/openeverest/v2/internal/controller/extension"
-	instancecontroller "github.com/openeverest/openeverest/v2/internal/controller/instance"
-	"github.com/openeverest/openeverest/v2/internal/controller/lifecycleevents"
-	monitoringcontroller "github.com/openeverest/openeverest/v2/internal/controller/monitoring"
-	"github.com/openeverest/openeverest/v2/internal/controller/secretusage"
-	"github.com/openeverest/openeverest/v2/internal/events"
-	inventorymetrics "github.com/openeverest/openeverest/v2/internal/inventory/metrics"
-	webhookbackupv1 "github.com/openeverest/openeverest/v2/internal/webhook/backup/v1"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	extensionsv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/extensions/v1"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
+	backupcontroller "github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/backup"
+	plugincontroller "github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/extension"
+	instancecontroller "github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/instance"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/lifecycleevents"
+	monitoringcontroller "github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/monitoring"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/secretusage"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/events"
+	inventorymetrics "github.com/recharte/openeverest-release-rehearsal/v2/internal/inventory/metrics"
+	webhookbackupv1 "github.com/recharte/openeverest-release-rehearsal/v2/internal/webhook/backup/v1"
 )
 
 var (

@@ -9,13 +9,13 @@ go 1.27.1
 
 require (
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.119.0
-	github.com/openeverest/openeverest/v2 v2.0.0-alpha.2
+	github.com/recharte/openeverest-release-rehearsal/v2 v2.0.0-alpha.2
 	k8s.io/api v0.37.4
 )
 
 tool (
 	github.com/golangci/golangci-lint/v2/cmd/golangci-lint
-	github.com/openeverest/openeverest/v2/pkg/classgen/cmd/classgen
+	github.com/recharte/openeverest-release-rehearsal/v2/pkg/classgen/cmd/classgen
 	github.com/openeverest/provider-sdk
 )
 
@@ -29,12 +29,12 @@ package provider
 
 //go:generate go tool provider-sdk generate
 //go:generate go run github.com/openeverest/provider-sdk@v0.5.0 verify
-//go:generate go run github.com/openeverest/openeverest/v2/pkg/classgen/cmd/classgen stamp
+//go:generate go run github.com/recharte/openeverest-release-rehearsal/v2/pkg/classgen/cmd/classgen stamp
 -- Makefile --
 install-crds:
-	kubectl apply -f "$$(go list -m -f '{{.Dir}}' github.com/openeverest/openeverest/v2)/config/crd/bases"
+	kubectl apply -f "$$(go list -m -f '{{.Dir}}' github.com/recharte/openeverest-release-rehearsal/v2)/config/crd/bases"
 -- README.md --
-Markdown is not searched: github.com/openeverest/openeverest/v2
+Markdown is not searched: github.com/recharte/openeverest-release-rehearsal/v2
 -- internal/provider/provider.go --
 package provider
 
@@ -43,11 +43,11 @@ import (
 
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	backupv1alpha1 "github.com/openeverest/openeverest/v2/api/backup/v1alpha1"
-	"github.com/openeverest/openeverest/v2/config/crd/bases"
-	"github.com/openeverest/openeverest/v2/contract"
-	"github.com/openeverest/openeverest/v2/pkg/common"
-	"github.com/openeverest/openeverest/v2/provider-runtime/controller"
+	backupv1alpha1 "github.com/recharte/openeverest-release-rehearsal/v2/api/backup/v1alpha1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/config/crd/bases"
+	"github.com/recharte/openeverest-release-rehearsal/v2/contract"
+	"github.com/recharte/openeverest-release-rehearsal/v2/pkg/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/provider-runtime/controller"
 )
 
 var _ = bases.CRDs
@@ -76,8 +76,8 @@ import (
 
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	oebackup "github.com/openeverest/openeverest/v2/api/backup/v1alpha1"
-	runtime "github.com/openeverest/openeverest/v2/provider-runtime/controller"
+	oebackup "github.com/recharte/openeverest-release-rehearsal/v2/api/backup/v1alpha1"
+	runtime "github.com/recharte/openeverest-release-rehearsal/v2/provider-runtime/controller"
 )
 
 // Import uses the runtime only for the client it removed.
@@ -89,8 +89,8 @@ func Import(ctx context.Context, cl client.Client, bs *oebackup.BackupStorage) e
 package provider
 
 import (
-	oecommon "github.com/openeverest/openeverest/v2/pkg/common"
-	"github.com/openeverest/openeverest/v2/pkg/kubernetes"
+	oecommon "github.com/recharte/openeverest-release-rehearsal/v2/pkg/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/pkg/kubernetes"
 	"github.com/openeverest/provider-sdk/internal/generate"
 )
 
@@ -102,7 +102,7 @@ var (
 )
 
 func crds() string {
-	return "github.com/openeverest/openeverest/v2"
+	return "github.com/recharte/openeverest-release-rehearsal/v2"
 }
 -- internal/provider/clean.go --
 package provider
@@ -119,15 +119,15 @@ var _ = (&provider{}).BackupStorageS3("a", "b")
 -- testdata/old.go --
 package testdata
 
-import _ "github.com/openeverest/openeverest/v2/pkg/common"
+import _ "github.com/recharte/openeverest-release-rehearsal/v2/pkg/common"
 -- tools/go.mod --
 module example.com/provider-old/tools
 
-require github.com/openeverest/openeverest/v2 v2.0.0-alpha.2
+require github.com/recharte/openeverest-release-rehearsal/v2 v2.0.0-alpha.2
 -- tools/tools.go --
 package tools
 
-import _ "github.com/openeverest/openeverest/v2/pkg/common"
+import _ "github.com/recharte/openeverest-release-rehearsal/v2/pkg/common"
 -- want/.provider-sdk.yaml --
 # provider-sdk records here the OpenEverest version this project was last
 # migrated to and the migrations applied to it. provider-sdk migrate reads it.
@@ -139,8 +139,8 @@ migrations:
 package provider
 
 //go:generate go tool provider-sdk generate
-//go:generate go run github.com/openeverest/openeverest/provider-sdk/v2/cmd/provider-sdk@v2.1.0 verify
-//go:generate go run github.com/openeverest/openeverest/provider-sdk/v2/cmd/classgen stamp
+//go:generate go run github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/cmd/provider-sdk@v2.1.0 verify
+//go:generate go run github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/cmd/classgen stamp
 -- want/go.mod --
 module example.com/provider-old
 
@@ -148,17 +148,17 @@ go 1.27.1
 
 require (
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.119.0
-	github.com/openeverest/openeverest/api/v2 v2.1.0
-	github.com/openeverest/openeverest/backupstorageclasses/v2 v2.1.0
-	github.com/openeverest/openeverest/provider-runtime/v2 v2.1.0
-	github.com/openeverest/openeverest/provider-sdk/v2 v2.1.0
+	github.com/recharte/openeverest-release-rehearsal/api/v2 v2.1.0
+	github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2 v2.1.0
+	github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2 v2.1.0
+	github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2 v2.1.0
 	k8s.io/api v0.37.4
 )
 
 tool (
 	github.com/golangci/golangci-lint/v2/cmd/golangci-lint
-	github.com/openeverest/openeverest/provider-sdk/v2/cmd/classgen
-	github.com/openeverest/openeverest/provider-sdk/v2/cmd/provider-sdk
+	github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/cmd/classgen
+	github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/cmd/provider-sdk
 )
 
 require sigs.k8s.io/yaml v1.6.0 // indirect
@@ -176,9 +176,9 @@ import (
 	awss3 "github.com/aws/aws-sdk-go-v2/service/s3"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	s3client "github.com/openeverest/openeverest/backupstorageclasses/v2/s3/client"
-	"github.com/openeverest/openeverest/provider-runtime/v2/controller"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	s3client "github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2/s3/client"
+	"github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/controller"
 )
 
 // NewS3Client builds an S3 client for a BackupStorage of the s3 class. It
@@ -220,9 +220,9 @@ package openeverestcompat
 import (
 	"fmt"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	s3class "github.com/openeverest/openeverest/backupstorageclasses/v2/s3"
-	"github.com/openeverest/openeverest/provider-runtime/v2/controller"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	s3class "github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2/s3"
+	"github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/controller"
 )
 
 // BackupStorageS3 decodes a BackupStorage of the s3 class: its connection
@@ -262,7 +262,7 @@ import (
 
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	oebackup "github.com/openeverest/openeverest/api/v2/backup/v1"
+	oebackup "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
 
 	"example.com/provider-old/internal/openeverestcompat"
 )
@@ -276,9 +276,9 @@ func Import(ctx context.Context, cl client.Client, bs *oebackup.BackupStorage) e
 package provider
 
 import (
-	"github.com/openeverest/openeverest/api/v2/contract"
-	oecommon "github.com/openeverest/openeverest/v2/pkg/common"
-	"github.com/openeverest/openeverest/v2/pkg/kubernetes"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
+	oecommon "github.com/recharte/openeverest-release-rehearsal/v2/pkg/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/pkg/kubernetes"
 	"github.com/openeverest/provider-sdk/internal/generate"
 )
 
@@ -290,7 +290,7 @@ var (
 )
 
 func crds() string {
-	return "github.com/openeverest/openeverest/v2"
+	return "github.com/recharte/openeverest-release-rehearsal/v2"
 }
 -- want/internal/provider/provider.go --
 package provider
@@ -300,10 +300,10 @@ import (
 
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	backupv1alpha1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	"github.com/openeverest/openeverest/api/v2/contract"
-	bases "github.com/openeverest/openeverest/api/v2/crds"
-	"github.com/openeverest/openeverest/provider-runtime/v2/controller"
+	backupv1alpha1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
+	bases "github.com/recharte/openeverest-release-rehearsal/api/v2/crds"
+	"github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/controller"
 
 	"example.com/provider-old/internal/openeverestcompat"
 )

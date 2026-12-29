@@ -26,7 +26,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/kubetest"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/kubetest"
 )
 
 func random(t *testing.T, n int) []byte {

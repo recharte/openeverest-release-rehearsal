@@ -34,8 +34,8 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/openeverest/openeverest/api/v2/contract"
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/generate"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/generate"
 )
 
 const (

@@ -24,7 +24,7 @@ import (
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
 
-	"github.com/openeverest/openeverest/v2/internal/config"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/config"
 )
 
 // MustInitLogger initializes logger and panics in case of an error.

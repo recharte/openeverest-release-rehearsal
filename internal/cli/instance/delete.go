@@ -26,13 +26,13 @@ import (
 
 	"go.uber.org/zap"
 
-	"github.com/openeverest/openeverest/client/v2"
-	authcli "github.com/openeverest/openeverest/v2/internal/cli/auth"
-	"github.com/openeverest/openeverest/v2/internal/cli/clienterr"
-	"github.com/openeverest/openeverest/v2/internal/cli/confirm"
-	"github.com/openeverest/openeverest/v2/internal/cli/deletion"
-	"github.com/openeverest/openeverest/v2/internal/cli/output"
-	"github.com/openeverest/openeverest/v2/internal/cli/wait"
+	"github.com/recharte/openeverest-release-rehearsal/client/v2"
+	authcli "github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/auth"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/clienterr"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/confirm"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/deletion"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/output"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/wait"
 )
 
 // DeleteOptions configures `instance delete`.

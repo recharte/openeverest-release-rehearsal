@@ -59,6 +59,6 @@ func allowedImport(path string) bool {
 	if !strings.Contains(first, ".") {
 		return true // the standard library
 	}
-	return path == "github.com/openeverest/openeverest/api/v2/contract" ||
+	return path == "github.com/recharte/openeverest-release-rehearsal/api/v2/contract" ||
 		path == "k8s.io/apimachinery/pkg/apis/meta/v1"
 }

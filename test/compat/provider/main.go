@@ -27,9 +27,9 @@ import (
 
 	ctrl "sigs.k8s.io/controller-runtime"
 
-	"github.com/openeverest/openeverest/provider-runtime/v2/controller"
-	"github.com/openeverest/openeverest/provider-runtime/v2/reconciler"
-	"github.com/openeverest/openeverest/provider-runtime/v2/server"
+	"github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/controller"
+	"github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/reconciler"
+	"github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/server"
 )
 
 // provider runs as the Provider it is named after and accepts and

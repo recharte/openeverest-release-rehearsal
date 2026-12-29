@@ -25,7 +25,7 @@ import (
 	"k8s.io/apimachinery/pkg/runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/inventory"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/inventory"
 )
 
 // SummarySource provides the inventory summaries of some of the clusters an

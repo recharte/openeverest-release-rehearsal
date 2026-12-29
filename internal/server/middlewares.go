@@ -31,9 +31,9 @@ import (
 	"github.com/unrolled/secure/cspbuilder"
 	utilnet "k8s.io/apimachinery/pkg/util/net"
 
-	"github.com/openeverest/openeverest/v2/internal/kubernetes"
-	"github.com/openeverest/openeverest/v2/internal/oidc"
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/kubernetes"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/oidc"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
 )
 
 // Security header values used by the securityHeaders middleware.

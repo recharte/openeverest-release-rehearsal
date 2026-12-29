@@ -159,8 +159,8 @@ load-openeverest-controller-image: ## Import the OpenEverest controller image in
 
 .PHONY: install-crds
 install-crds: ## Install the OpenEverest CRDs of the core version pinned in go.mod (and your operator's CRDs) into the cluster.
-	go mod download github.com/openeverest/openeverest/api/v2
-	crds="$$(go list -m -f '{{.Dir}}' github.com/openeverest/openeverest/api/v2)/crds" && \
+	go mod download github.com/recharte/openeverest-release-rehearsal/api/v2
+	crds="$$(go list -m -f '{{.Dir}}' github.com/recharte/openeverest-release-rehearsal/api/v2)/crds" && \
 		kubectl apply --server-side -k "$$crds" && \
 		kubectl wait --for condition=established --timeout=60s -k "$$crds"
 	# TODO: install your operator's CRDs, e.g.:

@@ -23,8 +23,8 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	common "github.com/openeverest/openeverest/api/v2/common/v1"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	common "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
 )
 
 // StorageSettings is a BackupStorage as the package of its class decodes it.

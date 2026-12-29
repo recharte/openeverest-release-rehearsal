@@ -1,4 +1,4 @@
-module github.com/openeverest/openeverest/hack/tools
+module github.com/recharte/openeverest-release-rehearsal/hack/tools
 
 go 1.27.1
 

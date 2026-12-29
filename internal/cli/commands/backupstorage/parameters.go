@@ -18,8 +18,8 @@ package backupstorage
 import (
 	"github.com/spf13/cobra"
 
-	"github.com/openeverest/openeverest/v2/internal/cli"
-	backupstoragecli "github.com/openeverest/openeverest/v2/internal/cli/backupstorage"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli"
+	backupstoragecli "github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/backupstorage"
 )
 
 // addParameterFlags registers --parameter and the s3 shorthands, which

@@ -35,10 +35,10 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/manager"
 	metricsserver "sigs.k8s.io/controller-runtime/pkg/metrics/server"
 
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
-	"github.com/openeverest/openeverest/v2/internal/common"
-	monitoringcontroller "github.com/openeverest/openeverest/v2/internal/controller/monitoring"
-	"github.com/openeverest/openeverest/v2/internal/controller/secretusage"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
+	monitoringcontroller "github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/monitoring"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/secretusage"
 )
 
 // recordingManager records what is added to the manager instead of running

@@ -39,9 +39,9 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client/interceptor"
 	"sigs.k8s.io/yaml"
 
-	"github.com/openeverest/openeverest/api/v2/crds"
-	pluginv1 "github.com/openeverest/openeverest/api/v2/extensions/v1"
-	"github.com/openeverest/openeverest/v2/internal/controller/ssa"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/crds"
+	pluginv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/extensions/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/ssa"
 )
 
 // otherFieldOwner stands in for another writer of Plugin conditions.

@@ -19,7 +19,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/scaffold"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/scaffold"
 )
 
 var addConfigMapOpts struct {

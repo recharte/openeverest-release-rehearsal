@@ -38,11 +38,11 @@ import (
 	"k8s.io/apimachinery/pkg/util/validation/field"
 	"sigs.k8s.io/yaml"
 
-	"github.com/openeverest/openeverest/v2/internal/oidc"
-	"github.com/openeverest/openeverest/v2/internal/secretdefinition"
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
-	"github.com/openeverest/openeverest/v2/internal/server/handlers"
-	rbachandler "github.com/openeverest/openeverest/v2/internal/server/handlers/rbac"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/oidc"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/secretdefinition"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers"
+	rbachandler "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers/rbac"
 )
 
 func TestEverestErrorHandler_Conflict(t *testing.T) {

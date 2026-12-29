@@ -14,7 +14,7 @@
 
 package controller
 
-import "github.com/openeverest/openeverest/api/v2/contract"
+import "github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
 
 // PrivateKey returns the key of a label, annotation or finalizer private to
 // the named provider: <provider>.providers.openeverest.io/<name>. provider

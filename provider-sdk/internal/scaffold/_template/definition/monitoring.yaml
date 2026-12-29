@@ -26,7 +26,7 @@
 #                pods) or None.
 #
 # Declaring something means implementing it: see "Implement it" in
-# github.com/openeverest/openeverest/blob/main/provider-sdk/PROVIDER_DEVELOPMENT.md.
+# github.com/recharte/openeverest-release-rehearsal/blob/main/provider-sdk/PROVIDER_DEVELOPMENT.md.
 #
 # Example:
 #
