@@ -27,9 +27,9 @@ package upgrade
 var (
 	// Release is the latest release, while the contract is the one it was
 	// cut with; empty otherwise.
-	Release = "2.0.0-rc.1"
+	Release = "2.0.0-rc.2"
 
 	// upgradableFrom lists, comma-separated, the releases Release upgrades
 	// in place from. Empty, Release needs a fresh install.
-	upgradableFrom = "2.0.0-rc.0"
+	upgradableFrom = "2.0.0-rc.1"
 )
