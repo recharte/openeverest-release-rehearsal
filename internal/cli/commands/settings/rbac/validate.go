@@ -26,12 +26,12 @@ import (
 	"github.com/spf13/cobra"
 	"go.uber.org/zap"
 
-	"github.com/openeverest/openeverest/v2/internal/cli"
-	"github.com/openeverest/openeverest/v2/internal/cli/output"
-	"github.com/openeverest/openeverest/v2/internal/cli/utils"
-	"github.com/openeverest/openeverest/v2/internal/kubernetes"
-	"github.com/openeverest/openeverest/v2/internal/logger"
-	"github.com/openeverest/openeverest/v2/internal/rbac"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/output"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/utils"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/kubernetes"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/logger"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/rbac"
 )
 
 var (

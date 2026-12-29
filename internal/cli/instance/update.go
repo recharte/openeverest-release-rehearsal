@@ -27,11 +27,11 @@ import (
 	"go.uber.org/zap"
 	utilnet "k8s.io/apimachinery/pkg/util/net"
 
-	"github.com/openeverest/openeverest/client/v2"
-	"github.com/openeverest/openeverest/v2/internal/cli"
-	authcli "github.com/openeverest/openeverest/v2/internal/cli/auth"
-	"github.com/openeverest/openeverest/v2/internal/cli/clienterr"
-	"github.com/openeverest/openeverest/v2/internal/cli/output"
+	"github.com/recharte/openeverest-release-rehearsal/client/v2"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli"
+	authcli "github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/auth"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/clienterr"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/output"
 )
 
 // UpdateOptions configures `instance update`.

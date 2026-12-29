@@ -17,7 +17,7 @@
 // Package common contains common types for all commands.
 package common
 
-import "github.com/openeverest/openeverest/v2/internal/cli/output"
+import "github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/output"
 
 // ErrExitWithError is returned when a command shall exit with a non-zero status code
 // but not print the error message. The function returning the error is required to

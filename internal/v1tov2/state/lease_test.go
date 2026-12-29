@@ -27,7 +27,7 @@ import (
 	"k8s.io/utils/ptr"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/kubetest"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/kubetest"
 )
 
 func leaseClient(t *testing.T) (client.Client, string) { //nolint:ireturn // the client interface is what tests use

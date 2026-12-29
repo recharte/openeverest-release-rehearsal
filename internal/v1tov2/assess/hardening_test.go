@@ -25,9 +25,9 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/apihealth"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/providers"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/v1test"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/apihealth"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/providers"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/v1test"
 )
 
 const gcsEndpoint = "https://storage.googleapis.com"

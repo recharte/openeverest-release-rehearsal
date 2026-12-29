@@ -26,9 +26,9 @@ import (
 	"k8s.io/apimachinery/pkg/labels"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/inventory"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/kube"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/steps"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/inventory"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/kube"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/steps"
 )
 
 // freeze deletes the v1 admission webhooks, then scales the v1 operator and

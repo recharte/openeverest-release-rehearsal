@@ -21,7 +21,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/v1test"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/v1test"
 )
 
 func TestNewDatabase(t *testing.T) {

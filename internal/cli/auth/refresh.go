@@ -24,9 +24,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/openeverest/openeverest/client/v2"
-	"github.com/openeverest/openeverest/v2/internal/cli"
-	"github.com/openeverest/openeverest/v2/internal/cli/config"
+	"github.com/recharte/openeverest-release-rehearsal/client/v2"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/config"
 )
 
 // Refresh exchanges the stored refresh token for a new token pair, persists it to cfgPath,

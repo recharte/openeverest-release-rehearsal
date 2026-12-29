@@ -25,10 +25,10 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/compat"
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/generate"
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/imagebin"
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/scaffold"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/compat"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/generate"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/imagebin"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/scaffold"
 )
 
 const (

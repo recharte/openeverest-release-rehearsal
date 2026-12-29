@@ -27,8 +27,8 @@ import (
 	utilyaml "k8s.io/apimachinery/pkg/util/yaml"
 	"sigs.k8s.io/yaml"
 
-	"github.com/openeverest/openeverest/v2/config/backupstorageclasses"
-	"github.com/openeverest/openeverest/v2/config/policy"
+	"github.com/recharte/openeverest-release-rehearsal/v2/config/backupstorageclasses"
+	"github.com/recharte/openeverest-release-rehearsal/v2/config/policy"
 )
 
 //go:embed lifecycle_policies.yaml.tmpl

@@ -19,8 +19,8 @@ import (
 
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	"github.com/openeverest/openeverest/v2/internal/events"
-	"github.com/openeverest/openeverest/v2/internal/rbac"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/events"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/rbac"
 )
 
 // metaObject is the subset of metav1.Object the actor stamper needs.

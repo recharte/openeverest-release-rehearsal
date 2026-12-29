@@ -32,10 +32,10 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/adopt"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/cli"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/state"
-	"github.com/openeverest/openeverest/v2/test/v1tov2/framework"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/adopt"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/cli"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/state"
+	"github.com/recharte/openeverest-release-rehearsal/v2/test/v1tov2/framework"
 )
 
 // TestAdoptPartial is the adopt-partial lane: what adopt refuses, and a

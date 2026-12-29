@@ -26,9 +26,9 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/kube"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/state"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/steps"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/kube"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/state"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/steps"
 )
 
 // snapshot records the database before its Instance exists, once.

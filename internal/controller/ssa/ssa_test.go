@@ -33,10 +33,10 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 	"sigs.k8s.io/yaml"
 
-	common "github.com/openeverest/openeverest/api/v2/common/v1"
-	contractmonitoring "github.com/openeverest/openeverest/api/v2/contract/monitoring"
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
-	"github.com/openeverest/openeverest/v2/internal/controller/ssa"
+	common "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
+	contractmonitoring "github.com/recharte/openeverest-release-rehearsal/api/v2/contract/monitoring"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/ssa"
 )
 
 func newBinding() *monitoringv1.MonitoringBinding {

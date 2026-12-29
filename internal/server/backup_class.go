@@ -23,7 +23,7 @@ import (
 	"github.com/AlekSi/pointer"
 	"github.com/labstack/echo/v4"
 
-	"github.com/openeverest/openeverest/v2/internal/server/api"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
 )
 
 // ListBackupClasses lists all backup classes in the cluster.

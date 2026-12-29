@@ -31,8 +31,8 @@ import (
 	"k8s.io/client-go/util/retry"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/report"
-	"github.com/openeverest/openeverest/v2/internal/version"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/report"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/version"
 )
 
 const (

@@ -26,12 +26,12 @@ import (
 	"github.com/stretchr/testify/require"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/helmx"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/inventory"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/ledger"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/report"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/state"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/v1test"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/helmx"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/inventory"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/ledger"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/report"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/state"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/v1test"
 )
 
 func write(t *testing.T, c client.Client, dir string) *Export {

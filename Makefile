@@ -81,7 +81,7 @@ generate-kubebuilder-fixups: ## Undo the two things `kubebuilder create api` get
 	@# config/crd loads every CRD from api/crds, so a bases/ entry names a file that doesn't exist.
 	@perl -ni -e 'print unless m{^- bases/}' config/crd/kustomization.yaml
 	@# Kubebuilder builds a resource's path from PROJECT's repo, the core module.
-	@perl -pi -e 's{github\.com/openeverest/openeverest/v2/api/}{github.com/openeverest/openeverest/api/v2/}' PROJECT
+	@perl -pi -e 's{github\.com/openeverest/openeverest/v2/api/}{github.com/recharte/openeverest-release-rehearsal/api/v2/}' PROJECT
 
 # Kubebuilder also runs `make generate`, after `kubebuilder create api` and
 # `create webhook`.
@@ -110,8 +110,8 @@ GO_HAND_WRITTEN_FILES = $(shell grep -L '^// Code generated .* DO NOT EDIT\.$$' 
 
 format:                 ## Format source code.
 	$(TOOL) gofumpt -l -w $(GO_HAND_WRITTEN_FILES)
-	$(TOOL) goimports -local github.com/openeverest/openeverest -l -w $(GO_FILES)
-	$(TOOL) gci write --skip-generated -s standard -s default -s "prefix(github.com/openeverest/openeverest)" $(GO_FILES)
+	$(TOOL) goimports -local github.com/recharte/openeverest-release-rehearsal -l -w $(GO_FILES)
+	$(TOOL) gci write --skip-generated -s standard -s default -s "prefix(github.com/recharte/openeverest-release-rehearsal)" $(GO_FILES)
 
 .PHONY: check
 check:                  ## Run checks/linters for the whole project.
@@ -186,9 +186,9 @@ export CGO_ENABLED = 0
 export GOARCH ?= $(shell go env GOHOSTARCH)
 
 # Everest API server
-SERVER_LD_FLAGS = -X 'github.com/openeverest/openeverest/v2/internal/version.Version=$(RELEASE_VERSION)' \
-	-X 'github.com/openeverest/openeverest/v2/internal/version.FullCommit=$(RELEASE_FULLCOMMIT)' \
-	-X 'github.com/openeverest/openeverest/v2/internal/version.ProjectName=Everest API Server'
+SERVER_LD_FLAGS = -X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/version.Version=$(RELEASE_VERSION)' \
+	-X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/version.FullCommit=$(RELEASE_FULLCOMMIT)' \
+	-X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/version.ProjectName=Everest API Server'
 SERVER_BUILD_TAGS =
 SERVER_GC_FLAGS =
 
@@ -221,8 +221,8 @@ build-debug: build-server-helper	## Build Everest API server binary with debug s
 # for testing, such as feature builds, run `TELEMETRY_URL= BUILD_CHANNEL=feature make rc`
 # to have none, and to report their own channel if one is set at runtime.
 TELEMETRY_URL ?= https://telemetry.openeverest.tech/v2/heartbeat
-TELEMETRY_LD_FLAGS = -X 'github.com/openeverest/openeverest/v2/internal/config.TelemetryURL=$(TELEMETRY_URL)' \
-	-X 'github.com/openeverest/openeverest/v2/internal/config.BuildChannel=$(BUILD_CHANNEL)'
+TELEMETRY_LD_FLAGS = -X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/config.TelemetryURL=$(TELEMETRY_URL)' \
+	-X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/config.BuildChannel=$(BUILD_CHANNEL)'
 
 .PHONY: rc
 rc: BUILD_CHANNEL ?= rc
@@ -251,11 +251,11 @@ ifneq ($(shell printf '%s\n%s\n' '$(CLI_SUPPORTED_SERVERS_LOWEST)' '$(CLI_SUPPOR
 $(error CLI_SUPPORTED_SERVERS_LOWEST is above CLI_SUPPORTED_SERVERS_HIGHEST)
 endif
 endif
-CLI_LD_FLAGS = -X 'github.com/openeverest/openeverest/v2/internal/version.Version=$(RELEASE_VERSION)' \
-	-X 'github.com/openeverest/openeverest/v2/internal/version.FullCommit=$(RELEASE_FULLCOMMIT)' \
-	-X 'github.com/openeverest/openeverest/v2/internal/version.ProjectName=openeverest' \
-	-X 'github.com/openeverest/openeverest/v2/internal/cli/skew.Lowest=$(CLI_SUPPORTED_SERVERS_LOWEST)' \
-	-X 'github.com/openeverest/openeverest/v2/internal/cli/skew.Highest=$(CLI_SUPPORTED_SERVERS_HIGHEST)'
+CLI_LD_FLAGS = -X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/version.Version=$(RELEASE_VERSION)' \
+	-X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/version.FullCommit=$(RELEASE_FULLCOMMIT)' \
+	-X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/version.ProjectName=openeverest' \
+	-X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/skew.Lowest=$(CLI_SUPPORTED_SERVERS_LOWEST)' \
+	-X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/skew.Highest=$(CLI_SUPPORTED_SERVERS_HIGHEST)'
 CLI_BUILD_TAGS =
 CLI_GC_FLAGS =
 # Where build-cli-helper writes the binary; release-cli sets it per platform.
@@ -281,9 +281,9 @@ build-cli-debug: build-cli-helper	## Build the openeverest CLI binary with debug
 
 # everest-v1-to-v2, the tool that upgrades an OpenEverest v1 installation to
 # v2 in place. It is removed when v1 reaches end of life (#3923).
-V1_TO_V2_LD_FLAGS = -X 'github.com/openeverest/openeverest/v2/internal/version.Version=$(RELEASE_VERSION)' \
-	-X 'github.com/openeverest/openeverest/v2/internal/version.FullCommit=$(RELEASE_FULLCOMMIT)' \
-	-X 'github.com/openeverest/openeverest/v2/internal/version.ProjectName=everest-v1-to-v2'
+V1_TO_V2_LD_FLAGS = -X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/version.Version=$(RELEASE_VERSION)' \
+	-X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/version.FullCommit=$(RELEASE_FULLCOMMIT)' \
+	-X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/version.ProjectName=everest-v1-to-v2'
 # Where build-v1-to-v2 writes the binary; release-v1-to-v2 sets it per platform.
 V1_TO_V2_BIN = $(LOCALBIN)/everest-v1-to-v2
 # The GOOS/GOARCH pairs release-v1-to-v2 builds, which the Release workflow
@@ -321,8 +321,8 @@ release-cli: ## Build the openeverest CLI for every platform in CLI_PLATFORMS, a
 	done
 
 # Everest controller manager
-CONTROLLER_LD_FLAGS = -X 'github.com/openeverest/openeverest/v2/internal/version.Version=$(RELEASE_VERSION)' \
-	-X 'github.com/openeverest/openeverest/v2/internal/version.FullCommit=$(RELEASE_FULLCOMMIT)'
+CONTROLLER_LD_FLAGS = -X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/version.Version=$(RELEASE_VERSION)' \
+	-X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/version.FullCommit=$(RELEASE_FULLCOMMIT)'
 CONTROLLER_BUILD_TAGS =
 CONTROLLER_GC_FLAGS =
 
@@ -493,7 +493,7 @@ docker-build-compat-provider: ensure-localbin ## Build the compat e2e suite's te
 # refuses to start on CRDs older than its own contract version.
 COMPAT_E2E_PREVIOUS_IMG ?= $(IMAGE_PREFIX)/compat-e2e-previous:$(IMAGE_TAG)
 COMPAT_E2E_PREVIOUS_CONTRACT ?= 2.0.0-alpha.1
-COMPAT_E2E_PREVIOUS_LD_FLAGS = -X 'github.com/openeverest/openeverest/v2/internal/upgrade.contractVersion=$(COMPAT_E2E_PREVIOUS_CONTRACT)'
+COMPAT_E2E_PREVIOUS_LD_FLAGS = -X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/upgrade.contractVersion=$(COMPAT_E2E_PREVIOUS_CONTRACT)'
 
 .PHONY: docker-build-compat-previous
 docker-build-compat-previous: ensure-localbin ## Build the compat e2e suite's previous core image, this checkout's core needing contract version COMPAT_E2E_PREVIOUS_CONTRACT.
@@ -514,9 +514,9 @@ COMPAT_E2E_CONTROLLER_RELEASE ?= 99.0.0
 .PHONY: docker-build-compat-controller
 docker-build-compat-controller: ensure-localbin ## Build the compat e2e suite's controller image, this checkout's controller built as release COMPAT_E2E_CONTROLLER_RELEASE.
 	CGO_ENABLED=0 GOOS=linux go build -ldflags "\
-		-X 'github.com/openeverest/openeverest/v2/internal/version.Version=v$(COMPAT_E2E_CONTROLLER_RELEASE)' \
-		-X 'github.com/openeverest/openeverest/v2/internal/upgrade.Release=$(COMPAT_E2E_CONTROLLER_RELEASE)' \
-		-X 'github.com/openeverest/openeverest/v2/internal/upgrade.upgradableFrom=' \
+		-X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/version.Version=v$(COMPAT_E2E_CONTROLLER_RELEASE)' \
+		-X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/upgrade.Release=$(COMPAT_E2E_CONTROLLER_RELEASE)' \
+		-X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/upgrade.upgradableFrom=' \
 		$(COMPAT_E2E_PREVIOUS_LD_FLAGS)" \
 		-o "$(LOCALBIN)/compat-e2e-controller/openeverest-controller" ./cmd/openeverest-controller
 	docker build -f test/compat/controller/Dockerfile -t $(COMPAT_E2E_CONTROLLER_IMG) "$(LOCALBIN)/compat-e2e-controller"

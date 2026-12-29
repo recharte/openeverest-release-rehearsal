@@ -23,10 +23,10 @@ import (
 
 	"github.com/spf13/cobra"
 
-	accountscli "github.com/openeverest/openeverest/v2/internal/accounts/cli"
-	"github.com/openeverest/openeverest/v2/internal/cli"
-	"github.com/openeverest/openeverest/v2/internal/cli/output"
-	"github.com/openeverest/openeverest/v2/internal/logger"
+	accountscli "github.com/recharte/openeverest-release-rehearsal/v2/internal/accounts/cli"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/output"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/logger"
 )
 
 var (

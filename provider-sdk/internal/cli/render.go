@@ -14,7 +14,7 @@
 
 package cli
 
-import "github.com/openeverest/openeverest/provider-sdk/v2/internal/chartrender"
+import "github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/chartrender"
 
 // renderHelp describes, for generate and verify, the cluster the chart is
 // rendered for.

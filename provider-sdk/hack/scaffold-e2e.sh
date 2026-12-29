@@ -48,7 +48,7 @@ bin/provider-sdk add backup --include-mirror
 
 echo "--- build against this checkout"
 for m in api backupstorageclasses provider-runtime provider-sdk; do
-	go mod edit -replace "github.com/openeverest/openeverest/$m/v2=$root/$m"
+	go mod edit -replace "github.com/recharte/openeverest-release-rehearsal/$m/v2=$root/$m"
 done
 go mod tidy
 

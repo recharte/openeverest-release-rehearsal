@@ -23,7 +23,7 @@ import (
 	"k8s.io/apimachinery/pkg/api/equality"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/inventory"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/inventory"
 )
 
 // exposed returns the component whose Service v1 exposed as the

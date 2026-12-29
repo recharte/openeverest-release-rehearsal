@@ -18,8 +18,8 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/inventory"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/names"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/inventory"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/names"
 )
 
 // namesOf returns what of the table of names the installation inv has.

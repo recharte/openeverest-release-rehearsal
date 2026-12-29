@@ -17,8 +17,8 @@ package monitoring
 import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	contractmonitoring "github.com/openeverest/openeverest/api/v2/contract/monitoring"
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
+	contractmonitoring "github.com/recharte/openeverest-release-rehearsal/api/v2/contract/monitoring"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
 )
 
 // The identifiers below moved to contract/monitoring, which core and the

@@ -24,8 +24,8 @@ import (
 
 	"github.com/labstack/echo/v4"
 
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
 )
 
 // ListInstances lists all instances in a namespace.

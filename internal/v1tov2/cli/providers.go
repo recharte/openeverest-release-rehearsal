@@ -23,7 +23,7 @@ import (
 	helmcli "helm.sh/helm/v3/pkg/cli"
 	"helm.sh/helm/v3/pkg/registry"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/providers"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/providers"
 )
 
 // chartsDir is the directory of the work directory that keeps the provider

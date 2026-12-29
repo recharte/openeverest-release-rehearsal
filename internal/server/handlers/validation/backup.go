@@ -18,9 +18,9 @@ package validation
 import (
 	"context"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	"github.com/openeverest/openeverest/v2/internal/backupadmission"
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/backupadmission"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
 )
 
 // ListBackups proxies the request to the next handler.

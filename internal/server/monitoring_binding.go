@@ -19,7 +19,7 @@ import (
 
 	"github.com/labstack/echo/v4"
 
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
 )
 
 // ListMonitoringBindings lists monitoring bindings in the namespace, optionally

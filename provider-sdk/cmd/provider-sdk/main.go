@@ -14,7 +14,7 @@
 
 package main
 
-import "github.com/openeverest/openeverest/provider-sdk/v2/internal/cli"
+import "github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/cli"
 
 func main() {
 	cli.Execute()

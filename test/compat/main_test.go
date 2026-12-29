@@ -38,8 +38,8 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/config"
 
-	"github.com/openeverest/openeverest/api/v2/contract"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 // config is what the suite reads from the environment; the

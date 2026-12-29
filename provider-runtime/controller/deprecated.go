@@ -17,11 +17,11 @@ package controller
 import (
 	corev1 "k8s.io/api/core/v1"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	"github.com/openeverest/openeverest/api/v2/contract"
-	"github.com/openeverest/openeverest/api/v2/contract/definitions"
-	"github.com/openeverest/openeverest/api/v2/contract/referents"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract/definitions"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract/referents"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 // The identifiers below moved to the contract packages, which core and the

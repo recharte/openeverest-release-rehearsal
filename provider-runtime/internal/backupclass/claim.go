@@ -30,8 +30,8 @@ import (
 	utiljson "k8s.io/apimachinery/pkg/util/json"
 	"sigs.k8s.io/yaml"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	"github.com/openeverest/openeverest/api/v2/crds"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/crds"
 )
 
 // backupClassCRD is the file of the BackupClass CRD in crds.CRDs.

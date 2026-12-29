@@ -30,9 +30,9 @@ import (
 	"go.uber.org/zap"
 	"k8s.io/apimachinery/pkg/util/duration"
 
-	"github.com/openeverest/openeverest/client/v2"
-	"github.com/openeverest/openeverest/v2/internal/cli"
-	authcli "github.com/openeverest/openeverest/v2/internal/cli/auth"
+	"github.com/recharte/openeverest-release-rehearsal/client/v2"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli"
+	authcli "github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/auth"
 )
 
 // Config holds the shared configuration for provider CLI runners.

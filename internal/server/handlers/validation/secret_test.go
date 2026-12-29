@@ -35,14 +35,14 @@ import (
 	ctrlclient "sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	commonv1 "github.com/openeverest/openeverest/api/v2/common/v1"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
-	"github.com/openeverest/openeverest/v2/internal/common"
-	"github.com/openeverest/openeverest/v2/internal/kubernetes"
-	"github.com/openeverest/openeverest/v2/internal/server/handlers"
-	k8shandler "github.com/openeverest/openeverest/v2/internal/server/handlers/k8s"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	commonv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/kubernetes"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers"
+	k8shandler "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers/k8s"
 )
 
 // testCA is a self-signed CA certificate whose private key was discarded.

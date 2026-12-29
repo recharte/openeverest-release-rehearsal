@@ -71,7 +71,7 @@ inside it. For where it sits and who calls what, see
 ## 2. Scaffold the project
 
 ```bash
-go install github.com/openeverest/openeverest/provider-sdk/v2/cmd/provider-sdk@latest
+go install github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/cmd/provider-sdk@latest
 
 provider-sdk init \
   --name my-database \

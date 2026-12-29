@@ -31,13 +31,13 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	fakeclient "sigs.k8s.io/controller-runtime/pkg/client/fake"
 
-	apicommon "github.com/openeverest/openeverest/api/v2/common/v1"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	"github.com/openeverest/openeverest/v2/internal/kubernetes"
-	"github.com/openeverest/openeverest/v2/internal/plugintoken"
-	"github.com/openeverest/openeverest/v2/internal/rbac"
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
-	"github.com/openeverest/openeverest/v2/internal/server/handlers"
+	apicommon "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/kubernetes"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/plugintoken"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/rbac"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers"
 )
 
 // scopePolicy is the policy the scope tests ask about: alice may create

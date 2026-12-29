@@ -22,7 +22,7 @@ import (
 
 	"go.uber.org/zap"
 
-	"github.com/openeverest/openeverest/v2/internal/cli/tui"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/tui"
 )
 
 // Step provides a way to run a function with a

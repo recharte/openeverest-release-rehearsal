@@ -3,7 +3,7 @@
 # Component names are the logical roles used in topologies (e.g. engine, proxy).
 #
 # Run `provider-sdk add component` to add components interactively.
-# For more details, see github.com/openeverest/openeverest/blob/main/provider-sdk/PROVIDER_DEVELOPMENT.md.
+# For more details, see github.com/recharte/openeverest-release-rehearsal/blob/main/provider-sdk/PROVIDER_DEVELOPMENT.md.
 
 # The name of the Provider CR this repository ships, and the value users put in
 # spec.providerRef.name on an Instance. Keep it in sync with

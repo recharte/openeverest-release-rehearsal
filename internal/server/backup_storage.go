@@ -21,8 +21,8 @@ import (
 
 	"github.com/labstack/echo/v4"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	"github.com/openeverest/openeverest/v2/internal/server/api"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
 )
 
 // ListBackupStorages lists the backup storages in a namespace, optionally those

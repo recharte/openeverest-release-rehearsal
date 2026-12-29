@@ -21,7 +21,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/migrate"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/migrate"
 )
 
 var migrateOpts struct {

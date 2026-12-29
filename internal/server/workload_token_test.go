@@ -43,15 +43,15 @@ import (
 	fakeclient "sigs.k8s.io/controller-runtime/pkg/client/fake"
 	"sigs.k8s.io/controller-runtime/pkg/client/interceptor"
 
-	commonv1 "github.com/openeverest/openeverest/api/v2/common/v1"
-	pluginv1 "github.com/openeverest/openeverest/api/v2/extensions/v1"
-	"github.com/openeverest/openeverest/v2/internal/common"
-	"github.com/openeverest/openeverest/v2/internal/config"
-	"github.com/openeverest/openeverest/v2/internal/kubernetes"
-	"github.com/openeverest/openeverest/v2/internal/plugintoken"
-	"github.com/openeverest/openeverest/v2/internal/rbac"
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
-	"github.com/openeverest/openeverest/v2/internal/session"
+	commonv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
+	pluginv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/extensions/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/config"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/kubernetes"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/plugintoken"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/rbac"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/session"
 )
 
 const (

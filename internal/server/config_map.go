@@ -21,7 +21,7 @@ import (
 	"github.com/labstack/echo/v4"
 	corev1 "k8s.io/api/core/v1"
 
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
 )
 
 // CreateConfigMap creates a new ConfigMap in the specified cluster and namespace.

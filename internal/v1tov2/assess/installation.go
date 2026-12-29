@@ -20,8 +20,8 @@ import (
 
 	goversion "github.com/hashicorp/go-version"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/inventory"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/providers"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/inventory"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/providers"
 )
 
 // releaseDeployed is the status of a Helm release revision that installed

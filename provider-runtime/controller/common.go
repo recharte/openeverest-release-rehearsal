@@ -40,12 +40,12 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
 	"sigs.k8s.io/structured-merge-diff/v6/value"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	apicommon "github.com/openeverest/openeverest/api/v2/common/v1"
-	"github.com/openeverest/openeverest/api/v2/contract"
-	"github.com/openeverest/openeverest/api/v2/contract/referents"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	"github.com/openeverest/openeverest/provider-runtime/v2/internal/backupclass"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	apicommon "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract/referents"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	"github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/internal/backupclass"
 )
 
 // =============================================================================

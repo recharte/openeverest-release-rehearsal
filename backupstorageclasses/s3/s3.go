@@ -14,7 +14,7 @@
 
 package s3
 
-import "github.com/openeverest/openeverest/backupstorageclasses/v2"
+import "github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2"
 
 const (
 	// ClassName is the name of the s3 BackupStorageClass, for Amazon S3 and

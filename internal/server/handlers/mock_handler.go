@@ -5,7 +5,7 @@ package handlers
 import (
 	context "context"
 
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
 
 	corev1 "k8s.io/api/core/v1"
 
@@ -13,13 +13,13 @@ import (
 
 	mock "github.com/stretchr/testify/mock"
 
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
 
 	storagev1 "k8s.io/api/storage/v1"
 
-	v1 "github.com/openeverest/openeverest/api/v2/backup/v1"
+	v1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
 
-	v2corev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	v2corev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 
 	watch "k8s.io/apimachinery/pkg/watch"
 )

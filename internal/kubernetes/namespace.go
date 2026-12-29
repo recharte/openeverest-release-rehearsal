@@ -25,7 +25,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	ctrlclient "sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
 )
 
 // GetSystemNamespaces returns a list of namespaces that should be excluded from database operations.

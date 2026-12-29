@@ -24,7 +24,7 @@ import (
 	logf "sigs.k8s.io/controller-runtime/pkg/log"
 	"sigs.k8s.io/controller-runtime/pkg/manager"
 
-	"github.com/openeverest/openeverest/v2/internal/controller/secretusage"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/secretusage"
 )
 
 // secretProtectionFlag turns the in-use protection of Secrets on or off; the

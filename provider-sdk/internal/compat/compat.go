@@ -35,13 +35,13 @@ import (
 	"golang.org/x/mod/modfile"
 	"golang.org/x/mod/module"
 
-	"github.com/openeverest/openeverest/api/v2/contract"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
 )
 
 // CoreModule is the module path of the OpenEverest API types and contract,
 // whose contract.Version a provider is stamped with. It is released with
 // every OpenEverest core, at the same version.
-const CoreModule = "github.com/openeverest/openeverest/api/v2"
+const CoreModule = "github.com/recharte/openeverest-release-rehearsal/api/v2"
 
 // Module is a module version, with the module that replaces it, if any.
 type Module struct {

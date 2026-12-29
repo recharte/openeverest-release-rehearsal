@@ -32,7 +32,7 @@ import (
 	"go.uber.org/zap"
 	"go.uber.org/zap/zaptest/observer"
 
-	"github.com/openeverest/openeverest/client/v2"
+	"github.com/recharte/openeverest-release-rehearsal/client/v2"
 )
 
 // clusterPresetJSON returns the ClusterInstancePreset the test servers serve

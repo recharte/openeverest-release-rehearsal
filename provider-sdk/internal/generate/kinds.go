@@ -20,7 +20,7 @@ import (
 	"regexp"
 	"strings"
 
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 var kindPattern = regexp.MustCompile(oecorev1.KindPattern)

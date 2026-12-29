@@ -19,7 +19,7 @@ import (
 
 	ctrlclient "sigs.k8s.io/controller-runtime/pkg/client"
 
-	extensionsv1 "github.com/openeverest/openeverest/api/v2/extensions/v1"
+	extensionsv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/extensions/v1"
 )
 
 // ListPlugins returns list of plugins that match the criteria.

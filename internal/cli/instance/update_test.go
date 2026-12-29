@@ -31,7 +31,7 @@ import (
 	"go.uber.org/zap"
 	"go.uber.org/zap/zaptest/observer"
 
-	"github.com/openeverest/openeverest/v2/internal/cli"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli"
 )
 
 // newUpdateServer serves the provider, the instance GET and the instance PATCH.

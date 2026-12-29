@@ -23,7 +23,7 @@ import (
 	"github.com/stretchr/testify/require"
 	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
 
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/classgen"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/classgen"
 )
 
 func object(props map[string]apiextensionsv1.JSONSchemaProps) apiextensionsv1.JSONSchemaProps {

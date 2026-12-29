@@ -21,8 +21,8 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	ctrlclient "sigs.k8s.io/controller-runtime/pkg/client"
 
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
 )
 
 // ListMonitoringBindings returns the monitoring bindings in the namespace,

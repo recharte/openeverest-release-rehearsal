@@ -25,11 +25,11 @@ import (
 	"github.com/spf13/cobra"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/cli"
-	"github.com/openeverest/openeverest/v2/internal/cli/skew"
-	"github.com/openeverest/openeverest/v2/internal/cli/utils"
-	"github.com/openeverest/openeverest/v2/internal/logger"
-	"github.com/openeverest/openeverest/v2/internal/version"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/skew"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/utils"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/logger"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/version"
 )
 
 var (

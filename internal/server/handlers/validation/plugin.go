@@ -17,7 +17,7 @@ package validation
 import (
 	"context"
 
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
 )
 
 // ListPlugins proxies the request to the next handler.

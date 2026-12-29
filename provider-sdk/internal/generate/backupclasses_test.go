@@ -28,10 +28,10 @@ import (
 	// builds it with this module's graph.
 	_ "k8s.io/apimachinery/pkg/util/yaml"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	"github.com/openeverest/openeverest/api/v2/contract"
-	"github.com/openeverest/openeverest/backupstorageclasses/v2/s3"
-	_ "github.com/openeverest/openeverest/provider-runtime/v2/controller"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
+	"github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2/s3"
+	_ "github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/controller"
 )
 
 func TestAssembleBackupClasses_BackupStorageClasses(t *testing.T) {
@@ -362,9 +362,9 @@ backupStorageClasses:
 import (
 	"testing"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
 
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/generate/`+dir+`/definition/backupclasses"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/generate/`+dir+`/definition/backupclasses"
 )
 
 func TestShipped(t *testing.T) {

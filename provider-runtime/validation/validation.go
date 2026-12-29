@@ -23,8 +23,8 @@ import (
 
 	"k8s.io/apimachinery/pkg/util/validation/field"
 
-	"github.com/openeverest/openeverest/provider-runtime/v2/controller"
-	"github.com/openeverest/openeverest/provider-runtime/v2/internal/topologyrule"
+	"github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/controller"
+	"github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/internal/topologyrule"
 )
 
 // maxSummarized is how many errors Summary spells out.
