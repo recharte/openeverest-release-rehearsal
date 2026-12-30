@@ -131,3 +131,10 @@ require (
 	sigs.k8s.io/randfill v1.0.0 // indirect
 	sigs.k8s.io/structured-merge-diff/v6 v6.4.2 // indirect
 )
+
+// Development placeholders: the release workflow sets the released versions.
+replace (
+	github.com/recharte/openeverest-release-rehearsal/api/v2 => ../api
+	github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2 => ../backupstorageclasses
+	github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2 => ../provider-runtime
+)
