@@ -29,9 +29,9 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/planfile"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/state"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/steps"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/planfile"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/state"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/steps"
 )
 
 // acceptTimeout bounds the wait for the v2 controller to accept the

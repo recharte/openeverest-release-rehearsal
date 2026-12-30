@@ -23,7 +23,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"gopkg.in/yaml.v3"
 
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/chartrender"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/chartrender"
 )
 
 const stampKey = "openeverest.io/contract-version"

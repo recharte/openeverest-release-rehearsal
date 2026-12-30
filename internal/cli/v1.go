@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/openeverest/openeverest/v2/internal/upgrade"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/upgrade"
 )
 
 // v1Advice ends every message about OpenEverest 1.x: which CLI to use with

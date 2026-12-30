@@ -19,7 +19,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/v1test"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/v1test"
 )
 
 // TestNoV2FinalizerIsV1s fails when a finalizer of v2 is one switch tells

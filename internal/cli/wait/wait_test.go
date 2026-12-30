@@ -27,8 +27,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	authcli "github.com/openeverest/openeverest/v2/internal/cli/auth"
-	"github.com/openeverest/openeverest/v2/internal/cli/wait"
+	authcli "github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/auth"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/wait"
 )
 
 // phaseCond mirrors the real instance condition: Ready succeeds, Failed fails,

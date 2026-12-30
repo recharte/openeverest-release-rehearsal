@@ -139,7 +139,7 @@ spec:
 	require.NoError(t, writeGoTypesOverlay(crdDir, overlay))
 	data, err := os.ReadFile(overlay) //nolint:gosec // the test's own file
 	require.NoError(t, err)
-	assert.Contains(t, string(data), "github.com/openeverest/openeverest/api/v2/test/v1")
+	assert.Contains(t, string(data), "github.com/recharte/openeverest-release-rehearsal/api/v2/test/v1")
 	assert.NotContains(t, string(data), "/test/v2")
 }
 

@@ -27,9 +27,9 @@ import (
 	"k8s.io/apimachinery/pkg/util/validation/field"
 	"sigs.k8s.io/yaml"
 
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	"github.com/openeverest/openeverest/provider-runtime/v2/controller"
-	"github.com/openeverest/openeverest/provider-runtime/v2/validation"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	"github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/controller"
+	"github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/validation"
 )
 
 const uiTypeNumber = "number"

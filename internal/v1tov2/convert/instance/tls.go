@@ -18,7 +18,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/names"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/names"
 )
 
 // The TLS parameters of the Percona providers (spec.parameters.tls).

@@ -48,12 +48,12 @@ import (
 	k8serrors "k8s.io/apimachinery/pkg/api/errors"
 	ctrlclient "sigs.k8s.io/controller-runtime/pkg/client"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	commonv1 "github.com/openeverest/openeverest/api/v2/common/v1"
-	"github.com/openeverest/openeverest/api/v2/contract/definitions"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
-	"github.com/openeverest/openeverest/v2/internal/common"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	commonv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract/definitions"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
 )
 
 // Kind is the kind of object that defines a Secret.

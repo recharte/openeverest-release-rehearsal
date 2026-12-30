@@ -8,7 +8,7 @@ module example.com/provider
 
 go 1.27.1
 
-require github.com/openeverest/openeverest/api/v2 v2.1.0
+require github.com/recharte/openeverest-release-rehearsal/api/v2 v2.1.0
 -- .provider-sdk.yaml --
 # provider-sdk records here the OpenEverest version this project was last
 # migrated to and the migrations applied to it. provider-sdk migrate reads it.
@@ -21,8 +21,8 @@ package provider
 import (
 	corev1 "k8s.io/api/core/v1"
 
-	backupv1alpha1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	corev1alpha1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	backupv1alpha1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	corev1alpha1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 // Sync reads a corev1alpha1.Instance of core.openeverest.io/v1alpha1, as
@@ -50,7 +50,7 @@ package provider
 import (
 	oecorev1 "example.com/other/core/v1"
 
-	corev1alpha1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	corev1alpha1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 var (
@@ -63,18 +63,18 @@ package provider
 // finalizer is what a release before OpenEverest 2 set.
 const finalizer = "everest.percona.com/provider-finalizer"
 -- Makefile --
-OPENEVEREST_MODULE = github.com/openeverest/openeverest/v2
+OPENEVEREST_MODULE = github.com/recharte/openeverest-release-rehearsal/v2
 OPENEVEREST_CRDS = $$(go list -m -f '{{.Dir}}' $(OPENEVEREST_MODULE))/config/crd/bases
 
 install-crds:
-	go mod download github.com/openeverest/openeverest/v2
-	kubectl apply -f "$$(go list -m -f '{{.Dir}}' github.com/openeverest/openeverest/v2)/config/crd/bases"
-	go install github.com/openeverest/openeverest/v2/cmd/cli@latest
+	go mod download github.com/recharte/openeverest-release-rehearsal/v2
+	kubectl apply -f "$$(go list -m -f '{{.Dir}}' github.com/recharte/openeverest-release-rehearsal/v2)/config/crd/bases"
+	go install github.com/recharte/openeverest-release-rehearsal/v2/cmd/cli@latest
 -- .github/workflows/test.yaml --
 jobs:
   test:
     steps:
-      - run: version=$(awk '$1 == "github.com/openeverest/openeverest/v2" {print $2}' go.mod)
+      - run: version=$(awk '$1 == "github.com/recharte/openeverest-release-rehearsal/v2" {print $2}' go.mod)
 -- .golangci.yml --
 formatters:
   settings:
@@ -82,7 +82,7 @@ formatters:
       sections:
         - standard
         - default
-        - prefix(github.com/openeverest/openeverest/v2)
+        - prefix(github.com/recharte/openeverest-release-rehearsal/v2)
 -- CHANGELOG.md --
 - Moved to core.openeverest.io/v1alpha1.
 -- README.md --
@@ -304,7 +304,7 @@ go 1.27.1
 -- api/schema.go --
 package api
 
-//go:generate -command classgen go run github.com/openeverest/openeverest/v2/pkg/classgen/cmd@v2.0.0-alpha.2 --package .
+//go:generate -command classgen go run github.com/recharte/openeverest-release-rehearsal/v2/pkg/classgen/cmd@v2.0.0-alpha.2 --package .
 //go:generate classgen --type Parameters --output zz_generated.parameters.yaml
 -- want/.provider-sdk.yaml --
 # provider-sdk records here the OpenEverest version this project was last
@@ -319,8 +319,8 @@ package provider
 import (
 	corev1 "k8s.io/api/core/v1"
 
-	commonv1 "github.com/openeverest/openeverest/api/v2/common/v1"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	commonv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 // Sync reads a oecorev1.Instance of core.openeverest.io/v1, as
@@ -348,7 +348,7 @@ package provider
 import (
 	oecorev1 "example.com/other/core/v1"
 
-	oecorev12 "github.com/openeverest/openeverest/api/v2/core/v1"
+	oecorev12 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 var (
@@ -356,18 +356,18 @@ var (
 	_ oecorev12.Instance
 )
 -- want/Makefile --
-OPENEVEREST_MODULE = github.com/openeverest/openeverest/api/v2
+OPENEVEREST_MODULE = github.com/recharte/openeverest-release-rehearsal/api/v2
 OPENEVEREST_CRDS = $$(go list -m -f '{{.Dir}}' $(OPENEVEREST_MODULE))/crds
 
 install-crds:
-	go mod download github.com/openeverest/openeverest/api/v2
-	kubectl apply -f "$$(go list -m -f '{{.Dir}}' github.com/openeverest/openeverest/api/v2)/crds"
-	go install github.com/openeverest/openeverest/v2/cmd/cli@latest
+	go mod download github.com/recharte/openeverest-release-rehearsal/api/v2
+	kubectl apply -f "$$(go list -m -f '{{.Dir}}' github.com/recharte/openeverest-release-rehearsal/api/v2)/crds"
+	go install github.com/recharte/openeverest-release-rehearsal/v2/cmd/cli@latest
 -- want/.github/workflows/test.yaml --
 jobs:
   test:
     steps:
-      - run: version=$(awk '$1 == "github.com/openeverest/openeverest/api/v2" {print $2}' go.mod)
+      - run: version=$(awk '$1 == "github.com/recharte/openeverest-release-rehearsal/api/v2" {print $2}' go.mod)
 -- want/.golangci.yml --
 formatters:
   settings:
@@ -375,7 +375,7 @@ formatters:
       sections:
         - standard
         - default
-        - prefix(github.com/openeverest/openeverest)
+        - prefix(github.com/recharte/openeverest-release-rehearsal)
 -- want/README.md --
 Create an Instance of `core.openeverest.io/v1`, setting
 `spec.components.<name>.service.loadBalancerSourceRanges`.

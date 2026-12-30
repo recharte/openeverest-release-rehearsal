@@ -24,7 +24,7 @@ import (
 
 	"helm.sh/helm/v3/pkg/chartutil"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/names"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/names"
 )
 
 // keyServer is the values key of the server, in v1 and v2 alike.

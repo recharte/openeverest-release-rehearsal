@@ -31,9 +31,9 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 	"sigs.k8s.io/controller-runtime/pkg/client/interceptor"
 
-	"github.com/openeverest/openeverest/api/v2/contract"
-	"github.com/openeverest/openeverest/v2/internal/cli"
-	"github.com/openeverest/openeverest/v2/internal/kubernetes"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/kubernetes"
 )
 
 func TestOpenEverestNamespace(t *testing.T) {

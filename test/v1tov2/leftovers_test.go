@@ -33,9 +33,9 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	pkgcommon "github.com/openeverest/openeverest/v2/internal/common"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/state"
-	"github.com/openeverest/openeverest/v2/test/v1tov2/framework"
+	pkgcommon "github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/state"
+	"github.com/recharte/openeverest-release-rehearsal/v2/test/v1tov2/framework"
 )
 
 // leftovers is the data v1 keeps in a storage but no longer lists, which

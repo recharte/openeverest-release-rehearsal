@@ -31,7 +31,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/netretry"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/netretry"
 )
 
 // BuildTool builds openeverest-v1-to-v2 from the repository into dir, the way

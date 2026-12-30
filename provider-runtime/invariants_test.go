@@ -35,12 +35,12 @@ import (
 const (
 	// runtimePath prefixes every package of provider-runtime; the functions
 	// in an allowlist are named relative to it.
-	runtimePath = "github.com/openeverest/openeverest/provider-runtime/v2/"
+	runtimePath = "github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/"
 	// modulePath is the api module, which holds the contract packages, whose rules provider-runtime
 	// runs as much as its own code; their functions are named relative to it.
-	modulePath = "github.com/openeverest/openeverest/api/v2/"
+	modulePath = "github.com/recharte/openeverest-release-rehearsal/api/v2/"
 	// backupAPIPath declares the execution union of a BackupClass.
-	backupAPIPath = "github.com/openeverest/openeverest/api/v2/backup/v1"
+	backupAPIPath = "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
 )
 
 // member is a part of the execution union of a BackupClass: what says who

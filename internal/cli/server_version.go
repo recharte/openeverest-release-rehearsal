@@ -20,7 +20,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/openeverest/openeverest/client/v2"
+	"github.com/recharte/openeverest-release-rehearsal/client/v2"
 )
 
 // ServerVersion returns the version the server reports in GET /v1/version.

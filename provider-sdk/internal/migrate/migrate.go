@@ -14,7 +14,7 @@
 
 // Package migrate moves a provider or an integration built against
 // OpenEverest up to v2.0.0-alpha.2, which required the single module
-// github.com/openeverest/openeverest/v2 and provider-sdk v0, onto the modules
+// github.com/recharte/openeverest-release-rehearsal/v2 and provider-sdk v0, onto the modules
 // OpenEverest split its repository into: api/v2, provider-runtime/v2,
 // backupstorageclasses/v2, client/v2 and provider-sdk/v2. It also moves it
 // onto the v1 versions of the API groups, which replaced v1alpha1 in place,
@@ -42,7 +42,7 @@ import (
 	"golang.org/x/mod/modfile"
 	"golang.org/x/mod/semver"
 
-	"github.com/openeverest/openeverest/api/v2/contract"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
 )
 
 // ModulesMigration is the name of the migration onto the OpenEverest modules,

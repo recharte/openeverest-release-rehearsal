@@ -32,10 +32,10 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
-	accountspkg "github.com/openeverest/openeverest/v2/internal/accounts"
-	"github.com/openeverest/openeverest/v2/internal/common"
-	"github.com/openeverest/openeverest/v2/internal/kubernetes"
-	"github.com/openeverest/openeverest/v2/internal/session"
+	accountspkg "github.com/recharte/openeverest-release-rehearsal/v2/internal/accounts"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/kubernetes"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/session"
 )
 
 func TestEnsureBootstrapSecrets(t *testing.T) {

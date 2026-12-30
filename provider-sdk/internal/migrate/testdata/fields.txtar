@@ -7,10 +7,10 @@ files under want/ are what provider-sdk migrate leaves.
 package provider
 
 import (
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	extensionsv1 "github.com/openeverest/openeverest/api/v2/extensions/v1"
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	extensionsv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/extensions/v1"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
 )
 
 func expose(svc *oecorev1.Service) ([]string, string) {
@@ -54,8 +54,8 @@ func plugin(p *extensionsv1.PluginSpec) (bool, extensionsv1.PluginSpec) {
 package provider
 
 import (
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 func leftovers(v *oecorev1.ComponentVersion, c *oecorev1.ConnectionTLS, b *backupv1.Backup, size string) {
@@ -70,9 +70,9 @@ func leftovers(v *oecorev1.ComponentVersion, c *oecorev1.ConnectionTLS, b *backu
 package provider
 
 import (
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
 )
 
 func values(target backupv1.RecoveryTarget) (backupv1.DataSourcePointInTime, oecorev1.BackupScheduleRetention, bool) {
@@ -92,7 +92,7 @@ func storage() int {
 -- runtime.go --
 package provider
 
-import "github.com/openeverest/openeverest/provider-runtime/v2/controller"
+import "github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/controller"
 
 func execution(size string) controller.BackupExecutionStatus {
 	s := controller.BackupExecutionStatus{Size: &size, Message: "done"}
@@ -103,10 +103,10 @@ func execution(size string) controller.BackupExecutionStatus {
 package provider
 
 import (
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	extensionsv1 "github.com/openeverest/openeverest/api/v2/extensions/v1"
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	extensionsv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/extensions/v1"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
 
 	"example.com/fields/internal/openeverestcompat"
 )
@@ -154,9 +154,9 @@ func plugin(p *extensionsv1.PluginSpec) (bool, extensionsv1.PluginSpec) {
 package provider
 
 import (
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
 )
 
 func values(target backupv1.RecoveryTarget) (backupv1.DataSourcePointInTime, oecorev1.BackupScheduleRetention, bool) {
@@ -179,7 +179,7 @@ func storage() int {
 
 package openeverestcompat
 
-import oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+import oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 
 // ConnectionTLSMode returns the mode of a ConnectionTLS that refuses plain
 // connections when required is true, and no mode, which means

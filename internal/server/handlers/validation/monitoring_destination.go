@@ -17,8 +17,8 @@ package validation
 import (
 	"context"
 
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
 )
 
 // ListMonitoringDestinations proxies the request to the next handler.

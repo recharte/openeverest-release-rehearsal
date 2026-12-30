@@ -34,7 +34,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/interceptor"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/v1test"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/v1test"
 )
 
 const (

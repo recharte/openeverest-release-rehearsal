@@ -22,9 +22,9 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap"
 
-	"github.com/openeverest/openeverest/v2/internal/rbac"
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
-	"github.com/openeverest/openeverest/v2/internal/server/handlers"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/rbac"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers"
 )
 
 func TestRBAC_Plugin(t *testing.T) {

@@ -22,7 +22,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"helm.sh/helm/v3/pkg/chart"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/providers"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/providers"
 )
 
 const brokenIssue = "https://github.com/openeverest/provider-percona-server-mongodb/issues/999"

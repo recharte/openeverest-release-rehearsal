@@ -18,7 +18,7 @@
 package common
 
 import (
-	"github.com/openeverest/openeverest/api/v2/contract"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
 )
 
 const (

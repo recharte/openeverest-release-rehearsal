@@ -31,12 +31,12 @@ import (
 	"k8s.io/client-go/discovery"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/convert/platform"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/helmx"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/kube"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/planfile"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/state"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/steps"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/convert/platform"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/helmx"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/kube"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/planfile"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/state"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/steps"
 )
 
 // overlapTimeout is how long remove-v1-release waits for the v1 objects

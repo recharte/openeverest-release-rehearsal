@@ -21,11 +21,11 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/openeverest/openeverest/v2/internal/cli"
-	"github.com/openeverest/openeverest/v2/internal/cli/config"
-	"github.com/openeverest/openeverest/v2/internal/cli/output"
-	providercli "github.com/openeverest/openeverest/v2/internal/cli/provider"
-	"github.com/openeverest/openeverest/v2/internal/logger"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/config"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/output"
+	providercli "github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/provider"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/logger"
 )
 
 var (

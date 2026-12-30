@@ -22,7 +22,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	"github.com/openeverest/openeverest/v2/internal/cli/clientmeta"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/clientmeta"
 )
 
 // object mimics a generated client model: a struct with a *metav1.ObjectMeta

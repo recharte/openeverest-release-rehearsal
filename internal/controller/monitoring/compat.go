@@ -22,10 +22,10 @@ import (
 
 	"github.com/blang/semver/v4"
 
-	common "github.com/openeverest/openeverest/api/v2/common/v1"
-	contractmonitoring "github.com/openeverest/openeverest/api/v2/contract/monitoring"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
+	common "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
+	contractmonitoring "github.com/recharte/openeverest-release-rehearsal/api/v2/contract/monitoring"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
 )
 
 // verdict says whether one execution mode can fulfil a class and, if not, why.

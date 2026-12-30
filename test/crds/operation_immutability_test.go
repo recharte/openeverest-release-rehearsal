@@ -23,7 +23,7 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
 )
 
 const addedOrRemoved = "storageRef, volumeSnapshot, scheduleName and parameters cannot be added or removed after creation"

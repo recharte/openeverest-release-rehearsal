@@ -28,8 +28,8 @@ import (
 	"k8s.io/apimachinery/pkg/util/validation"
 	"sigs.k8s.io/yaml"
 
-	common "github.com/openeverest/openeverest/api/v2/common/v1"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	common "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 var authModePattern = regexp.MustCompile(`^[A-Z][A-Za-z0-9]{0,62}$`)

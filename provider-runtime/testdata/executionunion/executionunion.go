@@ -18,8 +18,8 @@
 package executionunion
 
 import (
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 type (

@@ -25,11 +25,11 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	apicommon "github.com/openeverest/openeverest/api/v2/common/v1"
-	contractmonitoring "github.com/openeverest/openeverest/api/v2/contract/monitoring"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
-	"github.com/openeverest/openeverest/provider-runtime/v2/monitoring"
+	apicommon "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
+	contractmonitoring "github.com/recharte/openeverest-release-rehearsal/api/v2/contract/monitoring"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
+	"github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/monitoring"
 )
 
 // ResolvedBinding is one MonitoringBinding of the Instance with the objects

@@ -26,7 +26,7 @@ import (
 	"helm.sh/helm/v3/pkg/engine"
 	"sigs.k8s.io/yaml"
 
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/classgen"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/classgen"
 )
 
 const (

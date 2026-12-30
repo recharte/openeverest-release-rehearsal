@@ -25,7 +25,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/convert/platform"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/convert/platform"
 )
 
 // The naming rule of OpenEverest 2 (#4189) for the objects core creates:

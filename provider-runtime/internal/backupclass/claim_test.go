@@ -24,7 +24,7 @@ import (
 	"k8s.io/apimachinery/pkg/runtime"
 	"sigs.k8s.io/yaml"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
 )
 
 // shippedManifest is a class as provider-sdk generates it.

@@ -27,12 +27,12 @@ import (
 	k8serrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/types"
 
-	"github.com/openeverest/openeverest/api/v2/contract"
-	"github.com/openeverest/openeverest/v2/internal/cli"
-	"github.com/openeverest/openeverest/v2/internal/cli/skew"
-	"github.com/openeverest/openeverest/v2/internal/common"
-	"github.com/openeverest/openeverest/v2/internal/kubernetes"
-	"github.com/openeverest/openeverest/v2/internal/upgrade"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/skew"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/kubernetes"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/upgrade"
 )
 
 // DefaultOpenEverestNamespace is the namespace a fresh install of

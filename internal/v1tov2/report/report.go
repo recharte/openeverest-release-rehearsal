@@ -29,7 +29,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/openeverest/openeverest/v2/internal/version"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/version"
 )
 
 // Result is the outcome of a phase.

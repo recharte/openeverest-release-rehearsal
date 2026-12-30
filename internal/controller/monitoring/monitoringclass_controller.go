@@ -32,10 +32,10 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/predicate"
 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
 
-	contractmonitoring "github.com/openeverest/openeverest/api/v2/contract/monitoring"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
-	"github.com/openeverest/openeverest/v2/internal/controller/ssa"
+	contractmonitoring "github.com/recharte/openeverest-release-rehearsal/api/v2/contract/monitoring"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/ssa"
 )
 
 // ClassCompatibilityReconciler publishes MonitoringClass.status.providers,

@@ -25,9 +25,9 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/types"
 
-	"github.com/openeverest/openeverest/v2/internal/common"
-	"github.com/openeverest/openeverest/v2/internal/gitops"
-	"github.com/openeverest/openeverest/v2/internal/kubernetes"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/gitops"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/kubernetes"
 )
 
 // FlagPrintValues is the name of the flag that prints the Helm values

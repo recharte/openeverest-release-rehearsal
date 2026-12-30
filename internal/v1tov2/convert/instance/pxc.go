@@ -22,7 +22,7 @@ import (
 	"k8s.io/apimachinery/pkg/api/resource"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/names"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/names"
 )
 
 // The proxies of a PXC cluster, as the custom resource and the provider name

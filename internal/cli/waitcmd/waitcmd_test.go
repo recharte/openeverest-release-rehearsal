@@ -25,7 +25,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"go.uber.org/zap"
 
-	"github.com/openeverest/openeverest/v2/internal/cli/wait"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/wait"
 )
 
 func TestExitCode(t *testing.T) {

@@ -33,10 +33,10 @@ import (
 	ctrlconfig "sigs.k8s.io/controller-runtime/pkg/client/config"
 	ctrlruntimelog "sigs.k8s.io/controller-runtime/pkg/log"
 
-	"github.com/openeverest/openeverest/v2/internal/config"
-	"github.com/openeverest/openeverest/v2/internal/logger"
-	"github.com/openeverest/openeverest/v2/internal/server"
-	"github.com/openeverest/openeverest/v2/internal/upgrade"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/config"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/logger"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/server"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/upgrade"
 )
 
 const (

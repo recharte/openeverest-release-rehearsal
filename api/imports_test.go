@@ -28,7 +28,7 @@ import (
 )
 
 // apiRoot is the import path of the API types.
-const apiRoot = "github.com/openeverest/openeverest/api/v2"
+const apiRoot = "github.com/recharte/openeverest-release-rehearsal/api/v2"
 
 // TestAPIImportsOnlyTypes keeps the API types a thin dependency: every
 // extension links them, so they may import the standard library, each other,

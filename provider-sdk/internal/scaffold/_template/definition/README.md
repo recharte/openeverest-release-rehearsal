@@ -4,7 +4,7 @@ This directory contains all the files you edit when creating or maintaining an
 OpenEverest provider. Everything related to the provider's **identity**,
 **versions**, **topologies**, **UI**, and **custom schemas** lives here.
 
-> **For a complete development guide, see [PROVIDER_DEVELOPMENT.md](github.com/openeverest/openeverest/blob/main/provider-sdk/PROVIDER_DEVELOPMENT.md).**
+> **For a complete development guide, see [PROVIDER_DEVELOPMENT.md](github.com/recharte/openeverest-release-rehearsal/blob/main/provider-sdk/PROVIDER_DEVELOPMENT.md).**
 
 ## Directory Layout
 

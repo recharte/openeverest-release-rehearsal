@@ -32,10 +32,10 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"sigs.k8s.io/yaml"
 
-	"github.com/openeverest/openeverest/api/v2/contract"
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/chartrender"
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/compat"
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/generate"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/chartrender"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/compat"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/generate"
 )
 
 func TestDeriveProjectName(t *testing.T) {
@@ -211,7 +211,7 @@ func TestScaffold(t *testing.T) {
 	assert.Error(t, err, "old types/ directory should not exist in output")
 
 	// Verify go.mod has provider-sdk tool dependency.
-	assert.Contains(t, string(content), "tool github.com/openeverest/openeverest/provider-sdk/v2/cmd/provider-sdk")
+	assert.Contains(t, string(content), "tool github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/cmd/provider-sdk")
 
 	// Verify file count.
 	count, err := CountFiles(dest)
@@ -257,7 +257,7 @@ func TestScaffoldKeepsDevelopmentToolsOutOfGoMod(t *testing.T) {
 	goMod, err := modfile.Parse("go.mod", data, nil)
 	require.NoError(t, err)
 	require.Len(t, goMod.Tool, 1)
-	assert.Equal(t, "github.com/openeverest/openeverest/provider-sdk/v2/cmd/provider-sdk", goMod.Tool[0].Path)
+	assert.Equal(t, "github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/cmd/provider-sdk", goMod.Tool[0].Path)
 
 	data, err = os.ReadFile(filepath.Join(dest, "tools", "go.mod"))
 	require.NoError(t, err)

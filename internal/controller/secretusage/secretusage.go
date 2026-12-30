@@ -64,10 +64,10 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
 	"sigs.k8s.io/controller-runtime/pkg/source"
 
-	"github.com/openeverest/openeverest/v2/internal/common"
-	"github.com/openeverest/openeverest/v2/internal/controller/inuse"
-	"github.com/openeverest/openeverest/v2/internal/controller/secretcache"
-	"github.com/openeverest/openeverest/v2/internal/secretdefinition"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/inuse"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/secretcache"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/secretdefinition"
 )
 
 // finalizer is held on a Secret while an object uses it.

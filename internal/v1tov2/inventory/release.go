@@ -31,7 +31,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/gitops"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/gitops"
 )
 
 // Helm keeps a release as one Secret per revision, labelled with the

@@ -55,11 +55,11 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/types"
 
-	"github.com/openeverest/openeverest/v2/internal/accounts"
-	"github.com/openeverest/openeverest/v2/internal/accounts/password"
-	"github.com/openeverest/openeverest/v2/internal/common"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/inventory"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/names"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/accounts"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/accounts/password"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/inventory"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/names"
 )
 
 const (

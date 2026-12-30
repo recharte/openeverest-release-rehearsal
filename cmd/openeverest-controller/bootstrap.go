@@ -24,7 +24,7 @@ import (
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/controller/bootstrap"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/bootstrap"
 )
 
 const (

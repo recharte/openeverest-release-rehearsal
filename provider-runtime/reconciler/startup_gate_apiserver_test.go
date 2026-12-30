@@ -33,9 +33,9 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/envtest"
 
-	"github.com/openeverest/openeverest/api/v2/contract"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	"github.com/openeverest/openeverest/provider-runtime/v2/server"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	"github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/server"
 )
 
 // TestAPIServer_StartupGate starts a provider whose build the installed

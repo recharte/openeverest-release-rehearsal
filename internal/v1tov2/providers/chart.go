@@ -34,7 +34,7 @@ import (
 	"helm.sh/helm/v3/pkg/registry"
 	"sigs.k8s.io/yaml"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/netretry"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/netretry"
 )
 
 const (

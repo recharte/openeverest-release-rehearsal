@@ -27,9 +27,9 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
-	"github.com/openeverest/openeverest/api/v2/contract"
-	"github.com/openeverest/openeverest/api/v2/contract/gate"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract/gate"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 // gateTestCRD returns the Provider CRD as core 2.1.0 publishes it, with the

@@ -25,13 +25,13 @@ import (
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/common"
-	"github.com/openeverest/openeverest/v2/internal/controller/serverservice"
-	"github.com/openeverest/openeverest/v2/internal/gitops"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/kube"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/names"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/state"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/steps"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/serverservice"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/gitops"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/kube"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/names"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/state"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/steps"
 )
 
 // defaultServerService is the name of the server's Service when v1's

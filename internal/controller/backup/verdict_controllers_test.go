@@ -33,11 +33,11 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 	"sigs.k8s.io/yaml"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	common "github.com/openeverest/openeverest/api/v2/common/v1"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	"github.com/openeverest/openeverest/api/v2/crds"
-	"github.com/openeverest/openeverest/v2/internal/controller/secretcache"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	common "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/crds"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/secretcache"
 )
 
 // backupTypeConverter types server-side apply on backup objects with their

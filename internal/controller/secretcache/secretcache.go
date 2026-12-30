@@ -40,7 +40,7 @@ import (
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
 )
 
 // Resync is how long a reconciler that read a Secret the cache does not hold

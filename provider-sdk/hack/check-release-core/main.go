@@ -29,8 +29,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/compat"
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/scaffold"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/compat"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/scaffold"
 )
 
 const scaffoldGoMod = "internal/scaffold/_template/go.mod.tmpl"

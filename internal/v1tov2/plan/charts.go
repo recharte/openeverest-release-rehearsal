@@ -30,12 +30,12 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	monitoringv1 "github.com/openeverest/openeverest/api/v2/monitoring/v1"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/helmx"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/planfile"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/state"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/helmx"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/planfile"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/state"
 )
 
 // DefaultCoreChart is the OCI repository of OpenEverest's chart, where the

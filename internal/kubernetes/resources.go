@@ -23,7 +23,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	ctrlclient "sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/convertors"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/convertors"
 )
 
 const (

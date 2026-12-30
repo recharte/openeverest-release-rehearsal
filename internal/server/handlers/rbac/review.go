@@ -21,9 +21,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/openeverest/openeverest/v2/internal/rbac"
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
-	"github.com/openeverest/openeverest/v2/internal/server/handlers"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/rbac"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers"
 )
 
 // A self-access review answers, for each item, whether the caller may

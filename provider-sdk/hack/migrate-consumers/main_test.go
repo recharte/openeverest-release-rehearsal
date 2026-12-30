@@ -22,7 +22,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"sigs.k8s.io/yaml"
 
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/migrate"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/migrate"
 )
 
 func TestItems(t *testing.T) {

@@ -33,11 +33,11 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/assess"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/inventory"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/names"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/providers"
-	"github.com/openeverest/openeverest/v2/test/v1tov2/framework"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/assess"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/inventory"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/names"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/providers"
+	"github.com/recharte/openeverest-release-rehearsal/v2/test/v1tov2/framework"
 )
 
 // wantProviders are the providers that take over each engine.

@@ -29,8 +29,8 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/ledger"
-	"github.com/openeverest/openeverest/v2/test/v1tov2/framework"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/ledger"
+	"github.com/recharte/openeverest-release-rehearsal/v2/test/v1tov2/framework"
 )
 
 // The objects a phase may change, for framework.AssertUnchanged.

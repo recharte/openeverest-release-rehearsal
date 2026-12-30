@@ -32,7 +32,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"oras.land/oras-go/v2/registry/remote/errcode"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/netretry"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/netretry"
 )
 
 //nolint:gochecknoglobals // a constant, which Go can't declare of a struct.

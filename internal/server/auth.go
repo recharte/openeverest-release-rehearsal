@@ -29,13 +29,13 @@ import (
 	"github.com/labstack/echo/v4"
 	corev1 "k8s.io/api/core/v1"
 
-	"github.com/openeverest/openeverest/v2/internal/accounts"
-	"github.com/openeverest/openeverest/v2/internal/accounts/password"
-	"github.com/openeverest/openeverest/v2/internal/events"
-	"github.com/openeverest/openeverest/v2/internal/oidc"
-	api "github.com/openeverest/openeverest/v2/internal/server/api"
-	"github.com/openeverest/openeverest/v2/internal/session"
-	"github.com/openeverest/openeverest/v2/internal/tokenregistry"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/accounts"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/accounts/password"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/events"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/oidc"
+	api "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/session"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/tokenregistry"
 )
 
 const (

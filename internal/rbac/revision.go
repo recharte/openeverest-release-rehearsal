@@ -26,7 +26,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/openeverest/openeverest/v2/internal/plugintoken"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/plugintoken"
 )
 
 // A revision is an HMAC-SHA256, keyed with the Authorizer's revision key,

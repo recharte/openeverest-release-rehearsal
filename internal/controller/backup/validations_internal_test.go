@@ -23,8 +23,8 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	common "github.com/openeverest/openeverest/api/v2/common/v1"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	common "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
 )
 
 // azureClass is a third-party class with its own validations.

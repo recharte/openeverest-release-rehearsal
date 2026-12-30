@@ -22,8 +22,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/scaffold"
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/tui"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/scaffold"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/tui"
 )
 
 var initOpts struct {
@@ -158,7 +158,7 @@ func runInit(_ *cobra.Command, _ []string) error {
 	fmt.Println()
 	fmt.Println("Next steps:")
 	fmt.Printf("  1. cd %s\n", initOpts.outputDir)
-	fmt.Println("  2. Read github.com/openeverest/openeverest/blob/main/provider-sdk/PROVIDER_DEVELOPMENT.md for a complete development guide")
+	fmt.Println("  2. Read github.com/recharte/openeverest-release-rehearsal/blob/main/provider-sdk/PROVIDER_DEVELOPMENT.md for a complete development guide")
 	fmt.Println("  3. Add your operator dependency: go get <operator-module>@latest")
 	fmt.Println("  4. Run: go mod tidy, then set the operator module in .github/dependabot.yml")
 	fmt.Println()

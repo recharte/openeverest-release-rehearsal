@@ -34,7 +34,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/openeverest/openeverest/v2/test/v1tov2/framework"
+	"github.com/recharte/openeverest-release-rehearsal/v2/test/v1tov2/framework"
 )
 
 // The suite's shared state, which TestMain sets up.

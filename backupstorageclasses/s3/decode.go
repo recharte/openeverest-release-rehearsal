@@ -19,7 +19,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/openeverest/openeverest/backupstorageclasses/v2"
+	"github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2"
 )
 
 // Location is the location of an s3 BackupStorage, its

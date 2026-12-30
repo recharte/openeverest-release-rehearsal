@@ -26,8 +26,8 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap"
 
-	"github.com/openeverest/openeverest/v2/internal/rbac"
-	"github.com/openeverest/openeverest/v2/internal/server/handlers"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/rbac"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers"
 )
 
 // The replay harness runs every call a test makes to the RBAC handler

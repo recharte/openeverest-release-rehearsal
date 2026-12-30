@@ -34,7 +34,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/openeverest/openeverest/v2/data"
+	"github.com/recharte/openeverest-release-rehearsal/v2/data"
 )
 
 // The oracle is the engine the evaluator replaced: Casbin, with the model

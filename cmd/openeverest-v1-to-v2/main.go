@@ -20,7 +20,7 @@ package main
 import (
 	"os"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/cli"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/cli"
 )
 
 func main() {

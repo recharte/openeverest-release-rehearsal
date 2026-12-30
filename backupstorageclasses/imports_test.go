@@ -29,7 +29,7 @@ import (
 
 // contractsRoot is the import path of this package, the root of every
 // contract.
-const contractsRoot = "github.com/openeverest/openeverest/backupstorageclasses/v2"
+const contractsRoot = "github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2"
 
 // TestContractsImportNothingFromCore keeps the contracts free of OpenEverest
 // imports, so executors outside OpenEverest can depend on them alone and a

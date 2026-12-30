@@ -24,9 +24,9 @@ import (
 	"os"
 	"strings"
 
-	"github.com/openeverest/openeverest/v2/internal/cli"
-	"github.com/openeverest/openeverest/v2/internal/cli/output"
-	"github.com/openeverest/openeverest/v2/internal/cli/wait"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/output"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/wait"
 )
 
 // GoneCondition returns a wait.Condition for a delete-poll: nil means the

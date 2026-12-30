@@ -31,9 +31,9 @@ import (
 	celconfig "k8s.io/apiserver/pkg/apis/cel"
 	"sigs.k8s.io/yaml"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	"github.com/openeverest/openeverest/api/v2/crds"
-	s3class "github.com/openeverest/openeverest/backupstorageclasses/v2/s3"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/crds"
+	s3class "github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2/s3"
 )
 
 // The schemas the API server checks the converted objects against, and the

@@ -24,8 +24,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/openeverest/openeverest/v2/internal/accounts"
-	"github.com/openeverest/openeverest/v2/internal/accounts/password"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/accounts"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/accounts/password"
 )
 
 // The golden files of the formats the CLI writes through kubeconfig and

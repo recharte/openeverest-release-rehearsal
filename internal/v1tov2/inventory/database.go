@@ -22,7 +22,7 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime"
 
-	"github.com/openeverest/openeverest/v2/internal/gitops"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/gitops"
 )
 
 // statusReady is the status.status of a ready DatabaseCluster.

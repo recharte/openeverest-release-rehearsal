@@ -30,7 +30,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/certwatcher"
 	"sigs.k8s.io/controller-runtime/pkg/metrics/filters"
 
-	"github.com/openeverest/openeverest/v2/internal/config"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/config"
 )
 
 // metricsServer serves the metrics endpoint. Served securely, the default,

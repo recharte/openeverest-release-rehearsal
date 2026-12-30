@@ -7,7 +7,7 @@ import (
 
 	ctrl "sigs.k8s.io/controller-runtime"
 
-	"github.com/openeverest/openeverest/provider-runtime/v2/reconciler"
+	"github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/reconciler"
 
 	"[[ .ModulePath ]]/internal/provider"
 )

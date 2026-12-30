@@ -48,7 +48,7 @@
 // `go tool classgen` from its own module, which builds it against the core
 // that module requires; see README.md:
 //
-//	go get -tool github.com/openeverest/openeverest/provider-sdk/v2/cmd/classgen@<version>
+//	go get -tool github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/cmd/classgen@<version>
 //	go tool classgen --package . --type Parameters --output zz_generated.parameters.yaml
 //	go tool classgen stamp --chart-dir charts/<name>
 //	go tool classgen verify --chart-dir charts/<name>

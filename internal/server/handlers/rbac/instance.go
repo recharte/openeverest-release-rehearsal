@@ -26,10 +26,10 @@ import (
 
 	jsonpatch "github.com/evanphx/json-patch/v5"
 
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	"github.com/openeverest/openeverest/v2/internal/common"
-	"github.com/openeverest/openeverest/v2/internal/rbac"
-	valhandler "github.com/openeverest/openeverest/v2/internal/server/handlers/validation"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/rbac"
+	valhandler "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers/validation"
 )
 
 // monitoringDestinationsReadable is a hook of createInstance, also when it

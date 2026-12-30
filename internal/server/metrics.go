@@ -31,9 +31,9 @@ import (
 	"github.com/prometheus/client_golang/prometheus/collectors"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 
-	"github.com/openeverest/openeverest/api/v2/contract"
-	"github.com/openeverest/openeverest/v2/internal/accounts/password"
-	rbachandler "github.com/openeverest/openeverest/v2/internal/server/handlers/rbac"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/accounts/password"
+	rbachandler "github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers/rbac"
 )
 
 const (

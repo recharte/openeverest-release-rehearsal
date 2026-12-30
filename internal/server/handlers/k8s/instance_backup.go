@@ -17,7 +17,7 @@ package k8s
 import (
 	"context"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
 )
 
 // ListInstanceBackups returns backups for the specified instance.

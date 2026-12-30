@@ -36,9 +36,9 @@ package openeverestcompat
 import (
 	"fmt"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	s3class "github.com/openeverest/openeverest/backupstorageclasses/v2/s3"
-	"github.com/openeverest/openeverest/provider-runtime/v2/controller"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	s3class "github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2/s3"
+	"github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/controller"
 )
 
 // BackupStorageS3 decodes a BackupStorage of the s3 class: its connection
@@ -85,9 +85,9 @@ import (
 	awss3 "github.com/aws/aws-sdk-go-v2/service/s3"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	s3client "github.com/openeverest/openeverest/backupstorageclasses/v2/s3/client"
-	"github.com/openeverest/openeverest/provider-runtime/v2/controller"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	s3client "github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2/s3/client"
+	"github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/controller"
 )
 
 // NewS3Client builds an S3 client for a BackupStorage of the s3 class. It
@@ -122,7 +122,7 @@ func NewS3Client(ctx context.Context, c client.Client, storage *backupv1.BackupS
 const compatTLS = compatHeader + `
 package openeverestcompat
 
-import oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+import oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 
 // ConnectionTLSMode returns the mode of a ConnectionTLS that refuses plain
 // connections when required is true, and no mode, which means

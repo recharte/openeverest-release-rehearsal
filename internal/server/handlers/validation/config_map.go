@@ -23,8 +23,8 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	ctrlclient "sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/openeverest/openeverest/api/v2/contract/definitions"
-	"github.com/openeverest/openeverest/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract/definitions"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
 )
 
 // CreateConfigMap validates and creates a ConfigMap.

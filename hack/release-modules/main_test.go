@@ -116,7 +116,7 @@ func newFakeRepo() *fakeRepo {
 	return &fakeRepo{
 		files: map[string]string{
 			"versions.yaml": testVersions,
-			"go.mod": "module github.com/openeverest/openeverest/v2\n\ngo 1.27.1\n\nrequire (\n" +
+			"go.mod": "module github.com/recharte/openeverest-release-rehearsal/v2\n\ngo 1.27.1\n\nrequire (\n" +
 				"\tgithub.com/openeverest/openeverest/api/v2" + dev +
 				"\tgithub.com/openeverest/openeverest/backupstorageclasses/v2" + dev +
 				"\tgithub.com/openeverest/openeverest/provider-runtime/v2" + dev +
@@ -126,15 +126,15 @@ func newFakeRepo() *fakeRepo {
 				"\tgithub.com/openeverest/openeverest/provider-runtime/v2 => ./provider-runtime\n" +
 				"\tk8s.io/api => k8s.io/api v0.37.3\n)\n",
 			"go.sum":     "k8s.io/api v0.37.3 h1:api=\nk8s.io/api v0.37.3/go.mod h1:apimod=\n",
-			"api/go.mod": "module github.com/openeverest/openeverest/api/v2\n\ngo 1.27.1\n",
-			"provider-runtime/go.mod": "module github.com/openeverest/openeverest/provider-runtime/v2\n\ngo 1.27.1\n\n" +
-				"require github.com/openeverest/openeverest/api/v2" + dev + "\nreplace github.com/openeverest/openeverest/api/v2 => ../api\n",
-			"provider-sdk/go.mod": "module github.com/openeverest/openeverest/provider-sdk/v2\n\ngo 1.27.1\n\nrequire (\n" +
+			"api/go.mod": "module github.com/recharte/openeverest-release-rehearsal/api/v2\n\ngo 1.27.1\n",
+			"provider-runtime/go.mod": "module github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2\n\ngo 1.27.1\n\n" +
+				"require github.com/recharte/openeverest-release-rehearsal/api/v2" + dev + "\nreplace github.com/recharte/openeverest-release-rehearsal/api/v2 => ../api\n",
+			"provider-sdk/go.mod": "module github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2\n\ngo 1.27.1\n\nrequire (\n" +
 				"\tgithub.com/openeverest/openeverest/api/v2" + dev +
 				"\tgithub.com/openeverest/openeverest/provider-runtime/v2" + dev + ")\n\nreplace (\n" +
 				"\tgithub.com/openeverest/openeverest/api/v2 => ../api\n" +
 				"\tgithub.com/openeverest/openeverest/provider-runtime/v2 => ../provider-runtime\n)\n",
-			"backupstorageclasses/go.mod":       "module github.com/openeverest/openeverest/backupstorageclasses/v2\n\ngo 1.27.1\n",
+			"backupstorageclasses/go.mod":       "module github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2\n\ngo 1.27.1\n",
 			"provider-sdk/template/go.mod.tmpl": "module [[ .ModulePath ]]\n\nrequire (\n\tgithub.com/openeverest/openeverest/api/v2" + dev + "\tk8s.io/api v0.37.4\n)\n",
 		},
 		tags: map[string]string{
@@ -146,10 +146,10 @@ func newFakeRepo() *fakeRepo {
 		},
 		changed: map[string]bool{},
 		tagFiles: map[string]string{
-			"api/v2.0.0:api/go.mod":                                   "module github.com/openeverest/openeverest/api/v2\n\ngo 1.27.1\n",
-			"backupstorageclasses/v2.0.0:backupstorageclasses/go.mod": "module github.com/openeverest/openeverest/backupstorageclasses/v2\n\ngo 1.27.1\n",
-			"provider-runtime/v2.0.0:provider-runtime/go.mod": "module github.com/openeverest/openeverest/provider-runtime/v2\n\ngo 1.27.1\n\n" +
-				"require github.com/openeverest/openeverest/api/v2 v2.0.0\n\nreplace github.com/openeverest/openeverest/api/v2 => ../api\n",
+			"api/v2.0.0:api/go.mod":                                   "module github.com/recharte/openeverest-release-rehearsal/api/v2\n\ngo 1.27.1\n",
+			"backupstorageclasses/v2.0.0:backupstorageclasses/go.mod": "module github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2\n\ngo 1.27.1\n",
+			"provider-runtime/v2.0.0:provider-runtime/go.mod": "module github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2\n\ngo 1.27.1\n\n" +
+				"require github.com/recharte/openeverest-release-rehearsal/api/v2 v2.0.0\n\nreplace github.com/recharte/openeverest-release-rehearsal/api/v2 => ../api\n",
 		},
 	}
 }
@@ -205,7 +205,7 @@ func TestTags(t *testing.T) {
 func TestModules(t *testing.T) {
 	t.Parallel()
 
-	assert.Equal(t, "github.com/openeverest/openeverest/v2@v2.1.0-rc.1\ngithub.com/openeverest/openeverest/api/v2@v2.1.0-rc.1\n",
+	assert.Equal(t, "github.com/recharte/openeverest-release-rehearsal/v2@v2.1.0-rc.1\ngithub.com/openeverest/openeverest/api/v2@v2.1.0-rc.1\n",
 		runOut(t, newFakeRepo(), "modules", "-version", "2.1.0-rc.1"))
 }
 
@@ -221,12 +221,12 @@ func TestApply(t *testing.T) {
 	// The released companions at the release's version, the one kept at
 	// its tag, the replace left alone.
 	root := r.files["go.mod"]
-	assert.Contains(t, root, "github.com/openeverest/openeverest/api/v2 v2.1.0\n")
-	assert.Contains(t, root, "github.com/openeverest/openeverest/provider-runtime/v2 v2.1.0\n")
-	assert.Contains(t, root, "github.com/openeverest/openeverest/backupstorageclasses/v2 v2.0.0\n")
+	assert.Contains(t, root, "github.com/recharte/openeverest-release-rehearsal/api/v2 v2.1.0\n")
+	assert.Contains(t, root, "github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2 v2.1.0\n")
+	assert.Contains(t, root, "github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2 v2.0.0\n")
 	assert.Contains(t, root, "k8s.io/api v0.37.4\n")
 	assert.Contains(t, root, "\tgithub.com/openeverest/openeverest/api/v2 => ./api\n")
-	assert.Contains(t, r.files["provider-sdk/go.mod"], "github.com/openeverest/openeverest/provider-runtime/v2 v2.1.0\n")
+	assert.Contains(t, r.files["provider-sdk/go.mod"], "github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2 v2.1.0\n")
 	assert.Equal(t, "module [[ .ModulePath ]]\n\nrequire (\n\tgithub.com/openeverest/openeverest/api/v2 v2.1.0\n\tk8s.io/api v0.37.4\n)\n",
 		r.files["provider-sdk/template/go.mod.tmpl"])
 
@@ -255,8 +255,8 @@ func TestApplyKeeps(t *testing.T) {
 	for _, name := range []string{"provider-runtime/go.mod", "provider-sdk/go.mod", "provider-sdk/template/go.mod.tmpl", "backupstorageclasses/go.mod"} {
 		assert.Equal(t, before[name], r.files[name], name)
 	}
-	assert.Contains(t, r.files["go.mod"], "github.com/openeverest/openeverest/provider-runtime/v2 v2.0.0\n")
-	assert.Contains(t, r.files["go.mod"], "github.com/openeverest/openeverest/api/v2 v2.1.0\n")
+	assert.Contains(t, r.files["go.mod"], "github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2 v2.0.0\n")
+	assert.Contains(t, r.files["go.mod"], "github.com/recharte/openeverest-release-rehearsal/api/v2 v2.1.0\n")
 }
 
 func TestUnreplace(t *testing.T) {
@@ -275,9 +275,9 @@ func TestUnreplace(t *testing.T) {
 		return h
 	}
 	const (
-		api     = "github.com/openeverest/openeverest/api/v2"
-		classes = "github.com/openeverest/openeverest/backupstorageclasses/v2"
-		runtime = "github.com/openeverest/openeverest/provider-runtime/v2"
+		api     = "github.com/recharte/openeverest-release-rehearsal/api/v2"
+		classes = "github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2"
+		runtime = "github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2"
 	)
 
 	t.Run("a companion tagged, another kept", func(t *testing.T) {

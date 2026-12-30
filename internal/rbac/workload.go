@@ -21,7 +21,7 @@ import (
 
 	"github.com/golang-jwt/jwt/v5"
 
-	"github.com/openeverest/openeverest/v2/internal/plugintoken"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/plugintoken"
 )
 
 // A plugin workload is an in-cluster daemon calling the API as itself, with

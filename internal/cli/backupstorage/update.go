@@ -25,11 +25,11 @@ import (
 	"go.uber.org/zap"
 	"sigs.k8s.io/yaml"
 
-	"github.com/openeverest/openeverest/client/v2"
-	"github.com/openeverest/openeverest/v2/internal/cli"
-	authcli "github.com/openeverest/openeverest/v2/internal/cli/auth"
-	"github.com/openeverest/openeverest/v2/internal/cli/clienterr"
-	"github.com/openeverest/openeverest/v2/internal/cli/output"
+	"github.com/recharte/openeverest-release-rehearsal/client/v2"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli"
+	authcli "github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/auth"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/clienterr"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/output"
 )
 
 // UpdateOptions holds the inputs for the update command. InsecureSkipTLSVerify

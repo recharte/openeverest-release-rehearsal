@@ -25,7 +25,7 @@ import (
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/types"
 
-	common "github.com/openeverest/openeverest/api/v2/common/v1"
+	common "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
 )
 
 // CurrentVerdict returns the storage's verdict for class, or a Pending one

@@ -17,7 +17,7 @@ package scaffold
 import (
 	"fmt"
 
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/compat"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/compat"
 )
 
 // RequiredCore returns the OpenEverest core the go.mod of a scaffolded project

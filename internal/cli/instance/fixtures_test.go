@@ -24,9 +24,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/openeverest/openeverest/client/v2"
-	"github.com/openeverest/openeverest/v2/internal/cli/wait"
-	"github.com/openeverest/openeverest/v2/internal/instancestatus"
+	"github.com/recharte/openeverest-release-rehearsal/client/v2"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/wait"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/instancestatus"
 )
 
 // displayFixture is one case of the fixtures that every reader of an

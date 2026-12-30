@@ -22,7 +22,7 @@ const (
 	// OldCoreModule is OpenEverest core, which carried the API types, the
 	// contract, provider-runtime and the storage classes up to
 	// v2.0.0-alpha.2.
-	OldCoreModule = "github.com/openeverest/openeverest/v2"
+	OldCoreModule = "github.com/recharte/openeverest-release-rehearsal/v2"
 	// OldSDKModule is provider-sdk before it moved into the OpenEverest
 	// repository, whose root package was the command.
 	OldSDKModule = "github.com/openeverest/provider-sdk"
@@ -30,7 +30,7 @@ const (
 
 // The modules a provider requires instead.
 const (
-	repo = "github.com/openeverest/openeverest"
+	repo = "github.com/recharte/openeverest-release-rehearsal"
 
 	// APIModule holds the CRD Go types, the contract and the CRDs.
 	APIModule = repo + "/api/v2"

@@ -29,9 +29,9 @@ import (
 	"gopkg.in/yaml.v2"
 	fakeclient "sigs.k8s.io/controller-runtime/pkg/client/fake"
 
-	"github.com/openeverest/openeverest/v2/internal/accounts"
-	"github.com/openeverest/openeverest/v2/internal/accounts/password"
-	"github.com/openeverest/openeverest/v2/internal/kubernetes"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/accounts"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/accounts/password"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/kubernetes"
 )
 
 // benchmarkPasswordHashWait is how long a login of the API server waits

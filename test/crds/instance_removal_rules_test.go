@@ -43,9 +43,9 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/envtest"
 	"sigs.k8s.io/yaml"
 
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	"github.com/openeverest/openeverest/api/v2/crds"
-	extensionsv1 "github.com/openeverest/openeverest/api/v2/extensions/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/crds"
+	extensionsv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/extensions/v1"
 )
 
 // crdDir holds the CRDs controller-gen writes, in the api module.

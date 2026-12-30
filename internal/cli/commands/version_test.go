@@ -25,10 +25,10 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	apiclient "github.com/openeverest/openeverest/client/v2"
-	"github.com/openeverest/openeverest/v2/internal/cli"
-	"github.com/openeverest/openeverest/v2/internal/cli/skew"
-	"github.com/openeverest/openeverest/v2/internal/version"
+	apiclient "github.com/recharte/openeverest-release-rehearsal/client/v2"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/skew"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/version"
 )
 
 func TestVersionInfo(t *testing.T) {

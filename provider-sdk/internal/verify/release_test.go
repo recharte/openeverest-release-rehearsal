@@ -22,7 +22,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/generate"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/generate"
 )
 
 const shippedFile = "definition/" + generate.ShippedBackupClassesFile

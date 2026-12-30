@@ -20,7 +20,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/openeverest/openeverest/v2/internal/cli/commands"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/commands"
 )
 
 func main() {

@@ -30,8 +30,8 @@ import (
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
-	chart "github.com/openeverest/openeverest/v2/charts/openeverest"
-	"github.com/openeverest/openeverest/v2/internal/common"
+	chart "github.com/recharte/openeverest-release-rehearsal/v2/charts/openeverest"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
 )
 
 const namespace = "everest-system"

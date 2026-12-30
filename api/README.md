@@ -1,6 +1,6 @@
 # The `api/v2` module
 
-This directory is the Go module `github.com/openeverest/openeverest/api/v2`: the Go types of every OpenEverest CRD, the CRDs generated from them, and the contract that describes them. Providers, plugins, provider-runtime and provider-sdk import it, so it requires no other OpenEverest module and no controller-runtime (`imports_test.go` checks this).
+This directory is the Go module `github.com/recharte/openeverest-release-rehearsal/api/v2`: the Go types of every OpenEverest CRD, the CRDs generated from them, and the contract that describes them. Providers, plugins, provider-runtime and provider-sdk import it, so it requires no other OpenEverest module and no controller-runtime (`imports_test.go` checks this).
 
 | Path | Contents |
 |---|---|
@@ -29,7 +29,7 @@ Pass `--controller=false` unless you want kubebuilder's controller scaffold: the
 `make generate` lists every CRD in `api/crds/Kustomization` (named so that `kubectl apply -f api/crds` applies the CRDs and nothing else). Its first step, `generate-kubebuilder-fixups`, undoes what kubebuilder gets wrong about this layout:
 
 - the `- bases/<group>.openeverest.io_<plural>.yaml` line added to `config/crd/kustomization.yaml`, which loads every CRD from `../../api/crds`;
-- the new resource's `path` in `PROJECT`, and the imports of the new types in the Go files it writes or edits, which kubebuilder builds from `PROJECT`'s `repo`, the core module, as `github.com/openeverest/openeverest/v2/api/...` instead of `github.com/openeverest/openeverest/api/v2/...`. When the new kind joins a group-version the controller already imports, the second import and `AddToScheme` call are dropped;
+- the new resource's `path` in `PROJECT`, and the imports of the new types in the Go files it writes or edits, which kubebuilder builds from `PROJECT`'s `repo`, the core module, as `github.com/recharte/openeverest-release-rehearsal/v2/api/...` instead of `github.com/recharte/openeverest-release-rehearsal/api/v2/...`. When the new kind joins a group-version the controller already imports, the second import and `AddToScheme` call are dropped;
 - the CRD directory of kubebuilder's envtest suites, `config/crd/bases`, which is `api/crds`;
 - in a new group-version, `groupversion_info.go` and the kinds' `init` functions, which kubebuilder writes for controller-runtime's `scheme.Builder`: this module must not import controller-runtime, so they register with apimachinery, as the existing groups do (`hack/kubebuilder-fixups`).
 

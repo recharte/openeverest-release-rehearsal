@@ -19,8 +19,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/openeverest/openeverest/v2/internal/common"
-	"github.com/openeverest/openeverest/v2/internal/inventory"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/inventory"
 )
 
 // ReportSchemaVersion is the version of the report's keys. Keys are only ever

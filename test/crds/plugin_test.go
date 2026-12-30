@@ -25,7 +25,7 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	extensionsv1 "github.com/openeverest/openeverest/api/v2/extensions/v1"
+	extensionsv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/extensions/v1"
 )
 
 // TestPluginState checks the state a Plugin is stored with, and that a

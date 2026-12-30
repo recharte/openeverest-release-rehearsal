@@ -31,8 +31,8 @@ import (
 	"golang.org/x/tools/txtar"
 	"sigs.k8s.io/yaml"
 
-	"github.com/openeverest/openeverest/api/v2/crds"
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/compat"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/crds"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/compat"
 )
 
 const wantPrefix = "want/"
@@ -146,7 +146,7 @@ func TestMigrateProvider(t *testing.T) {
 		"internal/provider/leftovers.go:6",
 		"internal/provider/leftovers.go:11",
 	}, problems)
-	assert.Contains(t, res.Problems[0].Message, `go build reports "no required module provides package github.com/openeverest/openeverest/v2/pkg/kubernetes"`)
+	assert.Contains(t, res.Problems[0].Message, `go build reports "no required module provides package github.com/recharte/openeverest-release-rehearsal/v2/pkg/kubernetes"`)
 	assert.Contains(t, res.Problems[1].Message, "provider-sdk has no importable packages")
 	assert.Contains(t, res.Problems[2].Message, "uses oecommon.SystemNamespace")
 
@@ -273,7 +273,7 @@ func TestRewriteCommands(t *testing.T) {
 	for line, want := range map[string]string{
 		"go run github.com/openeverest/provider-sdk@v0.5.0 generate":                                "go run " + SDKModule + "/cmd/provider-sdk@v2.1.0 generate",
 		"go run github.com/openeverest/provider-sdk generate":                                       "go run " + SDKModule + "/cmd/provider-sdk generate",
-		"go install github.com/openeverest/openeverest/v2/pkg/classgen/cmd/classgen@v2.0.0-alpha.2": "go install " + SDKModule + "/cmd/classgen@v2.1.0",
+		"go install github.com/recharte/openeverest-release-rehearsal/v2/pkg/classgen/cmd/classgen@v2.0.0-alpha.2": "go install " + SDKModule + "/cmd/classgen@v2.1.0",
 		"go tool provider-sdk generate":                                                             "go tool provider-sdk generate",
 		"go run github.com/openeverest/provider-sdk-fork generate":                                  "go run github.com/openeverest/provider-sdk-fork generate",
 	} {
@@ -331,9 +331,9 @@ func TestMigrateModuleVersions(t *testing.T) {
 	writeTree(t, dir, map[string]string{
 		"go.mod": "module example.com/provider\n\ngo 1.27.1\n\nrequire " + OldCoreModule + " v2.0.0-alpha.2\n",
 		// The directive is split so that go generate does not run it here.
-		"provider.go": "package provider\n\n//go:" + "generate go run github.com/openeverest/openeverest/v2/pkg/classgen/cmd@v2.0.0-alpha.2 --package .\n\n" + `import (
-	oecorev1alpha1 "github.com/openeverest/openeverest/v2/api/core/v1alpha1"
-	"github.com/openeverest/openeverest/v2/provider-runtime/controller"
+		"provider.go": "package provider\n\n//go:" + "generate go run github.com/recharte/openeverest-release-rehearsal/v2/pkg/classgen/cmd@v2.0.0-alpha.2 --package .\n\n" + `import (
+	oecorev1alpha1 "github.com/recharte/openeverest-release-rehearsal/v2/api/core/v1alpha1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/provider-runtime/controller"
 )
 
 var _ = oecorev1alpha1.Instance{}

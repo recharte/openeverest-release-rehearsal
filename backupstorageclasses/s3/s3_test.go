@@ -20,8 +20,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/openeverest/openeverest/backupstorageclasses/v2"
-	"github.com/openeverest/openeverest/backupstorageclasses/v2/s3"
+	"github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2"
+	"github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2/s3"
 )
 
 func TestDecode(t *testing.T) {

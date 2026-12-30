@@ -29,14 +29,14 @@ import (
 	"k8s.io/apimachinery/pkg/watch"
 	"sigs.k8s.io/controller-runtime/pkg/client/apiutil"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	extensionsv1 "github.com/openeverest/openeverest/api/v2/extensions/v1"
-	"github.com/openeverest/openeverest/v2/internal/controller/lifecycleevents"
-	"github.com/openeverest/openeverest/v2/internal/events"
-	"github.com/openeverest/openeverest/v2/internal/kubernetes"
-	"github.com/openeverest/openeverest/v2/internal/rbac"
-	"github.com/openeverest/openeverest/v2/internal/server/handlers"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	extensionsv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/extensions/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/lifecycleevents"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/events"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/kubernetes"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/rbac"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/server/handlers"
 )
 
 func lifecycleEvent(namespace, object string) eventsv1.Event {

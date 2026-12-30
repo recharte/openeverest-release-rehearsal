@@ -599,7 +599,7 @@ jobs:
         run: |
           $commit = git rev-parse HEAD
           $short = git rev-parse --short HEAD
-          $pkg = 'github.com/openeverest/openeverest/v2/internal/version'
+          $pkg = 'github.com/recharte/openeverest-release-rehearsal/v2/internal/version'
           go build -ldflags "-X '$pkg.ProjectName=openeverest' -X '$pkg.Version=v0.0.0-$short' -X '$pkg.FullCommit=$commit'" -o openeverest.exe ./cmd/openeverest
 
       - name: Run the CLI's unit tests

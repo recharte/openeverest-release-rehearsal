@@ -1,11 +1,11 @@
-module github.com/openeverest/openeverest/client/v2
+module github.com/recharte/openeverest-release-rehearsal/client/v2
 
 go 1.27.1
 
 require (
 	github.com/getkin/kin-openapi v0.154.0
 	github.com/oapi-codegen/runtime v1.10.0
-	github.com/openeverest/openeverest/api/v2 v2.0.0-alpha.2.next
+	github.com/recharte/openeverest-release-rehearsal/api/v2 v2.0.0-alpha.2.next
 	k8s.io/apimachinery v0.37.4
 )
 
@@ -38,4 +38,4 @@ require (
 	sigs.k8s.io/structured-merge-diff/v6 v6.4.2 // indirect
 )
 
-replace github.com/openeverest/openeverest/api/v2 => ../api
+replace github.com/recharte/openeverest-release-rehearsal/api/v2 => ../api

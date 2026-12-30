@@ -1,4 +1,4 @@
-module github.com/openeverest/openeverest/api/v2
+module github.com/recharte/openeverest-release-rehearsal/api/v2
 
 go 1.27.1
 

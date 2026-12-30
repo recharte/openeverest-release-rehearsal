@@ -21,7 +21,7 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/providers"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/providers"
 )
 
 // checkResourceRules refuses resources the provider release refuses on any

@@ -18,8 +18,8 @@ package commands
 import (
 	"github.com/spf13/cobra"
 
-	"github.com/openeverest/openeverest/v2/internal/cli/commands/backup"
-	"github.com/openeverest/openeverest/v2/internal/cli/commands/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/commands/backup"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/commands/common"
 )
 
 var backupCmd = &cobra.Command{

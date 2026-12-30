@@ -21,7 +21,7 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/google/uuid"
 
-	"github.com/openeverest/openeverest/v2/internal/session"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/session"
 )
 
 // A workload token is the API credential of an in-cluster plugin daemon

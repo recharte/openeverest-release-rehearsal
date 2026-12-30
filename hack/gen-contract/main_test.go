@@ -253,7 +253,7 @@ func TestImportsNothingFromThisModule(t *testing.T) {
 		for _, imp := range f.Imports {
 			path, err := strconv.Unquote(imp.Path.Value)
 			require.NoError(t, err)
-			assert.False(t, strings.HasPrefix(path, "github.com/openeverest/openeverest/v2"), "%s imports %s", file, path)
+			assert.False(t, strings.HasPrefix(path, "github.com/recharte/openeverest-release-rehearsal/v2"), "%s imports %s", file, path)
 		}
 	}
 }

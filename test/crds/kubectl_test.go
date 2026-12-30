@@ -25,7 +25,7 @@ import (
 	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
 	"sigs.k8s.io/yaml"
 
-	"github.com/openeverest/openeverest/api/v2/crds"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/crds"
 )
 
 // TestKubectlErgonomics checks that every OpenEverest kind is in the

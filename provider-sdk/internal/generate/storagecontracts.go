@@ -22,7 +22,7 @@ import (
 
 	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
 
-	"github.com/openeverest/openeverest/backupstorageclasses/v2/s3"
+	"github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2/s3"
 )
 
 // storageClassContractSchema returns the parametersSchema of the

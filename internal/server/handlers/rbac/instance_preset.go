@@ -18,8 +18,8 @@ package rbac
 import (
 	"context"
 
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
-	"github.com/openeverest/openeverest/v2/internal/rbac"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/rbac"
 )
 
 // presetReferencesAuthorized is the hook of createInstancePreset: the

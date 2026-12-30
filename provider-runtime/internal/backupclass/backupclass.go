@@ -22,9 +22,9 @@ import (
 
 	"k8s.io/apimachinery/pkg/util/validation/field"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	apicommon "github.com/openeverest/openeverest/api/v2/common/v1"
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	apicommon "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 // ProviderVerdict returns the compatibility of bc with provider that core

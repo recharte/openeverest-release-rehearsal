@@ -4,18 +4,18 @@ CLI tool for scaffolding and extending [OpenEverest](https://github.com/openever
 — databases, caches, message queues, object storage, model-serving runtimes, and anything else
 fronted by a Kubernetes operator.
 
-It is the Go module `github.com/openeverest/openeverest/provider-sdk/v2`, released with every OpenEverest core at the same version, together with the `provider-runtime/v2`, `api/v2` and `backupstorageclasses/v2` modules a provider links. It moved here from [openeverest/provider-sdk](https://github.com/openeverest/provider-sdk), which keeps its earlier history and releases up to v0.
+It is the Go module `github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2`, released with every OpenEverest core at the same version, together with the `provider-runtime/v2`, `api/v2` and `backupstorageclasses/v2` modules a provider links. It moved here from [openeverest/provider-sdk](https://github.com/openeverest/provider-sdk), which keeps its earlier history and releases up to v0.
 
 ## Installation
 
 ```bash
-go install github.com/openeverest/openeverest/provider-sdk/v2/cmd/provider-sdk@latest
+go install github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/cmd/provider-sdk@latest
 ```
 
 Or without installing globally:
 
 ```bash
-go run github.com/openeverest/openeverest/provider-sdk/v2/cmd/provider-sdk@latest init
+go run github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/cmd/provider-sdk@latest init
 ```
 
 ## Quick Start

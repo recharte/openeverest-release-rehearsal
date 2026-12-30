@@ -39,9 +39,9 @@ import (
 	"github.com/stretchr/testify/require"
 	"helm.sh/helm/v3/pkg/registry"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/netretry"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/providers"
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/v1test"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/netretry"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/providers"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/v1test"
 )
 
 const psmdbDigest = "sha256:633e6333b4a78b603461642f913075ca858474eea5abb9270f8869fcddb488eb"

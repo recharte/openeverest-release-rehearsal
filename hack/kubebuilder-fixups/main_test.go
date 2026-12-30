@@ -35,13 +35,13 @@ func TestFix(t *testing.T) {
 			path: "cmd/openeverest-controller/main.go",
 			in: `package main
 
-import oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+import oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 
 var _ = oecorev1.AddToScheme
 `,
 			want: `package main
 
-import oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+import oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 
 var _ = oecorev1.AddToScheme
 `,
@@ -52,9 +52,9 @@ var _ = oecorev1.AddToScheme
 			in: `package main
 
 import (
-	foov1 "github.com/openeverest/openeverest/v2/api/foo/v1"
+	foov1 "github.com/recharte/openeverest-release-rehearsal/v2/api/foo/v1"
 	// +kubebuilder:scaffold:imports
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 func init() {
@@ -66,9 +66,9 @@ func init() {
 			want: `package main
 
 import (
-	foov1 "github.com/openeverest/openeverest/api/v2/foo/v1"
+	foov1 "github.com/recharte/openeverest-release-rehearsal/api/v2/foo/v1"
 	// +kubebuilder:scaffold:imports
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 func init() {
@@ -84,9 +84,9 @@ func init() {
 			in: `package main
 
 import (
-	corev1 "github.com/openeverest/openeverest/v2/api/core/v1"
+	corev1 "github.com/recharte/openeverest-release-rehearsal/v2/api/core/v1"
 	// +kubebuilder:scaffold:imports
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 func init() {
@@ -103,7 +103,7 @@ func main() {
 
 import (
 	// +kubebuilder:scaffold:imports
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 func init() {
@@ -124,9 +124,9 @@ func main() {
 import (
 	corev1 "k8s.io/api/core/v1"
 
-	corev1 "github.com/openeverest/openeverest/v2/api/core/v1"
+	corev1 "github.com/recharte/openeverest-release-rehearsal/v2/api/core/v1"
 	// +kubebuilder:scaffold:imports
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 func init() {
@@ -146,7 +146,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 
 	// +kubebuilder:scaffold:imports
-	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 func init() {
@@ -168,7 +168,7 @@ func main() {
 import (
 	"path/filepath"
 
-	corev1 "github.com/openeverest/openeverest/v2/api/core/v1"
+	corev1 "github.com/recharte/openeverest-release-rehearsal/v2/api/core/v1"
 )
 
 var paths = []string{filepath.Join("..", "..", "..", "config", "crd", "bases")}
@@ -180,7 +180,7 @@ var _ = corev1.AddToScheme
 import (
 	"path/filepath"
 
-	corev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	corev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 )
 
 var paths = []string{filepath.Join("..", "..", "..", "api", "crds")}

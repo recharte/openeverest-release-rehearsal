@@ -19,8 +19,8 @@ package commands
 import (
 	"github.com/spf13/cobra"
 
-	"github.com/openeverest/openeverest/v2/internal/cli/commands/common"
-	"github.com/openeverest/openeverest/v2/internal/cli/commands/instance"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/commands/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/commands/instance"
 )
 
 var instanceCmd = &cobra.Command{

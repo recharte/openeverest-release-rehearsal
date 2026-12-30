@@ -54,8 +54,8 @@ esac
 cd "$(dirname "$0")/.."
 make=${MAKE:-make}
 
-core_api=github.com/openeverest/openeverest/v2/api/
-api_module=github.com/openeverest/openeverest/api/v2/
+core_api=github.com/recharte/openeverest-release-rehearsal/v2/api/
+api_module=github.com/recharte/openeverest-release-rehearsal/api/v2/
 # project_paths rewrites the resource paths in PROJECT from $1 to $2.
 project_paths() {
 	FROM=$1 TO=$2 perl -pi -e 's{\Q$ENV{FROM}\E}{$ENV{TO}}g' PROJECT

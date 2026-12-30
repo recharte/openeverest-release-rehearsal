@@ -1802,7 +1802,7 @@ provider chooses no phase, no words and no severities.
 The runtime writes `Instance.status` for you, with server-side apply under the field manager `openeverest-provider/<provider name>`: it applies only the fields it owns, so a status field another writer, such as core, applies on the Instance survives your reconciles, even those of an older provider build whose types do not know it. Never write `Instance.status` yourself.
 
 ```go
-import oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+import oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 
 func (p *Provider) Status(c *controller.Context) (controller.Status, error) {
     db := &operatorv1.MyDatabase{}
@@ -2313,7 +2313,7 @@ Render the Instance's backup storages into the engine CR during `Sync`. `c.Backu
 - `Apply()` is true when the entry must be rendered. When it is false, keep whatever the live engine CR already has for the entry, so schedules and PITR keep running against the last configuration that worked (**hold rule**), and don't add an entry the engine does not have yet. The runtime reports the reason in `BackupConfigured` and `status.backup.storages[]`.
 - Whether your class can write to the storage is the verdict core publishes in `BackupStorage.status.backupClasses[]`, which the runtime reads only while it is current (the storage, the class and the storage's `BackupStorageClass` unchanged since): `BackupStorageIncompatible` carries an `Incompatible` verdict's reason, such as `ParameterUnsupported`, and `BackupStorageVerdictPending` holds the entry until core publishes a current one.
 
-Read the storage with `c.BackupStorageSettings(bs)`, which returns its class, location, raw `spec.parameters`, authentication mode and the data of its credentials Secret, and decode them with the package of its class: for the `s3` class, `s3.DecodeStorage`. The runtime decodes no class itself, so a provider links only the classes it supports. `s3.DecodeStorage` returns the typed parameters, `s3.Parameters` (`Region`, `EndpointURL` and `Endpoint()`, `ForcePathStyle`, `EffectiveImplementation()`), and the credentials of the storage's auth mode, from the `s3` contract package (`github.com/openeverest/openeverest/backupstorageclasses/v2/s3`). It fails with `backupstorageclasses.ErrUnsupportedParameter` (`github.com/openeverest/openeverest/backupstorageclasses/v2`) when the storage sets a parameter this build does not know; `c.RejectBackupStorage` reports it as `UnsupportedParameter`. To read the bucket itself, for an import, build an S3 client with `github.com/openeverest/openeverest/backupstorageclasses/v2/s3/client`: `client.New(params, creds, tlsConfig)`, with the TLS configuration from `controller.BackupStorageTLSConfig`. That package holds the AWS SDK, so a provider that only renders storages for its engine links none of it. Read TLS with `c.BackupStorageTLS(bs, backupclasses.TLSSupport("<class>", s3.ClassName))`: `TLSSupport` reads the `tls` block of the class's entry, so what the engine does and what the class publishes cannot disagree. When the engine cannot honour something, call `c.RejectBackupStorage(name, err)` and hold the entry. Reject with `controller.ErrImplementationUnsupported` for an `implementation` the engine has no client for. `BackupStorageTLS` already returns `controller.ErrTLSOptionUnsupported`.
+Read the storage with `c.BackupStorageSettings(bs)`, which returns its class, location, raw `spec.parameters`, authentication mode and the data of its credentials Secret, and decode them with the package of its class: for the `s3` class, `s3.DecodeStorage`. The runtime decodes no class itself, so a provider links only the classes it supports. `s3.DecodeStorage` returns the typed parameters, `s3.Parameters` (`Region`, `EndpointURL` and `Endpoint()`, `ForcePathStyle`, `EffectiveImplementation()`), and the credentials of the storage's auth mode, from the `s3` contract package (`github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2/s3`). It fails with `backupstorageclasses.ErrUnsupportedParameter` (`github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2`) when the storage sets a parameter this build does not know; `c.RejectBackupStorage` reports it as `UnsupportedParameter`. To read the bucket itself, for an import, build an S3 client with `github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2/s3/client`: `client.New(params, creds, tlsConfig)`, with the TLS configuration from `controller.BackupStorageTLSConfig`. That package holds the AWS SDK, so a provider that only renders storages for its engine links none of it. Read TLS with `c.BackupStorageTLS(bs, backupclasses.TLSSupport("<class>", s3.ClassName))`: `TLSSupport` reads the `tls` block of the class's entry, so what the engine does and what the class publishes cannot disagree. When the engine cannot honour something, call `c.RejectBackupStorage(name, err)` and hold the entry. Reject with `controller.ErrImplementationUnsupported` for an `implementation` the engine has no client for. `BackupStorageTLS` already returns `controller.ErrTLSOptionUnsupported`.
 
 ```go
 func (p *Provider) renderStorages(c *controller.Context, live, desired *operatorv1.MyDatabase) error {
@@ -3624,8 +3624,8 @@ provider-sdk v0 onto the OpenEverest modules and the v1 API versions (see
 [Migrating](#migrating-from-provider-sdk-v0--openeverest-v200-alphax)).
 
 ```bash
-go get -tool github.com/openeverest/openeverest/provider-sdk/v2/cmd/provider-sdk@<version>
-go tool github.com/openeverest/openeverest/provider-sdk/v2/cmd/provider-sdk migrate [--version <version>] [--module-version <module>@<version>]... [--tidy] [--dir .]
+go get -tool github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/cmd/provider-sdk@<version>
+go tool github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/cmd/provider-sdk migrate [--version <version>] [--module-version <module>@<version>]... [--tidy] [--dir .]
 ```
 
 ---
@@ -3633,22 +3633,22 @@ go tool github.com/openeverest/openeverest/provider-sdk/v2/cmd/provider-sdk migr
 ## Migrating from provider-sdk v0 / OpenEverest v2.0.0-alpha.x
 
 Up to v2.0.0-alpha.2, a provider required one module for everything,
-`github.com/openeverest/openeverest/v2`, and ran provider-sdk from
+`github.com/recharte/openeverest-release-rehearsal/v2`, and ran provider-sdk from
 `github.com/openeverest/provider-sdk` (v0). OpenEverest then split its repository into
 modules, released together at the same version:
 
-| Was (`github.com/openeverest/openeverest/v2/...`) | Is now |
+| Was (`github.com/recharte/openeverest-release-rehearsal/v2/...`) | Is now |
 |---|---|
-| `api/<group>/v1alpha1` | `github.com/openeverest/openeverest/api/v2/<group>/v1` (package `v1`; the groups serve `v1` only) |
-| `contract/...` | `github.com/openeverest/openeverest/api/v2/contract/...` |
-| `config/crd/bases` (package `bases`) | `github.com/openeverest/openeverest/api/v2/crds` (package `crds`) |
-| `provider-runtime/...` | `github.com/openeverest/openeverest/provider-runtime/v2/...` |
-| `backupstorageclasses/...` | `github.com/openeverest/openeverest/backupstorageclasses/v2/...` |
-| `client` | `github.com/openeverest/openeverest/client/v2` |
+| `api/<group>/v1alpha1` | `github.com/recharte/openeverest-release-rehearsal/api/v2/<group>/v1` (package `v1`; the groups serve `v1` only) |
+| `contract/...` | `github.com/recharte/openeverest-release-rehearsal/api/v2/contract/...` |
+| `config/crd/bases` (package `bases`) | `github.com/recharte/openeverest-release-rehearsal/api/v2/crds` (package `crds`) |
+| `provider-runtime/...` | `github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2/...` |
+| `backupstorageclasses/...` | `github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2/...` |
+| `client` | `github.com/recharte/openeverest-release-rehearsal/client/v2` |
 | `pkg/common.OpenEverestDefinitionLabel`, `BackupImportNameLabel` | `contract.DefinitionLabel`, `contract.BackupImportNameLabel` |
 | `pkg/...`, `commands/...` | internal to core: copy what you use |
-| tool `github.com/openeverest/provider-sdk` | tool `github.com/openeverest/openeverest/provider-sdk/v2/cmd/provider-sdk` |
-| tool `.../v2/pkg/classgen/cmd/classgen` | tool `github.com/openeverest/openeverest/provider-sdk/v2/cmd/classgen` |
+| tool `github.com/openeverest/provider-sdk` | tool `github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/cmd/provider-sdk` |
+| tool `.../v2/pkg/classgen/cmd/classgen` | tool `github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/cmd/classgen` |
 
 provider-runtime also dropped two helpers: `(*controller.Context).BackupStorageS3` and
 `controller.NewS3Client`. A provider reads a storage with `c.BackupStorageSettings(bs)` (or
@@ -3662,8 +3662,8 @@ path: the provider-sdk v0 tool of the module is called `provider-sdk` too, until
 migration rewrites it.
 
 ```bash
-go get -tool github.com/openeverest/openeverest/provider-sdk/v2/cmd/provider-sdk@<version>
-go tool github.com/openeverest/openeverest/provider-sdk/v2/cmd/provider-sdk migrate --tidy
+go get -tool github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/cmd/provider-sdk@<version>
+go tool github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/cmd/provider-sdk migrate --tidy
 go build ./... && go test ./...
 make generate   # restamps the chart with the contract version of the new core
 ```
@@ -3674,10 +3674,10 @@ they keep their previous tag. For such a release, install the provider-sdk of th
 tag, and pass the release as `--version` and each kept module as `--module-version`:
 
 ```bash
-go tool github.com/openeverest/openeverest/provider-sdk/v2/cmd/provider-sdk migrate --tidy \
+go tool github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/cmd/provider-sdk migrate --tidy \
   --version v2.1.0 \
-  --module-version github.com/openeverest/openeverest/provider-sdk/v2@v2.1.0-rc.2 \
-  --module-version github.com/openeverest/openeverest/provider-runtime/v2@v2.1.0-rc.2
+  --module-version github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2@v2.1.0-rc.2 \
+  --module-version github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2@v2.1.0-rc.2
 ```
 
 It:
@@ -3734,9 +3734,9 @@ It:
     v1 group doesn't serve, such as `InstalledExtension`. It leaves the properties of JSON
     schemas alone;
 - rewrites the lines every scaffolded repository shares: the CRD lookups in Makefiles,
-  scripts and workflows read `crds` of `github.com/openeverest/openeverest/api/v2`, a version
+  scripts and workflows read `crds` of `github.com/recharte/openeverest-release-rehearsal/api/v2`, a version
   read from `go.mod` reads the api module's, and gci's prefix in `.golangci.yml` becomes
-  `github.com/openeverest/openeverest`;
+  `github.com/recharte/openeverest-release-rehearsal`;
 - records the migrations in `.provider-sdk.yaml`, so a second run reports nothing to do.
 
 One change is yours to make before `make generate`: a provider with topologies must set
@@ -3746,9 +3746,9 @@ can't tell which one that is. See [Default topology](#default-topology).
 
 It does not run `go mod tidy` unless you pass `--tidy`, and then only when nothing is left to
 fix by hand: with an import of a core package left, tidy would require
-`github.com/openeverest/openeverest/v2` again. What it cannot migrate it reports with the
+`github.com/recharte/openeverest-release-rehearsal/v2` again. What it cannot migrate it reports with the
 file and line and the error the build gives, for example
-`no required module provides package github.com/openeverest/openeverest/v2/pkg/kubernetes`.
+`no required module provides package github.com/recharte/openeverest-release-rehearsal/v2/pkg/kubernetes`.
 It also lists the strings of Go files, and the lines of Makefiles, scripts and workflows,
 that still name the old modules, such as a test that runs `go list -m` on core to read the
 CRDs from `config/crd/bases`: read `crds.CRDs` of the api module's `crds` package instead. It
@@ -3765,7 +3765,7 @@ reach an error message, such as a retention type, are PascalCase. The entries of
 the charts of a plugin whose Go backend is a module of its own, in a subdirectory, are yours
 to move.
 
-A dependency that still requires `github.com/openeverest/openeverest/v2` blocks the
+A dependency that still requires `github.com/recharte/openeverest-release-rehearsal/v2` blocks the
 migration: the build links its API types beside those of the api module. Where the two meet,
 the compiler reports `cannot use x (variable of type *".../api/v2/core/v1".Instance) as
 *".../v2/api/core/v1alpha1".Instance value`, and what the dependency reads and writes is

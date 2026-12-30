@@ -20,7 +20,7 @@ import (
 	"github.com/AlekSi/pointer"
 	"github.com/labstack/echo/v4"
 
-	"github.com/openeverest/openeverest/v2/internal/server/api"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/server/api"
 )
 
 // ListMonitoringClasses lists the monitoring classes in the cluster, optionally those compatible with a provider.

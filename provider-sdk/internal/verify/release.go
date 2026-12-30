@@ -27,9 +27,9 @@ import (
 	utilyaml "k8s.io/apimachinery/pkg/util/yaml"
 	"sigs.k8s.io/yaml"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/chartrender"
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/generate"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/chartrender"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/generate"
 )
 
 var backupClassKind = schema.GroupKind{Group: backupv1.GroupVersion.Group, Kind: "BackupClass"}

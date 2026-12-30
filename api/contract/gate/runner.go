@@ -18,7 +18,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/openeverest/openeverest/api/v2/contract"
+	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
 )
 
 // DefaultInterval is how often a held build reads its root object and the

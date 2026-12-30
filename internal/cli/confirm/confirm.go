@@ -24,7 +24,7 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/openeverest/openeverest/v2/internal/cli/tui"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/tui"
 )
 
 var (

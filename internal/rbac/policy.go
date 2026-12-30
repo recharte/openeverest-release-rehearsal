@@ -21,7 +21,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/openeverest/openeverest/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
 )
 
 // The kinds of policy line: a rule (p) and a role assignment (g).

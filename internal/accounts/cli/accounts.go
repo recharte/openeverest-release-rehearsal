@@ -27,11 +27,11 @@ import (
 	"github.com/rodaine/table"
 	"go.uber.org/zap"
 
-	"github.com/openeverest/openeverest/v2/internal/accounts"
-	"github.com/openeverest/openeverest/v2/internal/cli/output"
-	cliutils "github.com/openeverest/openeverest/v2/internal/cli/utils"
-	"github.com/openeverest/openeverest/v2/internal/common"
-	"github.com/openeverest/openeverest/v2/internal/kubernetes"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/accounts"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/output"
+	cliutils "github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/utils"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/kubernetes"
 )
 
 type (

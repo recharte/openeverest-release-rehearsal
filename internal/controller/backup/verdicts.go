@@ -22,8 +22,8 @@ import (
 	"k8s.io/apimachinery/pkg/api/meta"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	backupv1 "github.com/openeverest/openeverest/api/v2/backup/v1"
-	common "github.com/openeverest/openeverest/api/v2/common/v1"
+	backupv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/backup/v1"
+	common "github.com/recharte/openeverest-release-rehearsal/api/v2/common/v1"
 )
 
 // maxVerdicts is the MaxItems of BackupClassStatus.providers and

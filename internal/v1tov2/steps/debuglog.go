@@ -22,7 +22,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/openeverest/openeverest/v2/internal/v1tov2/state"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/state"
 )
 
 // LogsDir is the directory of the debug logs in the work directory.

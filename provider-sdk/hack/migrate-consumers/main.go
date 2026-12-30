@@ -47,7 +47,7 @@ import (
 
 	"sigs.k8s.io/yaml"
 
-	"github.com/openeverest/openeverest/provider-sdk/v2/internal/migrate"
+	"github.com/recharte/openeverest-release-rehearsal/provider-sdk/v2/internal/migrate"
 )
 
 // version is the version migrate requires the OpenEverest modules at. Every

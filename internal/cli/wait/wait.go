@@ -27,7 +27,7 @@ import (
 	"net/http"
 	"time"
 
-	authcli "github.com/openeverest/openeverest/v2/internal/cli/auth"
+	authcli "github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/auth"
 )
 
 // Outcome is the classification a Condition assigns to one observation.

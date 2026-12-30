@@ -20,7 +20,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/openeverest/openeverest/v2/internal/plugintoken"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/plugintoken"
 )
 
 // PrincipalKind is the kind of authenticated API principal.

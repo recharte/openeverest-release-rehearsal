@@ -19,7 +19,7 @@
 //
 // Kubebuilder imports an API package as <repo>/api/<group>/<version>, built
 // from PROJECT's repo, the core module. The types live in their own module,
-// github.com/openeverest/openeverest/api/v2, so the import must be rewritten.
+// github.com/recharte/openeverest-release-rehearsal/api/v2, so the import must be rewritten.
 // The controller's main.go already imports the existing groups under its own
 // names, so after the rewrite a new kind in an existing group would import
 // its package twice and add it to the scheme twice: the second import and
@@ -57,8 +57,8 @@ import (
 const (
 	// scaffoldedAPIPath is the import path kubebuilder builds, quoted so only
 	// string literals match, and apiModulePath is where those packages are.
-	scaffoldedAPIPath = `"github.com/openeverest/openeverest/v2/api/`
-	apiModulePath     = `"github.com/openeverest/openeverest/api/v2/`
+	scaffoldedAPIPath = `"github.com/recharte/openeverest-release-rehearsal/v2/api/`
+	apiModulePath     = `"github.com/recharte/openeverest-release-rehearsal/api/v2/`
 
 	// In the api module: kubebuilder's scheme package and how its *_types.go
 	// files register their kinds with it.

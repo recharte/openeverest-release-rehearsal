@@ -29,12 +29,12 @@ import (
 	"go.uber.org/zap"
 	"k8s.io/apimachinery/pkg/types"
 
-	"github.com/openeverest/openeverest/v2/internal/cli/steps"
-	"github.com/openeverest/openeverest/v2/internal/cli/tui"
-	cliutils "github.com/openeverest/openeverest/v2/internal/cli/utils"
-	"github.com/openeverest/openeverest/v2/internal/common"
-	"github.com/openeverest/openeverest/v2/internal/kubernetes"
-	"github.com/openeverest/openeverest/v2/internal/oidc"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/steps"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/tui"
+	cliutils "github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/utils"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/kubernetes"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/oidc"
 )
 
 // OIDC describes the command to configure OIDC settings.
