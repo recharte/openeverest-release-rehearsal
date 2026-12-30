@@ -179,6 +179,12 @@ func (b *builder) charts(ctx context.Context) error {
 				ext.lock.Chart, ext.lock.Version,
 			)
 		}
+		if want, ok := names.ProviderName(string(e)); ok && ext.classes.Provider.Name != want {
+			return fmt.Errorf("chart %s %s installs the Provider %s, not %s, its name in OpenEverest 2: every Instance names its "+
+				"Provider, and adopt would leave the %s databases on a name that GA drops; choose a release of %s that installs %s",
+				ext.lock.Chart, ext.lock.Version, ext.classes.Provider.Name, want, e, ext.lock.Chart, want,
+			)
+		}
 		ext.lock.ProviderName = ext.classes.Provider.Name
 		b.providers[e] = ext
 	}
@@ -718,7 +724,7 @@ func (b *builder) lock(context.Context) error {
 		l.Extensions = []planfile.ChartLock{}
 	}
 	if b.in.Releases != nil {
-		l.V1.Version = b.in.Releases.Main.Version
+		l.V1.Version = b.in.Releases.Main.AppVersion
 		for _, r := range b.in.Releases.All() {
 			l.V1.Releases = append(l.V1.Releases, planfile.V1Release{
 				Name: r.Name, Namespace: r.Namespace, Revision: r.Revision, Chart: r.Chart, Version: r.Version, Record: r.Secret,

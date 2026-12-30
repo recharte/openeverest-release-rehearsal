@@ -662,7 +662,7 @@ func (f *fixture) v1Record(t *testing.T, ns, name, chartName, version string, co
 	rel := &release.Release{
 		Name: name, Namespace: ns, Version: 1, Config: config,
 		Info:  &release.Info{Status: release.StatusDeployed},
-		Chart: &chart.Chart{Metadata: &chart.Metadata{Name: chartName, Version: version, APIVersion: chart.APIVersionV2}},
+		Chart: &chart.Chart{Metadata: &chart.Metadata{Name: chartName, Version: version, AppVersion: version, APIVersion: chart.APIVersionV2}},
 	}
 	data, err := helmx.EncodeRecord(rel)
 	require.NoError(t, err)
@@ -690,8 +690,8 @@ func coreTemplates() []*chart.File {
 		{Name: "templates/rbac.yaml", Data: []byte("apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: everest-rbac\ndata:\n  enabled: \"false\"\n")},
 		{Name: "templates/settings.yaml", Data: []byte("apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: everest-settings\n")},
 		{Name: "templates/shared.yaml", Data: []byte("apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: everest-shared\ndata:\n  from: v2\n")},
-		{Name: "templates/server.yaml", Data: []byte("apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: v2-server\ndata:\n  service: {{ .Values.server.service.type }}\n")},
-		{Name: "templates/service.yaml", Data: []byte("apiVersion: v1\nkind: Service\nmetadata:\n  name: everest\n  labels:\n    app.kubernetes.io/name: openeverest\n" +
+		{Name: "templates/server.yaml", Data: []byte("apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: v2-server\ndata:\n  tls: {{ .Values.server.tls.enabled | quote }}\n  service: {{ .Values.server.service.type }}\n")},
+		{Name: "templates/service.yaml", Data: []byte("apiVersion: v1\nkind: Service\nmetadata:\n  name: openeverest-server\n  labels:\n    app.kubernetes.io/name: openeverest\n" +
 			"spec:\n  type: {{ .Values.server.service.type }}\n  ports:\n  - name: http\n    port: 8080\n  selector:\n    app.kubernetes.io/name: openeverest-server\n")},
 	}
 }
@@ -707,7 +707,7 @@ func (f *fixture) chart(t *testing.T, name, version, provider string, templates 
 	t.Helper()
 	values := "server:\n  tls:\n    enabled: false\n    secret:\n      name: everest-server-tls\n  service:\n    type: ClusterIP\n"
 	ch := &chart.Chart{
-		Metadata:  &chart.Metadata{APIVersion: chart.APIVersionV2, Name: name, Version: version, Type: "application"},
+		Metadata:  &chart.Metadata{APIVersion: chart.APIVersionV2, Name: name, Version: version, AppVersion: version, Type: "application"},
 		Raw:       []*chart.File{{Name: chartutil.ValuesfileName, Data: []byte(values)}},
 		Templates: templates,
 	}

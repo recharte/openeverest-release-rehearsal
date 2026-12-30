@@ -77,11 +77,30 @@ generate-openapi-ts-types: ## Generate TypeScript types from all OpenAPI YAML fi
 	$(MAKE) -C api-tests generate-types
 
 .PHONY: generate-kubebuilder-fixups
-generate-kubebuilder-fixups: ## Undo the two things `kubebuilder create api` gets wrong about the api module (see api/README.md).
+generate-kubebuilder-fixups: ## Undo what `kubebuilder create api` and `create webhook` get wrong about this layout (see api/README.md).
 	@# config/crd loads every CRD from api/crds, so a bases/ entry names a file that doesn't exist.
 	@perl -ni -e 'print unless m{^- bases/}' config/crd/kustomization.yaml
 	@# Kubebuilder builds a resource's path from PROJECT's repo, the core module.
 	@perl -pi -e 's{github\.com/openeverest/openeverest/v2/api/}{github.com/recharte/openeverest-release-rehearsal/api/v2/}' PROJECT
+	@# And imports the types from there, in the Go files it writes or edits.
+	@GOWORK=off go run ./hack/kubebuilder-fixups cmd internal api
+
+# kubebuilder-create is how to run `kubebuilder create api` and `create webhook`
+# here: kubebuilder hard-codes cmd/main.go, and the controller's is in
+# cmd/openeverest-controller. See hack/kubebuilder-create.sh and api/README.md.
+.PHONY: kubebuilder-create
+kubebuilder-create: kubebuilder ## Run `kubebuilder create $(ARGS)`, then `make generate`. E.g. ARGS="api --group core --version v1 --kind Foo --resource --controller=false".
+	MAKE="$(MAKE)" hack/kubebuilder-create.sh "$(KUBEBUILDER)" $(ARGS)
+
+# kubebuilder-scaffold-e2e scaffolds a kind, a second version of it and a
+# webhook in a copy of this checkout, as api/README.md says to, then builds the
+# copy and runs the tests of what was scaffolded, so a layout change can't
+# break scaffolding unseen. CI runs it.
+.PHONY: kubebuilder-scaffold-e2e
+kubebuilder-scaffold-e2e: kubebuilder setup-envtest ## Scaffold a kind, a version and a webhook with kubebuilder in a copy of this checkout, then build and test it.
+	KUBEBUILDER="$(KUBEBUILDER)" \
+	KUBEBUILDER_ASSETS="$$("$(ENVTEST)" use $(ENVTEST_K8S_VERSION) --bin-dir "$(LOCALBIN)" -p path)" \
+	hack/kubebuilder-scaffold-e2e.sh
 
 # Kubebuilder also runs `make generate`, after `kubebuilder create api` and
 # `create webhook`.
@@ -279,29 +298,29 @@ build-cli-debug: CLI_BUILD_TAGS = -tags debug
 build-cli-debug: CLI_GC_FLAGS = -gcflags=all="-N -l"
 build-cli-debug: build-cli-helper	## Build the openeverest CLI binary with debug symbols.
 
-# everest-v1-to-v2, the tool that upgrades an OpenEverest v1 installation to
+# openeverest-v1-to-v2, the tool that upgrades an OpenEverest v1 installation to
 # v2 in place. It is removed when v1 reaches end of life (#3923).
 V1_TO_V2_LD_FLAGS = -X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/version.Version=$(RELEASE_VERSION)' \
 	-X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/version.FullCommit=$(RELEASE_FULLCOMMIT)' \
-	-X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/version.ProjectName=everest-v1-to-v2'
+	-X 'github.com/recharte/openeverest-release-rehearsal/v2/internal/version.ProjectName=openeverest-v1-to-v2'
 # Where build-v1-to-v2 writes the binary; release-v1-to-v2 sets it per platform.
-V1_TO_V2_BIN = $(LOCALBIN)/everest-v1-to-v2
+V1_TO_V2_BIN = $(LOCALBIN)/openeverest-v1-to-v2
 # The GOOS/GOARCH pairs release-v1-to-v2 builds, which the Release workflow
 # attaches to the GitHub release of every core release.
 V1_TO_V2_PLATFORMS = linux/amd64 linux/arm64 darwin/amd64 darwin/arm64
 
 .PHONY: build-v1-to-v2
 build-v1-to-v2: V1_TO_V2_LD_FLAGS += -s -w
-build-v1-to-v2: ensure-localbin	## Build the everest-v1-to-v2 binary, which upgrades an OpenEverest v1 installation to v2.
-	$(info Building everest-v1-to-v2 for $(GOOS)/$(GOARCH) with CGO_ENABLED=$(CGO_ENABLED))
+build-v1-to-v2: ensure-localbin	## Build the openeverest-v1-to-v2 binary, which upgrades an OpenEverest v1 installation to v2.
+	$(info Building openeverest-v1-to-v2 for $(GOOS)/$(GOARCH) with CGO_ENABLED=$(CGO_ENABLED))
 	go build -v -ldflags "$(V1_TO_V2_LD_FLAGS)" -o "$(V1_TO_V2_BIN)" ./cmd/openeverest-v1-to-v2
 
 .PHONY: release-v1-to-v2
-release-v1-to-v2: ## Build everest-v1-to-v2 for every platform in V1_TO_V2_PLATFORMS, as dist/everest-v1-to-v2-<os>-<arch>. (Use for building release only!)
+release-v1-to-v2: ## Build openeverest-v1-to-v2 for every platform in V1_TO_V2_PLATFORMS, as dist/openeverest-v1-to-v2-<os>-<arch>. (Use for building release only!)
 	@set -e; for platform in $(V1_TO_V2_PLATFORMS); do \
 		os=$${platform%/*}; arch=$${platform#*/}; \
 		$(MAKE) --no-print-directory build-v1-to-v2 GOOS=$$os GOARCH=$$arch \
-			V1_TO_V2_BIN="$(CWD)/dist/everest-v1-to-v2-$$os-$$arch"; \
+			V1_TO_V2_BIN="$(CWD)/dist/openeverest-v1-to-v2-$$os-$$arch"; \
 	done
 
 UI_DIR = $(CWD)/ui
@@ -428,22 +447,22 @@ CONTROLLER_IMAGE_PREREQ = $(if $(SKIP_IMAGE_BUILD),,docker-build-controller)
 
 .PHONY: test-integration-backup
 test-integration-backup: $(CONTROLLER_IMAGE_PREREQ) upload-controller-image deploy-test-controller
-	chainsaw test --config test/integration/.backup.yaml test/integration/backup
+	chainsaw test --config test/integration/.backup.yaml --set-string coreNamespace=$(TEST_CONTROLLER_NAMESPACE) test/integration/backup
 
 .PHONY: test-integration-monitoring
 test-integration-monitoring: $(CONTROLLER_IMAGE_PREREQ) upload-controller-image deploy-test-controller
-	chainsaw test --config test/integration/.monitoring.yaml test/integration/monitoring
+	chainsaw test --config test/integration/.monitoring.yaml --set-string coreNamespace=$(TEST_CONTROLLER_NAMESPACE) test/integration/monitoring
 
-# The everest-v1-to-v2 e2e suite: installs OpenEverest v1 on a kind or k3d
+# The openeverest-v1-to-v2 e2e suite: installs OpenEverest v1 on a kind or k3d
 # cluster and upgrades it. Environment variables in test/v1tov2/README.md;
 # E2E_RUN selects tests, as go test -run; E2E_TIMEOUT bounds the run (CI sets
 # it below the job's timeout); E2E_GOFLAGS adds go test flags, such as -json.
 E2E_TIMEOUT ?= 110m
 .PHONY: test-v1-to-v2-e2e
-test-v1-to-v2-e2e: ## Run the everest-v1-to-v2 e2e suite on kind or k3d.
+test-v1-to-v2-e2e: ## Run the openeverest-v1-to-v2 e2e suite on kind or k3d.
 	go test -tags e2e -timeout $(E2E_TIMEOUT) -count=1 -v $(E2E_GOFLAGS) $(if $(E2E_RUN),-run "$$E2E_RUN") ./test/v1tov2
 
-# The core the everest-v1-to-v2 e2e suite migrates into, built from this
+# The core the openeverest-v1-to-v2 e2e suite migrates into, built from this
 # checkout, in V1_TO_V2_E2E_CORE_DIR: the image of the server and the
 # controller, saved as images.tar (E2E_CORE_IMAGES, which the suite loads
 # into its cluster), and the chart in charts/openeverest packaged to run it,
@@ -455,7 +474,7 @@ V1_TO_V2_E2E_CORE_DIR ?= $(LOCALBIN)/v1-to-v2-e2e-core
 V1_TO_V2_E2E_CORE_REPOSITORY ?= openeverest.local/openeverest
 V1_TO_V2_E2E_CORE_IMG = $(V1_TO_V2_E2E_CORE_REPOSITORY):$(shell sed -n 's/^appVersion: *"*\([^"]*\)"*$$/\1/p' $(CHART_DIR)/Chart.yaml)
 .PHONY: v1-to-v2-e2e-core
-v1-to-v2-e2e-core: build build-controller dev-chart ## Build the core the everest-v1-to-v2 e2e suite migrates into, from this checkout: image and chart.
+v1-to-v2-e2e-core: build build-controller dev-chart ## Build the core the openeverest-v1-to-v2 e2e suite migrates into, from this checkout: image and chart.
 	docker build -f build/package/server/Dockerfile --target openeverest -t $(V1_TO_V2_E2E_CORE_IMG) .
 	sed 's|^    repository: ghcr.io/openeverest/openeverest$$|    repository: $(V1_TO_V2_E2E_CORE_REPOSITORY)|' \
 		"$(DEV_CHART_DIR)/values.yaml" > "$(DEV_CHART_DIR)/values.yaml.e2e"
@@ -527,6 +546,7 @@ test-compat-e2e: $(SERVER_IMAGE_PREREQ) docker-build-compat-provider docker-buil
 	$(MAKE) $(CLUSTER_PROVIDER)-load-image LOAD_IMAGE=$(COMPAT_E2E_PROVIDER_IMG)
 	$(MAKE) $(CLUSTER_PROVIDER)-load-image LOAD_IMAGE=$(COMPAT_E2E_PREVIOUS_IMG)
 	$(MAKE) $(CLUSTER_PROVIDER)-load-image LOAD_IMAGE=$(COMPAT_E2E_CONTROLLER_IMG)
+	COMPAT_E2E_NAMESPACE="$(OPENEVEREST_NAMESPACE)" \
 	COMPAT_E2E_CHART="$(DEV_CHART_DIR)" \
 	COMPAT_E2E_IMAGE="$(IMG)" \
 	COMPAT_E2E_PROVIDER_IMAGE="$(COMPAT_E2E_PROVIDER_IMG)" \
@@ -555,8 +575,19 @@ DB_NAMESPACE_LIST = $(subst $(comma), ,$(DB_NAMESPACES))
 # Namespace of the dev install. Fresh installs use openeverest-system;
 # installs migrated from v1 stay in everest-system.
 OPENEVEREST_NAMESPACE ?= openeverest-system
+# Name of the server's Service in the dev install, the chart's
+# server.service.name. CI sets a non-default one, and a namespace of its own
+# per run, so that a name hard-coded anywhere fails the e2e lanes.
+OPENEVEREST_SERVER_SERVICE ?= openeverest-server
+# The URL of the server's API inside the cluster.
+OPENEVEREST_URL_IN_CLUSTER = http://$(OPENEVEREST_SERVER_SERVICE).$(OPENEVEREST_NAMESPACE).svc:8080
 # Helm release name of the dev install.
 OPENEVEREST_RELEASE ?= openeverest
+
+# The api-tests read the namespace from here when it isn't set.
+.PHONY: print-openeverest-namespace
+print-openeverest-namespace:
+	@echo $(OPENEVEREST_NAMESPACE)
 # The Helm chart of OpenEverest, and the openeverest-crds chart next to it,
 # which its crds/ links to.
 CHART_DIR = charts/openeverest
@@ -585,6 +616,8 @@ helm-install-dev: dev-chart ## Install the dev chart and image into OPENEVEREST_
 	--set server.image.repository=$(IMAGE_PREFIX)/$(SERVER_DEV_IMAGE_NAME) \
 	--set server.image.tag=$(IMAGE_TAG) \
 	--set telemetry=false \
+	--set server.service.name=$(OPENEVEREST_SERVER_SERVICE) \
+	--set plugin-hub.openeverest.url=$(OPENEVEREST_URL_IN_CLUSTER) \
 	$(HELM_ARGS)
 	kubectl rollout status deployment/openeverest-server --namespace $(OPENEVEREST_NAMESPACE) --timeout=10m
 	kubectl rollout status deployment/openeverest-controller --namespace $(OPENEVEREST_NAMESPACE) --timeout=10m
@@ -629,7 +662,9 @@ deploy-pxc-provider: ## Build + Helm-install the PXC provider into the test clus
 	$(MAKE) -C "$(PXC_PROVIDER_DIR)" docker-build IMG=$(PXC_PROVIDER_IMG)
 	$(MAKE) $(CLUSTER_PROVIDER)-upload-pxc-provider-image
 	# Install the provider the way users do: on top of an already deployed
-	# Everest. OpenEverest CRDs come only from core (this checkout); the PXC
+	# Everest, in a namespace of its own, told where core is through the
+	# chart values openeverest.namespace and openeverest.url (#4203).
+	# OpenEverest CRDs come only from core (this checkout); the PXC
 	# operator CRDs come from the chart's pxc-operator dependency. Do not use the
 	# provider's `install-crds`: it applies the OpenEverest CRDs pinned in the
 	# provider's go.mod, which conflict with core's as soon as main changes a CRD.
@@ -638,6 +673,8 @@ deploy-pxc-provider: ## Build + Helm-install the PXC provider into the test clus
 	$(HELM) upgrade --install provider-percona-xtradb-cluster "$(PXC_PROVIDER_CHART_DIR)" \
 		--create-namespace \
 		--namespace $(PXC_PROVIDER_NAMESPACE) \
+		--set openeverest.namespace=$(OPENEVEREST_NAMESPACE) \
+		--set openeverest.url=$(OPENEVEREST_URL_IN_CLUSTER) \
 		--set image.repository=$(firstword $(subst :, ,$(PXC_PROVIDER_IMG))) \
 		--set image.tag=$(lastword $(subst :, ,$(PXC_PROVIDER_IMG))) \
 		--set image.pullPolicy=Never \
@@ -654,7 +691,7 @@ kind-upload-pxc-provider-image:
 
 .PHONY: expose
 expose:
-	kubectl patch svc -n $(OPENEVEREST_NAMESPACE) openeverest-server --type=merge \
+	kubectl patch svc -n $(OPENEVEREST_NAMESPACE) $(OPENEVEREST_SERVER_SERVICE) --type=merge \
 	-p '{"spec": {"type": "NodePort", "ports": [{"name": "http", "port": 8080, "protocol": "TCP", "targetPort": 8080, "nodePort": 30080}]}}'
 
 .PHONY: k3d-cluster-up
@@ -769,10 +806,12 @@ manifests: controller-gen ## Generate WebhookConfiguration, ClusterRole and Cust
 	go run ./hack/preset-crds \
 		api/crds/core.openeverest.io_instancepresets.yaml \
 		api/crds/core.openeverest.io_clusterinstancepresets.yaml
-	@# api/crds/kustomization.yaml lists exactly the CRDs controller-gen wrote:
-	@# before the api module, kubebuilder's bases/ entry did that.
+	@# api/crds/Kustomization lists exactly the CRDs controller-gen wrote:
+	@# before the api module, kubebuilder's bases/ entry did that. It is named
+	@# Kustomization, which kustomize reads and kubectl apply -f skips, so that
+	@# kubectl apply -f api/crds applies the CRDs and nothing else.
 	@# One line: make hands a backslash-newline to the shell, and perl would read the backslash.
-	@cd api/crds && perl -i -e 'my %disk = map { $$_ => 1 } grep { $$_ ne "kustomization.yaml" } glob "*.yaml"; my %listed; while (<>) { my ($$f) = /^- (\S+)$$/; my $$keep = !defined $$f || $$disk{$$f}; $$listed{$$f} = 1 if defined $$f && $$keep; print if $$keep; print map { "- $$_\n" } grep { !$$listed{$$_} } sort keys %disk if eof }' kustomization.yaml
+	@cd api/crds && perl -i -e 'my %disk = map { $$_ => 1 } glob "*.yaml"; my %listed; while (<>) { my ($$f) = /^- (\S+)$$/; my $$keep = !defined $$f || $$disk{$$f}; $$listed{$$f} = 1 if defined $$f && $$keep; print if $$keep; print map { "- $$_\n" } grep { !$$listed{$$_} } sort keys %disk if eof }' Kustomization
 	go run ./hack/gen-contract
 
 .PHONY: generate-backupstorageclasses
@@ -844,18 +883,23 @@ build-installer: manifests kustomize ## Generate a consolidated YAML with CRDs a
 	cd config/manager && "$(KUSTOMIZE)" edit set image controller=${IMG}
 	"$(KUSTOMIZE)" build config/default > dist/install.yaml
 
+# The namespace deploy-test-controller deploys the controller into: the one
+# config/default sets, from which it also derives the webhook certificate's
+# names. The chainsaw suites read it as the binding $values.coreNamespace.
+TEST_CONTROLLER_NAMESPACE := $(shell sed -n 's/^namespace: *//p' config/default/kustomization.yaml)
+
 .PHONY: deploy-test-controller
 deploy-test-controller: manifests kustomize deploy-cert-manager
 	cd config/test && "$(KUSTOMIZE)" edit set image controller=${CONTROLLER_IMG}
 	"$(KUSTOMIZE)" build config/crd | kubectl apply -f -
 	kubectl wait --for condition=established --timeout=30s crd backupstorageclasses.backup.openeverest.io
 	"$(KUSTOMIZE)" build config/test | kubectl apply -f -
-	kubectl delete pod -n openeverest-system -l control-plane=controller-manager
+	kubectl delete pod -n $(TEST_CONTROLLER_NAMESPACE) -l control-plane=controller-manager
 	$(MAKE) wait-test-controller
 
 .PHONY: wait-test-controller
 wait-test-controller: # Wait for the test controller deployment to be available.
-	kubectl wait --for=condition=available --timeout=60s deploy/openeverest-controller-manager -n openeverest-system
+	kubectl wait --for=condition=available --timeout=60s deploy/openeverest-controller-manager -n $(TEST_CONTROLLER_NAMESPACE)
 
 ##@ Dependencies
 
@@ -863,6 +907,15 @@ wait-test-controller: # Wait for the test controller deployment to be available.
 controller-gen: ensure-localbin ## Download controller-gen locally if necessary. If wrong version is installed, it will be overwritten.
 	test -s "$(LOCALBIN)/controller-gen" && "$(LOCALBIN)/controller-gen" --version | grep -q $(CONTROLLER_TOOLS_VERSION) || \
 	GOBIN="$(LOCALBIN)" go install sigs.k8s.io/controller-tools/cmd/controller-gen@$(CONTROLLER_TOOLS_VERSION)
+
+# KUBEBUILDER_VERSION is the kubebuilder that last wrote PROJECT, so that a
+# scaffold doesn't rewrite what another version writes differently.
+KUBEBUILDER_VERSION ?= v$(shell sed -n 's/^cliVersion: //p' PROJECT)
+KUBEBUILDER ?= $(LOCALBIN)/kubebuilder
+
+.PHONY: kubebuilder
+kubebuilder: ensure-localbin ## Download kubebuilder locally if necessary.
+	$(call go-install-tool,$(KUBEBUILDER),sigs.k8s.io/kubebuilder/v4,$(KUBEBUILDER_VERSION))
 
 .PHONY: kustomize
 kustomize: ensure-localbin ## Download kustomize locally if necessary.

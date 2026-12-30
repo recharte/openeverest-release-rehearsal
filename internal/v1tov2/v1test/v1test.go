@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package v1test provides the tests of everest-v1-to-v2 with the OpenEverest
-// v1 1.17.1 installation of the fixtures in internal/v1tov2/testdata, and a
+// Package v1test provides the tests of openeverest-v1-to-v2 with the
+// OpenEverest v1 1.17.1 installation of the fixtures in internal/v1tov2/testdata, and a
 // fake cluster to read it from.
 package v1test
 
@@ -166,6 +166,19 @@ func Installation(t *testing.T) []client.Object {
 		objs = append(objs, Fixture(t, f))
 	}
 	return append(objs, Platform()...)
+}
+
+// UsersSecrets returns the Secrets with the system users of the fixtures'
+// PXC and PSMDB databases, everest-secrets-<db>, which their custom
+// resources name and adopt copies, with placeholder passwords. Installation
+// leaves them out: they would change what the inventory finds of PMM.
+func UsersSecrets() []client.Object {
+	return []client.Object{
+		NewSecret(DBNamespace, "everest-secrets-mig-pxc", "root", "operator", "monitor", "xtrabackup", "replication", "proxyadmin"),
+		NewSecret(DBNamespace, "everest-secrets-mig-psmdb",
+			"MONGODB_DATABASE_ADMIN_USER", "MONGODB_DATABASE_ADMIN_PASSWORD", "MONGODB_CLUSTER_ADMIN_USER", "MONGODB_CLUSTER_ADMIN_PASSWORD",
+		),
+	}
 }
 
 // InitialAdminPassword is admin's generated password in the fixtures'

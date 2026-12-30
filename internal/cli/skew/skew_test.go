@@ -21,6 +21,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/version"
 )
 
 func TestSupported(t *testing.T) {
@@ -139,4 +141,58 @@ func TestRangeJSON(t *testing.T) {
 	b, err := json.Marshal(Range{Lowest: Release{2, 0}, Highest: Release{2, 1}})
 	require.NoError(t, err)
 	assert.JSONEq(t, `{"lowest":"2.0","highest":"2.1"}`, string(b))
+}
+
+func TestIsV1(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		version string
+		want    bool
+	}{
+		{version: "v1.17.1", want: true},
+		{version: "1.0.0", want: true},
+		{version: "v1.18.0-rc.1", want: true},
+		{version: "v2.0.0"},
+		{version: "v0.0.0-abc1234"},
+		{version: "not-a-version"},
+		{version: ""},
+	}
+	for _, tt := range tests {
+		t.Run(tt.version, func(t *testing.T) {
+			t.Parallel()
+			assert.Equal(t, tt.want, IsV1(tt.version))
+		})
+	}
+}
+
+//nolint:paralleltest // it sets the build's version.
+func TestDevelopmentBuild(t *testing.T) {
+	for _, tt := range []struct {
+		version string
+		want    bool
+	}{
+		{version: "", want: true},
+		{version: "v0.0.0-abc1234", want: true},
+		{version: "dev", want: true},
+		{version: "v2.0.0"},
+		{version: "v2.0.0-rc.1"},
+	} {
+		t.Run(tt.version, func(t *testing.T) {
+			orig := version.Version
+			version.Version = tt.version
+			t.Cleanup(func() { version.Version = orig })
+			assert.Equal(t, tt.want, DevelopmentBuild())
+		})
+	}
+}
+
+func TestKnown(t *testing.T) {
+	t.Parallel()
+
+	assert.True(t, Known("v2.1.0"))
+	assert.True(t, Known("2.1.0-rc.1"))
+	assert.False(t, Known("v0.0.0-abc1234"))
+	assert.False(t, Known("[NOT INSTALLED]"))
+	assert.False(t, Known(""))
 }

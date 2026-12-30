@@ -17,15 +17,18 @@
 package commands
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"os"
 	"strings"
 
 	"github.com/spf13/cobra"
-	"sigs.k8s.io/controller-runtime/pkg/client"
 
+	apiclient "github.com/recharte/openeverest-release-rehearsal/client/v2"
 	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli"
+	authcli "github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/auth"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/config"
 	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/skew"
 	"github.com/recharte/openeverest-release-rehearsal/v2/internal/cli/utils"
 	"github.com/recharte/openeverest-release-rehearsal/v2/internal/logger"
@@ -37,9 +40,15 @@ var (
 		Use:     "version [flags]",
 		GroupID: groupAdmin,
 		Args:    cobra.NoArgs,
-		Long:    "Print OpenEverest components version info",
-		Short:   "Print OpenEverest components version info",
-		RunE:    versionRunE,
+		Long: `Print the version of this CLI, the servers it supports, and the version of the server.
+
+With an API session (a current context that 'openeverest auth login' saved,
+OPENEVEREST_CONTEXT, or a token in OPENEVEREST_TOKEN or
+OPENEVEREST_TOKEN_FILE), the server is that session's, asked over the API.
+Without one, it is the OpenEverest that runs in the namespace
+--openeverest-namespace names, read through kubeconfig.`,
+		Short: "Print OpenEverest components version info",
+		RunE:  versionRunE,
 	}
 
 	// Command flag values.
@@ -55,11 +64,13 @@ func init() {
 }
 
 // versionInfo is what version prints: the CLI's version, the servers it
-// supports and, unless --client-only, the server's version.
+// supports and, unless --client-only, the server's version, and its URL
+// when it was asked over the API.
 type versionInfo struct {
 	version.Info
 
 	SupportedServers *skew.Range `json:"supportedServers,omitempty"`
+	ServerURL        string      `json:"server,omitempty"`
 }
 
 // String returns the text form of the version information.
@@ -71,6 +82,9 @@ func (v versionInfo) String() string {
 	}
 	if v.SupportedServers != nil {
 		out = append(out, "Supported servers: "+v.SupportedServers.String())
+	}
+	if v.ServerURL != "" {
+		out = append(out, "Server: "+v.ServerURL)
 	}
 	if v.ServerVersion != nil {
 		out = append(out, "ServerVersion: "+*v.ServerVersion)
@@ -90,15 +104,13 @@ func versionRunE(cmd *cobra.Command, _ []string) error {
 	}
 	var notice string
 	if !clientOnlyFlag {
-		sv, n, err := serverVersion(cmd)
+		report, err := serverVersion(cmd)
 		if err != nil {
 			return err
 		}
-		notice = n
-		if sv != notInstalled && ok {
-			notice = supported.Notice(version.Version, sv)
-		}
-		v.ServerVersion = &sv
+		v.ServerVersion = &report.version
+		v.ServerURL = report.url
+		notice = report.notice
 	}
 
 	var err error
@@ -116,30 +128,72 @@ func versionRunE(cmd *cobra.Command, _ []string) error {
 	return err
 }
 
-// notInstalled is the server version the version command prints when
-// OpenEverest isn't installed where it looked.
-const notInstalled = "[NOT INSTALLED]"
+// serverReport is what the version command says about the server.
+type serverReport struct {
+	// version is the server's version, or utils.NotInstalled.
+	version string
+	// url is the server's URL when it was asked over the API.
+	url string
+	// notice is printed on standard error: why the server isn't
+	// supported, or where the command looked for it.
+	notice string
+}
 
-// serverVersion returns the version of the API server in the namespace
-// OpenEverest runs in, or notInstalled with a notice that says where it
-// looked and how to look elsewhere.
-func serverVersion(cmd *cobra.Command) (string, string, error) {
+// serverVersion reports on the server of the API session when there is
+// one, and else on the OpenEverest that runs in the namespace
+// --openeverest-namespace names, through kubeconfig. A config file it
+// can't find or read counts as no session: version is what one runs to
+// see what is wrong, and the commands that need the session report it.
+func serverVersion(cmd *cobra.Command) (serverReport, error) {
 	cmdLogger := logger.GetLogger().With("component", "version")
-	k, err := utils.NewKubeConnector(cmd.Context(), cmdLogger, rootCmdFlags.KubeconfigPath, cmd.Flag(cli.FlagOpenEverestNamespace).Value.String())
-	if notFound, ok := errors.AsType[*utils.CoreNotFoundError](err); ok {
-		return notInstalled, notFound.Error(), nil
+	cfgPath, err := config.Path()
+	hasSession := false
+	if err == nil {
+		hasSession, err = cli.HasSession(cfgPath)
 	}
 	if err != nil {
-		return "", "", err
+		cmdLogger.Debugf("Looking for an API session: %v", err)
+	}
+	if hasSession {
+		c, server, err := authcli.NewSessionClient(authcli.Config{Pretty: rootCmdFlags.Pretty}, cmdLogger, cfgPath, "")
+		if err != nil {
+			return serverReport{}, err
+		}
+		return serverVersionOverAPI(cmd.Context(), c, server)
 	}
 
-	ev, err := version.EverestVersionFromDeployment(cmd.Context(), k, k.Namespace())
-	if client.IgnoreNotFound(err) != nil {
+	k, err := utils.NewKubeConnector(cmd.Context(), cmdLogger, rootCmdFlags.KubeconfigPath, cmd.Flag(cli.FlagOpenEverestNamespace).Value.String())
+	if notFound, ok := errors.AsType[*utils.CoreNotFoundError](err); ok {
+		return serverReport{version: utils.NotInstalled, notice: notFound.Error()}, nil
+	}
+	if v1, ok := errors.AsType[*cli.V1Error](err); ok {
+		sv := v1.Version
+		if sv == "" {
+			sv = "1.x"
+		}
+		return serverReport{version: sv, notice: v1.Error()}, nil
+	}
+	if err != nil {
+		return serverReport{}, err
+	}
+	sv, err := utils.ServerVersion(cmd.Context(), k)
+	if err != nil {
 		cmdLogger.Error(err)
-		return "", "", err
+		return serverReport{}, err
 	}
-	if ev == nil {
-		return notInstalled, "", nil
+	return serverReport{version: sv, notice: skew.BuiltInNotice(sv)}, nil
+}
+
+// serverVersionOverAPI asks the server at the URL server, through c, for
+// its version.
+func serverVersionOverAPI(ctx context.Context, c apiclient.ClientWithResponsesInterface, server string) (serverReport, error) {
+	sv, err := cli.ServerVersion(ctx, c)
+	if err != nil {
+		return serverReport{}, fmt.Errorf("the server at %s: %w", server, err)
 	}
-	return fmt.Sprintf("v%s", ev.String()), "", nil
+	r := serverReport{version: sv, url: server, notice: skew.BuiltInNotice(sv)}
+	if skew.IsV1(sv) {
+		r.notice = (&cli.V1Error{Server: server, Version: sv}).Error()
+	}
+	return r, nil
 }
