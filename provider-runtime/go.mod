@@ -6,7 +6,7 @@ require (
 	github.com/getkin/kin-openapi v0.154.0
 	github.com/go-logr/logr v1.4.4
 	github.com/hashicorp/go-version v1.9.0
-	github.com/recharte/openeverest-release-rehearsal/api/v2 v2.0.0-alpha.2.next
+	github.com/recharte/openeverest-release-rehearsal/api/v2 v2.0.0-rc.3
 	github.com/stretchr/testify v1.12.1
 	golang.org/x/tools v0.53.0
 	k8s.io/api v0.37.4
@@ -95,6 +95,3 @@ require (
 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 // indirect
 	sigs.k8s.io/randfill v1.0.0 // indirect
 )
-
-// Development placeholder: the release workflow sets the released versions.
-replace github.com/recharte/openeverest-release-rehearsal/api/v2 => ../api
