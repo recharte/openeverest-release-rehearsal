@@ -28,10 +28,10 @@ require (
 	github.com/oapi-codegen/runtime v1.10.1
 	github.com/opencontainers/go-digest v1.0.0
 	github.com/opencontainers/image-spec v1.1.1
-	github.com/recharte/openeverest-release-rehearsal/api/v2 v2.0.0-rc.3
-	github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2 v2.0.0-rc.3
-	github.com/recharte/openeverest-release-rehearsal/client/v2 v2.0.0-rc.3
-	github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2 v2.0.0-rc.3
+	github.com/recharte/openeverest-release-rehearsal/api/v2 v2.0.0-rc.4
+	github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2 v2.0.0-rc.4
+	github.com/recharte/openeverest-release-rehearsal/client/v2 v2.0.0-rc.4
+	github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2 v2.0.0-rc.4
 	github.com/operator-framework/api v0.47.1
 	github.com/percona/everest-operator v0.6.0-dev1.0.20260429065444-70caa52c384a
 	github.com/prometheus/client_golang v1.25.0
@@ -263,13 +263,4 @@ require (
 	sigs.k8s.io/mcs-api v0.5.0 // indirect
 	sigs.k8s.io/randfill v1.0.0 // indirect
 	sigs.k8s.io/structured-merge-diff/v6 v6.4.2 // indirect
-)
-
-// The modules of this repository build from its tree. The release workflow
-// requires each at the version it tags, at the same commit.
-replace (
-	github.com/recharte/openeverest-release-rehearsal/api/v2 => ./api
-	github.com/recharte/openeverest-release-rehearsal/backupstorageclasses/v2 => ./backupstorageclasses
-	github.com/recharte/openeverest-release-rehearsal/client/v2 => ./client
-	github.com/recharte/openeverest-release-rehearsal/provider-runtime/v2 => ./provider-runtime
 )
