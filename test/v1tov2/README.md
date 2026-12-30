@@ -1,6 +1,6 @@
-# everest-v1-to-v2 e2e suite
+# openeverest-v1-to-v2 e2e suite
 
-The suite installs a real OpenEverest v1 on a kind (CI) or k3d (local) cluster, puts databases and data in it, and drives `everest-v1-to-v2` against it. It checks what the tool reports and what it changes, with a writer running against every database. Its design follows the "E2E tiers" and "Fault injection" decisions of [#2467](https://github.com/openeverest/openeverest/issues/2467).
+The suite installs a real OpenEverest v1 on a kind (CI) or k3d (local) cluster, puts databases and data in it, and drives `openeverest-v1-to-v2` against it. It checks what the tool reports and what it changes, with a writer running against every database. Its design follows the "E2E tiers" and "Fault injection" decisions of [#2467](https://github.com/openeverest/openeverest/issues/2467).
 
 ## Running it locally
 
@@ -53,7 +53,7 @@ Every run writes its artifacts under `E2E_ARTIFACTS` (by default a fresh directo
 | `E2E_CORE_CHART_VERSION` | `2.0.0-alpha.2` | Published OpenEverest chart that plan installs without `E2E_CORE_CHART` (`framework.DefaultCoreChartVersion`) |
 | `E2E_CORE_IMAGES` | | Image archive, as `docker save` writes it, that the suite loads into the cluster: the images of `E2E_CORE_CHART` |
 | `E2E_CHARTS` | registry | Directory of provider charts, `<chart>-<version>.tgz` as `helm pull` saves them, of the phases that take `--charts` (assess, plan, run), in every lane |
-| `E2E_TOOL` | | `everest-v1-to-v2` binary to test; empty builds it from the checkout |
+| `E2E_TOOL` | | `openeverest-v1-to-v2` binary to test; empty builds it from the checkout |
 | `E2E_TOOL_ARGS` | | Extra arguments of every tool command, space-separated. Not `--index` or `--charts`, which other commands refuse: use `E2E_INDEX` and `E2E_CHARTS` |
 | `E2E_ARTIFACTS` | temp dir | Where the artifacts go |
 | `E2E_RUN` | | Tests to run, as `go test -run` (make variable) |
@@ -77,7 +77,7 @@ Every run writes its artifacts under `E2E_ARTIFACTS` (by default a fresh directo
 | Lane | Where | When |
 |---|---|---|
 | PR smoke | `v1-to-v2-e2e.yml`: smoke profile, v1 1.17.1 with everestctl, pinned Hub index, the checkout's core, a job per lane of `framework.Lanes` | Pull requests that touch the tool, the suite, or what they build on (`contract/`, `pkg/`, `dev/`, `go.mod`, `go.sum`, `Makefile`), or the core they migrate into (`charts/openeverest/`, `build/package/server/`), or that carry `v1-to-v2-e2e` |
-| Tier 1 | `v1-to-v2-e2e.yml`: full profile over {everestctl, helm} × {1.17.1, 1.18.0} × `framework.Lanes`, the checkout's core | Pull requests labelled `v1-to-v2-e2e-full` (pinned index), nightly (live index), on demand (`core=release` migrates into a published chart, `core-version`) |
+| Tier 1 | `v1-to-v2-e2e.yml`: full profile over {everestctl, helm} × {1.17.1, 1.18.0} × `framework.Lanes`, the checkout's core; the `full-smoke` lanes then run the API integration suite (`api-tests/`) against the migrated install | Pull requests labelled `v1-to-v2-e2e-full` (pinned index), nightly (live index), on demand (`core=release` migrates into a published chart, `core-version`) |
 | Drift | `v1-to-v2-e2e.yml`: `make test-v1-to-v2-drift` | Daily, on demand |
 | Release gate | `release-e2e.yml`, dispatched from the release tag with `v1_to_v2_release=<tag>` | Before announcing a release: the suite of the tag, against the published binary |
 
@@ -90,7 +90,9 @@ Every lane runs `.github/workflows/v1-to-v2-e2e-run.yml` on `ubuntu-latest`. The
 - writes a job summary with a row per test and subtest (`cmd/e2e-summary` renders `go test -json`), and the peak memory and disk use;
 - uploads the artifacts, with the cluster diagnostics when the lane fails or is cancelled.
 
-A failed nightly opens or comments on the issue "everest-v1-to-v2 nightly e2e is failing".
+With `api-tests`, the run workflow then runs the API integration suite against the install the lane migrated, as ci.yaml runs it on a fresh install: `make ci-init` and `make test` in `api-tests/`, with `OPENEVEREST_NAMESPACE=everest-system`, through a port-forward to the kept `everest` Service, with the server's rate limit raised to the 500 `make deploy` sets. Only `full-smoke` finalizes, and only into the checkout's core, whose version the suite checks. Its result is a line of the job summary, and its Playwright report is in the lane's artifact, under `api-tests/`.
+
+A failed nightly opens or comments on the issue "openeverest-v1-to-v2 nightly e2e is failing", the API suite's failures included.
 
 The drift check (`drift/`) needs no cluster. It fails in two cases:
 
@@ -128,7 +130,7 @@ Each phase gets a test file, `<phase>_test.go`, with the `e2e` build tag. A scen
 The lanes:
 
 - `default`: the scenarios that leave v1 as they found it (`assess_test.go`).
-- `plan-prepare`: `plan_prepare_test.go`. Plan must block on exactly the engines no provider release takes over yet (`wantChosen`), which the scenario then deletes. It plans and prepares the rest with writers running, interrupts prepare and resumes it, and checks that nothing but the migration's own objects changed.
+- `plan-prepare`: `plan_prepare_test.go`. Plan must block on exactly the engines no provider release takes over yet (`wantChosen`), or stop on an engine whose provider releases install a Provider under a pre-GA name, and the scenario then deletes those engines' databases. It plans and prepares the rest with writers running, interrupts prepare and resumes it, and checks that nothing but the migration's own objects changed.
 - `switch`: `switch_test.go`, switch-smoke and op-minor-plus-one/psmdb. It plans and prepares, then switches with writers running, and checks that no write failed or was lost, no database pod was replaced or restarted, nothing changed but what switch is to change (`switchChanges`), v1's platform Secrets and ConfigMaps stayed as they were, byte for byte, v2 and its providers run, each provider's operator runs at the locked version on its own CRDs (PSMDB's a minor ahead of v1's), and v1's accounts log in to v2 with their v1 passwords, after which v2 stores their hashes at 600,000 iterations.
 - `switch-interrupted`: `switch_test.go`, interrupt-resume. As `switch`, but switch crashes after each of its steps in turn and is resumed each time.
 - `full-smoke`: `migrate_test.go`, `schedules_test.go`, `platform_test.go`. `run --yes`, then `run --finalize` (with `--remove-olm-crds` when v1 installed OLM), with writers running: every database adopted with an outage budget by topology, the pin gone, v1's backups converted and restorable, and nothing but v1 removed at finalize. Then each converted schedule, moved to a few minutes ahead, takes a backup that succeeds and that its provider mirrors into a `Backup`; and each account, admin's included, reaches through v2's API what it did through v1's: the namespaces and databases it lists, and by database whether it may read it, its backups and its credentials.
@@ -136,7 +138,7 @@ The lanes:
 - `adopt-faults`: `migrate_test.go`. `adopt --all` crashed at create-instance and in the handover, checked between the crashes, and resumed.
 - `adopt-partial`: `adopt_partial_test.go`. adopt's refusals (a foreign Instance, a Secret copy with other data), `--continue-on-error`, and `finalize --drop-unadopted`, after which the dropped database keeps running with its data, Secrets and backups.
 
-Every lane that adopts PostgreSQL pins its provider with `--provider` and runs the schema check of openeverest/provider-percona-postgresql#152 as an expected failure: it passes while the bug is there, and fails once it is fixed, so that the expectation is removed.
+Every lane that plans pins the PostgreSQL provider with `--provider`, at `E2E_PG_PROVIDER` (by default the release `pgProviderVersion` names), and every lane that adopts PostgreSQL checks the postgres user's tables stay in `public` (openeverest/provider-percona-postgresql#152).
 
 ```go
 func TestSwitch(t *testing.T) {

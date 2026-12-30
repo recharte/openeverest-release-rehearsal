@@ -59,7 +59,7 @@ spec:
                     authModes: [AccessKey]
       catch:
         - podLogs:
-            namespace: openeverest-system
+            namespace: ($values.coreNamespace)
             selector: control-plane=controller-manager
             tail: 100
 
@@ -111,7 +111,7 @@ spec:
         - script:
             content: kubectl get backupstorage/bs-test -n $NAMESPACE -o yaml
         - podLogs:
-            namespace: openeverest-system
+            namespace: ($values.coreNamespace)
             selector: control-plane=controller-manager
             tail: 100
 
@@ -148,12 +148,18 @@ spec:
                     reason: CredentialsNotFound
                     (contains(message, 'not found')): true
         # A Secret without a key the AccessKey mode requires is still not enough.
+        # It is labelled as OpenEverest defines credentials Secrets: the
+        # controller watches only those, and reads an unlabelled one again
+        # only after a minute (secretcache.Resync).
         - apply:
             resource:
               apiVersion: v1
               kind: Secret
               metadata:
                 name: bs-test-late-secret-credentials
+                labels:
+                  openeverest.io/backup-storage-class: s3
+                  openeverest.io/definition: AccessKey
               type: Opaque
               stringData:
                 AWS_ACCESS_KEY_ID: test-access-key
@@ -174,6 +180,9 @@ spec:
               kind: Secret
               metadata:
                 name: bs-test-late-secret-credentials
+                labels:
+                  openeverest.io/backup-storage-class: s3
+                  openeverest.io/definition: AccessKey
               type: Opaque
               stringData:
                 AWS_ACCESS_KEY_ID: test-access-key
@@ -192,7 +201,7 @@ spec:
         - script:
             content: kubectl get backupstorage/bs-test-late-secret -n $NAMESPACE -o yaml
         - podLogs:
-            namespace: openeverest-system
+            namespace: ($values.coreNamespace)
             selector: control-plane=controller-manager
             tail: 100
 
@@ -257,7 +266,7 @@ spec:
         - script:
             content: kubectl get backupstorage/bs-test-missing-class backupstorage/bs-test-no-region -n $NAMESPACE -o yaml
         - podLogs:
-            namespace: openeverest-system
+            namespace: ($values.coreNamespace)
             selector: control-plane=controller-manager
             tail: 100
 
@@ -475,7 +484,7 @@ spec:
         - script:
             content: kubectl get instance/test-instance-bs -n $NAMESPACE -o yaml
         - podLogs:
-            namespace: openeverest-system
+            namespace: ($values.coreNamespace)
             selector: control-plane=controller-manager
             tail: 100
 
@@ -501,7 +510,7 @@ spec:
         - script:
             content: kubectl get backupstorage/bs-test -n $NAMESPACE -o yaml
         - podLogs:
-            namespace: openeverest-system
+            namespace: ($values.coreNamespace)
             selector: control-plane=controller-manager
             tail: 100
 
@@ -542,7 +551,7 @@ spec:
         - script:
             content: kubectl get backup/test-backup-bs -n $NAMESPACE -o yaml
         - podLogs:
-            namespace: openeverest-system
+            namespace: ($values.coreNamespace)
             selector: control-plane=controller-manager
             tail: 100
 
@@ -570,7 +579,7 @@ spec:
         - script:
             content: kubectl get instance/test-instance-bs -n $NAMESPACE -o yaml
         - podLogs:
-            namespace: openeverest-system
+            namespace: ($values.coreNamespace)
             selector: control-plane=controller-manager
             tail: 100
 
@@ -590,6 +599,6 @@ spec:
         - script:
             content: kubectl get backup/test-backup-bs -n $NAMESPACE -o yaml
         - podLogs:
-            namespace: openeverest-system
+            namespace: ($values.coreNamespace)
             selector: control-plane=controller-manager
             tail: 100

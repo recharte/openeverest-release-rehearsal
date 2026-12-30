@@ -50,6 +50,7 @@ import (
 	v2accounts "github.com/recharte/openeverest-release-rehearsal/v2/internal/accounts"
 	"github.com/recharte/openeverest-release-rehearsal/v2/internal/accounts/password"
 	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/gitops"
 	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/convert/monitoring"
 	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/helmx"
 	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/inventory"
@@ -163,6 +164,39 @@ func testSwitch(t *testing.T, crashAfter []string) {
 	t.Run("operator one minor ahead", func(t *testing.T) {
 		checkOperatorTakeover(ctx, t, tool.Workdir, lock)
 	})
+
+	t.Run("the server's Service survives a values reset", func(t *testing.T) {
+		checkServerServiceKept(ctx, t, tool.Workdir, lock, platform.Service)
+	})
+}
+
+// checkServerServiceKept checks that the server's Service switch kept is
+// v2's controller's and no Helm release's: a helm upgrade of the core
+// release with --reset-values, whose values no longer name it, leaves it
+// with its UID, cluster IPs and node ports, and it still reaches v2's
+// server. The upgrade is rolled back after, so that the release has the
+// values switch gave it again.
+func checkServerServiceKept(ctx context.Context, t *testing.T, workdir string, lock *planfile.Lock, v1 serviceState) {
+	t.Helper()
+	ns := framework.SystemNamespace
+	svc := &corev1.Service{}
+	require.NoError(t, cluster.Client.Get(ctx, client.ObjectKey{Namespace: ns, Name: "everest"}, svc))
+	assert.Equal(t, common.ServerServiceValue, svc.Labels[common.ServerServiceLabel], "v2's controller keeps it")
+	assert.NotContains(t, svc.Annotations, "meta.helm.sh/release-name", "no Helm release owns it")
+	assert.Nil(t, gitops.Of(svc), "no GitOps controller applies it")
+	assert.Equal(t, common.ServerSelectorLabels(), svc.Spec.Selector, "it selects v2's server")
+
+	out, err := cluster.Helm(ctx, "upgrade", lock.Core.Release, lock.Core.Path(workdir), "-n", ns,
+		"--reset-values", "--wait", "--timeout", "5m",
+	)
+	require.NoError(t, err, out)
+	t.Cleanup(func() {
+		out, err := cluster.Helm(context.WithoutCancel(ctx), "rollback", lock.Core.Release, "-n", ns, "--wait", "--timeout", "5m")
+		assert.NoError(t, err, out)
+	})
+	after := capturePlatform(ctx, t).Service
+	assert.Equal(t, v1, after, "the Service keeps its UID, cluster IPs, ports and address")
+	require.NoError(t, loginV2(ctx, "admin", framework.AdminPassword), "it reaches v2's server")
 }
 
 // prepareMigration plans and prepares the migration of the installation,
@@ -170,10 +204,9 @@ func testSwitch(t *testing.T, crashAfter []string) {
 func prepareMigration(ctx context.Context, t *testing.T, tool *framework.Tool) {
 	t.Helper()
 	require.NoError(t, installation.WaitReady(ctx, cluster, 10*time.Minute))
-	// PostgreSQL migrates on a release pinned below the adoption floor
-	// (wantPinned), as a user may, until provider-percona-postgresql#152.
-	pins, pinned := planPins(ctx, t, tool)
-	if engines := unplannable(pins); len(engines) > 0 {
+	// PostgreSQL migrates on the release of wantPinned.
+	pins, pinned, refused := planPins(ctx, t, tool)
+	if engines := unplannable(pins, refused); len(engines) > 0 {
 		removeDatabases(ctx, t, engines)
 	}
 	require.NotEmpty(t, installation.Databases)
@@ -264,8 +297,8 @@ func systemNamespaceChanges() []framework.Allow {
 	allow := []framework.Allow{
 		{
 			Kind: "Service", Namespace: sys, Name: "everest", Parts: []string{framework.PartLabels, framework.PartAnnotations, framework.PartSpec},
-			Why: "the server's Service, handed over to v2's release, which selects v2's server, " + names.V2(names.ServerDeployment) +
-				"; capturePlatform checks its UID, cluster IPs, ports and address stay",
+			Why: "the server's Service, handed over to v2's controller, which selects v2's server, " + names.V2(names.ServerDeployment) +
+				", without Helm's ownership; capturePlatform checks its UID, cluster IPs, ports and address stay",
 		},
 	}
 	for _, n := range table {
@@ -423,8 +456,17 @@ type platformObject struct {
 type serviceState struct {
 	UID          types.UID
 	ClusterIPs   []string
-	Ports        []corev1.ServicePort
+	Ports        []servicePort
 	LoadBalancer corev1.LoadBalancerStatus
+}
+
+// servicePort is a port of the server's Service as its clients see it: its
+// target port is the server's, which changes from v1's to v2's.
+type servicePort struct {
+	Name     string
+	Protocol corev1.Protocol
+	Port     int32
+	NodePort int32
 }
 
 // capturePlatform reads the platformState.
@@ -457,7 +499,10 @@ func capturePlatform(ctx context.Context, t *testing.T) platformState {
 	require.Contains(t, out.Objects, "Secret "+names.V1(names.Accounts))
 	var svc corev1.Service
 	require.NoError(t, cluster.Client.Get(ctx, client.ObjectKey{Namespace: ns, Name: "everest"}, &svc))
-	out.Service = serviceState{UID: svc.UID, ClusterIPs: svc.Spec.ClusterIPs, Ports: svc.Spec.Ports, LoadBalancer: svc.Status.LoadBalancer}
+	out.Service = serviceState{UID: svc.UID, ClusterIPs: svc.Spec.ClusterIPs, LoadBalancer: svc.Status.LoadBalancer}
+	for _, p := range svc.Spec.Ports {
+		out.Service.Ports = append(out.Service.Ports, servicePort{Name: p.Name, Protocol: p.Protocol, Port: p.Port, NodePort: p.NodePort})
+	}
 	return out
 }
 

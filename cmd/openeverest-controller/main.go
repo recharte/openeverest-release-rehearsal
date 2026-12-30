@@ -22,6 +22,8 @@ import (
 	"flag"
 	"os"
 
+	corev1 "k8s.io/api/core/v1"
+	"k8s.io/apimachinery/pkg/labels"
 	"k8s.io/apimachinery/pkg/runtime"
 	utilruntime "k8s.io/apimachinery/pkg/util/runtime"
 	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
@@ -29,6 +31,8 @@ import (
 	// to ensure that exec-entrypoint and run can make use of them.
 	_ "k8s.io/client-go/plugin/pkg/client/auth"
 	ctrl "sigs.k8s.io/controller-runtime"
+	"sigs.k8s.io/controller-runtime/pkg/cache"
+	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/healthz"
 	"sigs.k8s.io/controller-runtime/pkg/log/zap"
 	ctrlmetrics "sigs.k8s.io/controller-runtime/pkg/metrics"
@@ -41,12 +45,15 @@ import (
 	oecorev1 "github.com/recharte/openeverest-release-rehearsal/api/v2/core/v1"
 	extensionsv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/extensions/v1"
 	monitoringv1 "github.com/recharte/openeverest-release-rehearsal/api/v2/monitoring/v1"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
 	backupcontroller "github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/backup"
 	plugincontroller "github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/extension"
 	instancecontroller "github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/instance"
 	"github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/lifecycleevents"
 	monitoringcontroller "github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/monitoring"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/secretcache"
 	"github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/secretusage"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/controller/serverservice"
 	"github.com/recharte/openeverest-release-rehearsal/v2/internal/events"
 	inventorymetrics "github.com/recharte/openeverest-release-rehearsal/v2/internal/inventory/metrics"
 	webhookbackupv1 "github.com/recharte/openeverest-release-rehearsal/v2/internal/webhook/backup/v1"
@@ -221,6 +228,7 @@ func main() {
 		// LeaseDuration. This is safe because the program ends as soon as the
 		// Manager stops: nothing runs after mgr.Start returns.
 		LeaderElectionReleaseOnCancel: true,
+		Cache:                         cacheOptions(namespace),
 	})
 	if err != nil {
 		setupLog.Error(err, "Failed to start manager")
@@ -244,8 +252,9 @@ func main() {
 	}
 
 	if err := (&backupcontroller.BackupStorageReconciler{
-		Client: mgr.GetClient(),
-		Scheme: mgr.GetScheme(),
+		Client:    mgr.GetClient(),
+		APIReader: mgr.GetAPIReader(),
+		Scheme:    mgr.GetScheme(),
 	}).SetupWithManager(mgr); err != nil {
 		setupLog.Error(err, "Failed to create controller", "controller", "BackupStorage")
 		os.Exit(1)
@@ -318,6 +327,15 @@ func main() {
 	}).SetupWithManager(mgr); err != nil {
 		setupLog.Error(err, "Failed to create controller", "controller", "InstanceUnattended")
 		os.Exit(1)
+	}
+
+	if namespace != "" {
+		if err := (&serverservice.Reconciler{
+			Client: mgr.GetClient(), Namespace: namespace,
+		}).SetupWithManager(mgr); err != nil {
+			setupLog.Error(err, "Failed to create controller", "controller", "ServerService")
+			os.Exit(1)
+		}
 	}
 
 	if err := setupLifecycleEvents(mgr); err != nil {
@@ -404,4 +422,22 @@ func setupLifecycleEvents(mgr ctrl.Manager) error {
 		mgr.GetCache(), mgr.GetScheme(), emitter, lifecycleevents.DefaultKinds(),
 		ctrl.Log.WithName("lifecycle-events"),
 	))
+}
+
+// cacheOptions returns the options of the manager's cache. Of the Secrets,
+// it holds only those secretcache selects, the ones OpenEverest defines;
+// the controllers read any other from the API server. Of the Services, it
+// holds only those of namespace, core's, that the server-service controller
+// keeps, and none without a namespace.
+func cacheOptions(namespace string) cache.Options {
+	byObject := map[client.Object]cache.ByObject{
+		&corev1.Secret{}: {Label: secretcache.Selector()},
+	}
+	if namespace != "" {
+		byObject[&corev1.Service{}] = cache.ByObject{
+			Namespaces: map[string]cache.Config{namespace: {}},
+			Label:      labels.SelectorFromSet(labels.Set{common.ServerServiceLabel: common.ServerServiceValue}),
+		}
+	}
+	return cache.Options{ByObject: byObject}
 }

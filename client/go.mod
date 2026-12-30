@@ -5,7 +5,7 @@ go 1.27.1
 require (
 	github.com/getkin/kin-openapi v0.154.0
 	github.com/oapi-codegen/runtime v1.10.0
-	github.com/recharte/openeverest-release-rehearsal/api/v2 v2.0.0-rc.2
+	github.com/recharte/openeverest-release-rehearsal/api/v2 v2.0.0-alpha.2.next
 	k8s.io/apimachinery v0.37.4
 )
 

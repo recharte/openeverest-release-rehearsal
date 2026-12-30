@@ -23,6 +23,7 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 
 	"github.com/recharte/openeverest-release-rehearsal/api/v2/contract"
+	"github.com/recharte/openeverest-release-rehearsal/v2/internal/common"
 	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/inventory"
 	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/kube"
 	"github.com/recharte/openeverest-release-rehearsal/v2/internal/v1tov2/names"
@@ -57,7 +58,11 @@ const (
 	StepDeleteV1Leftovers = "delete-v1-leftovers"
 	StepDeleteV1CRDs      = "delete-v1-crds"
 	StepRemoveOLMCRDs     = "remove-olm-crds"
-	StepCleanup           = "cleanup"
+	StepRemoveV1Platform  = "remove-v1-platform"
+	// StepRemoveV1Credentials runs after finalize's verify: it deletes
+	// v1's credentials Secrets only once the databases are checked.
+	StepRemoveV1Credentials = "remove-v1-credentials" //nolint:gosec // a step's ID, no credential.
+	StepCleanup             = "cleanup"
 )
 
 // OLMManagedLabel marks the cluster-wide RBAC objects OLM creates, such as
@@ -78,7 +83,10 @@ func SwitchSteps() []string {
 // FinalizeSteps returns the steps of finalize that change something, in
 // order.
 func FinalizeSteps() []string {
-	return []string{StepStripFinalizers, StepDeleteV1Objects, StepDeleteV1Leftovers, StepDeleteV1CRDs, StepRemoveOLMCRDs, StepCleanup}
+	return []string{
+		StepStripFinalizers, StepDeleteV1Objects, StepDeleteV1Leftovers, StepDeleteV1CRDs, StepRemoveOLMCRDs, StepRemoveV1Platform,
+		StepRemoveV1Credentials, StepCleanup,
+	}
 }
 
 // pmmExtension is the extension of monitoring-pmm, installed after the
@@ -357,8 +365,15 @@ func (a *actions) createPlatform() {
 		a.sw(StepCreatePlatform, planfile.VerbCreate, kube.ObjRef{APIVersion: "v1", Kind: r.Kind, Namespace: a.in.SystemNamespace, Name: r.V2}, why)
 	}
 	a.sw(StepCreatePlatform, planfile.VerbPatch, kube.ObjRef{APIVersion: "v1", Kind: kindNamespace, Name: a.in.SystemNamespace},
-		"annotated "+contract.SwitchedAnnotation+" with the migration's ID before v2 is installed in it, which v2's guards against running next to v1 accept",
+		"annotated "+contract.SwitchedAnnotation+" with the migration's ID before v2 is installed in it, which v2's guards against running next to v1 accept, "+
+			"and labelled "+common.OriginLabel+"="+common.OriginV1+", which v2's telemetry reports as install_origin",
 	)
+	for _, ns := range a.in.DBNamespaces {
+		a.sw(StepCreatePlatform, planfile.VerbPatch, kube.ObjRef{APIVersion: "v1", Kind: kindNamespace, Name: ns},
+			"labelled "+names.V2(names.DBNamespaceMarker)+", by which v2 finds the namespaces it manages; v1's "+
+				names.V1(names.DBNamespaceMarker)+" stays until finalize",
+		)
+	}
 }
 
 // keptNamespaces returns the names of the namespaces switch keeps: the
@@ -479,6 +494,8 @@ func (a *actions) finalize() {
 			)
 		}
 	}
+	a.removeV1Platform()
+	a.removeV1Credentials()
 	secret := func(name string) kube.ObjRef {
 		return kube.ObjRef{APIVersion: "v1", Kind: kindSecret, Namespace: a.in.SystemNamespace, Name: name}
 	}
@@ -538,4 +555,46 @@ func (a *actions) add(phase, step string, verb planfile.Verb, obj kube.ObjRef, w
 	}
 	a.seen[key] = true
 	a.list = append(a.list, planfile.Action{Phase: phase, Step: step, Verb: verb, Object: obj, Why: why})
+}
+
+// removeV1Platform lists what finalize removes of v1 once its CRDs are
+// gone: its platform Secrets and ConfigMaps, which v2 has under its own
+// names, v1's marker on the DB namespaces, and the switched annotation of
+// the system namespace. The origin label stays.
+// removeV1Credentials lists v1's credentials Secret of each database of
+// the plan, which finalize deletes after its verify, once the database's
+// cluster reads v2's.
+func (a *actions) removeV1Credentials() {
+	for _, db := range a.in.Plan.Databases {
+		v2 := names.CredentialsSecret(db.Engine, db.Name)
+		if v2 == "" {
+			continue
+		}
+		a.add(state.PhaseFinalize, StepRemoveV1Credentials, planfile.VerbDelete,
+			kube.ObjRef{APIVersion: "v1", Kind: kindSecret, Namespace: db.Namespace, Name: names.V1CredentialsSecret(db.Name)},
+			"v1's credentials of the database, which v2 has as "+v2+": only once its cluster reads "+v2+
+				" and that Secret exists. An application that reads v1's Secret must read "+v2+
+				", or the Instance's connection details, first",
+		)
+	}
+}
+
+func (a *actions) removeV1Platform() {
+	for _, r := range names.Platform() {
+		if r.ID == names.InitialAdminPassword {
+			continue // v1 keeps it in the accounts Secret
+		}
+		a.add(state.PhaseFinalize, StepRemoveV1Platform, planfile.VerbDelete,
+			kube.ObjRef{APIVersion: "v1", Kind: r.Kind, Namespace: a.in.SystemNamespace, Name: r.V1},
+			"v1's, which v2 has as "+r.V2+", if it exists",
+		)
+	}
+	for _, ns := range a.in.DBNamespaces {
+		a.add(state.PhaseFinalize, StepRemoveV1Platform, planfile.VerbPatch, kube.ObjRef{APIVersion: "v1", Kind: kindNamespace, Name: ns},
+			"v1's marker "+names.V1(names.DBNamespaceMarker)+" removed, where v2's "+names.V2(names.DBNamespaceMarker)+" is",
+		)
+	}
+	a.add(state.PhaseFinalize, StepRemoveV1Platform, planfile.VerbPatch, kube.ObjRef{APIVersion: "v1", Kind: kindNamespace, Name: a.in.SystemNamespace},
+		contract.SwitchedAnnotation+" removed, which only matters while v1's CRDs exist; "+common.OriginLabel+" stays",
+	)
 }
